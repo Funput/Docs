@@ -1,31 +1,18 @@
 ---
 title: macOS
+description: Install Funput on your Mac, add it as an input source and try typing in Vietnamese.
 sidebar_position: 2
 ---
 
-import {FAQ, Steps, Step, DownloadCard, DownloadGrid, Keycap, Shortcut, SettingsPath} from '@site/src/components/Guide';
+import {FAQ, Steps, Step, DownloadCard, DownloadGrid, Keycap, Shortcut, SettingsPath, TypingCheck, Tabs, TabItem} from '@site/src/components/Guide';
 
 # Install on macOS
 
-On macOS, Funput is a **native input method** — deeply integrated with the system, visible in the menu bar, and working in every app.
+Use the `.pkg` installer for everyone on your Mac. If you don’t have administrator access, choose `.app.zip` to install Funput just for yourself.
 
 ## Requirements
 
-| Component | Requirements |
-| --- | --- |
-| **Minimum OS** | **macOS 26 (Tahoe)**. macOS 27 is fully supported |
-| **Chip** | **Apple Silicon (M-series) and Intel** — releases are universal binaries |
-| **Signing** | **Developer ID signed** and **notarized**, so Gatekeeper does not block it |
-
-:::danger[macOS 26 is a hard requirement]
-
-**Funput will not run on macOS 15 (Sequoia) or earlier** — the system refuses to load the input method, and there is no reduced mode to fall back on. This limit is baked into the bundle itself; it is not a recommendation.
-
-The reason is that Funput's interface is built on SwiftUI APIs introduced in macOS 26 (Liquid Glass), not on anything in the Vietnamese typing engine.
-
-To check your version: <SettingsPath inline items={["Apple", "About This Mac"]} />.
-
-:::
+Funput requires **macOS 26 (Tahoe) or later** on Apple silicon or Intel. Check your version under <SettingsPath inline items={["Apple", "About This Mac"]} />.
 
 ## Download
 
@@ -36,149 +23,136 @@ Open GitHub Releases and choose the matching file from the latest release.
 <DownloadCard permission="No admin access required" file="Funput-*.app.zip" href="https://github.com/Funput/Funput/releases">Unzip and install for your account.</DownloadCard>
 </DownloadGrid>
 
-**Verify the SHA-256** before installing — compare with the `.sha256` file on the release page:
+Before installing, open Terminal in the download folder. For the installer, run the command below. For the archive, replace `Funput-*.pkg` with the name of your `.app.zip` file.
 
 ```bash
 shasum -a 256 Funput-*.pkg
 ```
 
-## Option 1: Install with `.pkg` (recommended)
+Compare the result with the matching `.sha256` file on GitHub. If the values differ, download a fresh copy before continuing.
+
+## Installation
+
+<Tabs label="Installation method" queryString="method" defaultValue="pkg">
+<TabItem value="pkg" label=".pkg" icon="desktop">
+
+### Install the package \{#option-1-install-with-pkg-recommended\}
 
 <Steps>
 
 <Step>
 
-Double-click `Funput-*.pkg` — macOS opens **Installer.app**.
+Double-click `Funput-*.pkg` to open Installer.
 
 </Step>
 
 <Step>
 
-Follow the on-screen steps and **enter your password** when asked.
-
-</Step>
-
-<Step>
-
-Funput is installed to `/Library/Input Methods/Funput.app`.
+Follow the prompts and enter your administrator password when asked.
 
 </Step>
 
 </Steps>
 
-:::info
-That path is the **system-wide** Input Methods folder, distinct from the per-user one (`~/Library/Input Methods`).
-:::
+The installer places `Funput.app` in `/Library/Input Methods`.
 
-Once installed, continue to [Enable the input method](#enable-the-input-method) below.
+</TabItem>
+<TabItem value="zip" label=".app.zip" icon="portable">
 
-## Option 2: Install with `.app.zip` (no admin rights)
+### Install for your account \{#option-2-install-with-appzip-no-admin-rights\}
 
 <Steps>
 
 <Step>
 
-Double-click `Funput-*.app.zip` to unzip — you get `Funput.app`.
+Double-click `Funput-*.app.zip` to extract `Funput.app`.
 
 </Step>
 
 <Step>
 
-Open the per-user **Input Methods** folder:
-- Open **Finder**
-- Press <Shortcut keys={["⌘", "Shift", "G"]} />
-- Type `~/Library/Input Methods` and press Enter
-- If the folder does not exist, create one named `Input Methods`
+In Finder, press <Shortcut keys={["⌘", "Shift", "G"]} />. Enter `~/Library/Input Methods` and press <Keycap>Return</Keycap>.
 
 </Step>
 
 <Step>
 
-Drag `Funput.app` into that folder.
+If the folder doesn’t exist, open `~/Library` and create a folder named `Input Methods`.
 
 </Step>
 
 <Step>
 
-Continue to [Enable the input method](#enable-the-input-method) below.
+Drag `Funput.app` into `Input Methods`.
 
 </Step>
 
 </Steps>
 
 :::caution
-Do not run Funput from Downloads or Desktop long term — place it in `~/Library/Input Methods` so macOS recognizes it as an Input Method.
+Keep Funput in `Input Methods` so macOS can find it. Avoid running it from Downloads or the desktop.
 :::
+
+</TabItem>
+</Tabs>
 
 ## Enable the input method
 
-:::warning
-Installing is not enough to start typing Vietnamese. macOS requires you to add Funput to your input sources first.
-:::
+After installation, add Funput to your Mac’s input sources.
 
 <Steps>
 
 <Step>
 
-Open **System Settings**
+Open <SettingsPath inline items={["System Settings", "Keyboard", "Input Sources"]} />.
 
 </Step>
 
 <Step>
 
-Go to <SettingsPath inline items={["Keyboard", "Input Sources"]} />
+Click **Edit** if shown, then click **+**.
 
 </Step>
 
 <Step>
 
-Click **+**
+Select **Vietnamese**, choose **Funput** and click **Add**.
 
 </Step>
 
 <Step>
 
-Select **Vietnamese** → **Funput**
-
-</Step>
-
-<Step>
-
-Click **Add**
+Select **Funput** in the menu bar. Depending on your keyboard settings, you can also switch with <Shortcut keys={["⌃", "Space"]} /> or the globe key.
 
 </Step>
 
 </Steps>
 
-Funput appears in the menu bar. Use the macOS input-switching shortcut (usually <Shortcut keys={["⌃", "Space"]} /> or the 🌐 key) to select Funput.
-
 ## Getting started
 
-Once Funput is the active input source, the default shortcut to turn Vietnamese on and off is **`⌃` + `\`** (Control + backslash). You can change it in <SettingsPath inline items={["Settings", "Shortcuts"]} />.
+Press <Shortcut keys={["⌃", "\\"]} /> to toggle Vietnamese input. To change the shortcut, go to <SettingsPath inline items={["Settings", "Shortcuts"]} />.
 
-Try typing:
+<TypingCheck />
+
+<FAQ id="more-examples" question="How do I type a phrase using Telex or VNI?">
 
 | Input method | Type this | You get |
 | --- | --- | --- |
 | **Telex** | <Keycap>tieesng vieejt</Keycap> | tiếng việt |
 | **VNI** | <Keycap>xin chao2</Keycap> | xin chào |
 
-:::info[How Telex and VNI differ]
-**Telex** marks tones with letters: `s` acute, `f` grave, `r` hook, `x` tilde, `j` dot below — so `chaof` gives `chào`.
+</FAQ>
 
-**VNI** marks tones with digits: `1` acute, `2` grave, `3` hook, `4` tilde, `5` dot below — so `chao2` is what gives `chào`.
-
-Funput also offers **Telex Advanced**: plain Telex plus a leading `w` and the `[` / `]` shortcuts for `ư` and `ơ`.
-:::
+See the [Telex and VNI key charts](../input-methods/vietnamese) for other tone marks. With [Advanced Telex](../input-methods/advanced-telex), type `]` for **ư** and `[` for **ơ**.
 
 ## Features
 
 | Feature | Details |
 | --- | --- |
-| **Three input methods** | Telex · Telex Advanced (leading `w`, plus `[` / `]` shortcuts) · VNI |
+| **Three input methods** | Telex · Advanced Telex (leading `w`, plus `[` / `]` shortcuts) · VNI |
 | **Tone placement** | Traditional (`hòa`, `khỏe`) or modern (`hoà`, `khoẻ`) |
 | **Smart typing** | English word restore · instant restore · spell check · auto-capitalization |
-| **Retone after Backspace** | Delete back, type a different tone mark, and Funput re-tones the word correctly |
+| **Retone after Backspace** | Press Backspace and type a new tone mark to change the tone of the word |
 | **Per-app memory** | Vietnamese on in Pages, off in Terminal — Funput switches as you change apps |
 | **Text expansion** | Abbreviation table that expands as you type, with optional case-insensitive matching |
 | **Charset converter** | Convert between precomposed Unicode, combining Unicode, TCVN3 (ABC) and VNI-Windows |
@@ -186,16 +160,12 @@ Funput also offers **Telex Advanced**: plain Telex plus a leading `w` and the `[
 
 ## Where to find Funput after installing
 
-The input method lives in a `Library/Input Methods` folder, and **Spotlight does not index those** — so searching for "Funput" finds nothing if only the input method is installed.
-
-To work around that, Funput adds a small companion app as an entry point:
+Search for **Funput** in Spotlight to open **Settings**. The settings app lives in one of these locations.
 
 | Install method | App location |
 | --- | --- |
 | `.pkg` | `/Applications/Funput.app` |
 | `.app.zip` | `~/Applications/Funput.app` — created by the app on first launch |
-
-That app is not the input method; it simply opens the **Settings** window. With it in place, searching "Funput" in Spotlight gets you to settings like any normal app.
 
 The **VI** icon in the menu bar is the other quick way in: toggle Vietnamese, switch input method, open Settings. You can hide it under <SettingsPath inline items={["Settings", "Overview", "Show menu bar icon"]} />.
 
@@ -212,43 +182,35 @@ The **Settings** window has four main sections, plus tools at the bottom of the 
 | **Tools** | Charset converter · import / export configuration · check for updates · about |
 
 :::info[Custom key combinations]
-A shortcut you record must include `⌃`, `⌥` or `⌘`. A bare key would fire in the middle of normal typing, so Funput refuses to accept one.
+Include at least one modifier in your shortcut, such as <Keycap>⌃</Keycap>, <Keycap>⌥</Keycap> or <Keycap>⌘</Keycap>.
 :::
 
 ### Where settings are stored
 
-macOS does not use a separate configuration file — Funput writes to the system's `UserDefaults`:
+To move your configuration to another machine, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> rather than copying files by hand.
+
+<FAQ id="preferences" question="Where does Funput store preferences in UserDefaults?">
 
 | Domain | Holds |
 | --- | --- |
 | `app.funput.inputmethod.Funput` | The input method and every option |
 | `app.funput.Funput` | The entry-point app in Applications |
 
-To move your configuration to another machine, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> rather than copying files by hand.
+</FAQ>
 
 ## Known limitations
 
-:::danger[Typing can stop working in Chromium/Electron apps on macOS 26/27 beta]
+:::caution[Chrome, VS Code or Slack stops accepting text]
+On some macOS 26 and 27 betas, switching input sources while a text field has focus can interrupt typing in Chromium or Electron apps. Shortcuts may still work, but the app can take 15–30 seconds to respond.
 
-**Symptom:** after switching input source while a text field in Chrome, Cursor, VS Code, Slack, Discord or Notion already has focus, character keys stop producing text. Shortcuts that do not need the input method (⌘C, Delete, arrow keys) keep working. In the worst case the app freezes for 15–30 seconds.
-
-**This is not a Funput bug.** Apple changed internals of `TextInputUIMacHelper` on macOS 26/27 beta, and Chromium's `NSTextInputContext` bridge does not yet handle the new timing. Every third-party input method is affected — Funput, OpenKey, EVKey, GoTiengViet alike — because macOS offers no other API for a custom input method.
-
-**Workaround:** switch to Funput **before** clicking into a text field, or click away and back into the field after switching. Native AppKit apps (TextEdit, Notes, Mail, Safari, Pages) are unaffected.
-
+Select Funput before clicking in the field. If you’ve already switched, click outside the field and back in. Try typing in TextEdit to check your setup.
 :::
 
-- **Retone after Backspace does not work in Cursor.** Cursor reports a self-contradictory caret position, so Funput declines rather than guessing and corrupting your text. VS Code works fine.
-- **No background update checks** — you have to choose **Check for updates** yourself.
-- **No Mac App Store build.** An input method cannot be sandboxed, so Funput is distributed directly through GitHub Releases.
+In Cursor, you can’t change a tone mark after pressing <Keycap>Backspace</Keycap>. Retype the word instead.
 
 ## Updating
 
-Open <SettingsPath inline items={["Settings", "Check for updates"]} />. Funput reads the signed `appcast.xml` from GitHub Releases, verifies its **Ed25519** signature, and installs the new version.
-
-:::info
-Funput **never checks for updates in the background** and does not notify you when a new version appears — you have to choose **Check for updates**.
-:::
+Go to <SettingsPath inline items={["Settings", "Check for updates"]} />. Funput checks only when you ask and verifies the Ed25519 signature before installing an update.
 
 To update manually:
 
@@ -257,31 +219,50 @@ To update manually:
 
 ## Uninstalling
 
-macOS remembers input sources independently of the files on disk, so **order matters**:
+Remove Funput from your input sources before deleting any files.
 
 1. Open <SettingsPath inline items={["System Settings", "Keyboard", "Input Sources"]} />, select **Funput**, click **−**.
 2. Delete Funput's files (see below).
 3. **Log out and back in**, or restart, so macOS forgets the input source completely.
 
-If you have the source checkout, the uninstall script cleans up everything — system-wide and per-user bundles, the entry-point app, the `.pkg` receipt, preferences and caches:
+If you have the source code, open Terminal in `platforms/macos`. Choose **one** of the two commands below. Use `--keep-prefs` to retain your settings.
+
+:::warning
+Run the script from your own account. Running `sudo ./uninstall.sh` would target the root account’s preferences. The script requests administrator privileges when needed.
+:::
+
+**Remove the app and keep settings**
 
 ```bash
-./scripts/uninstall.sh              # remove everything
 ./scripts/uninstall.sh --keep-prefs # remove the apps but keep settings
 ```
 
-:::warning
-Run the script as your normal user — **not `sudo ./uninstall.sh`**. It escalates with `sudo` exactly where needed; running the whole script as root would wipe root's preferences instead of yours.
-:::
+**Remove the app and its settings**
 
-To clean up by hand, these are all the paths involved:
+```bash
+./scripts/uninstall.sh              # remove everything
+```
+
+For manual removal, run only the group of commands for your installation.
+
+**Remove the `.pkg` installation**
 
 ```bash
 sudo rm -rf "/Library/Input Methods/Funput.app"   # .pkg install
-rm -rf "$HOME/Library/Input Methods/Funput.app"   # .app.zip install
 sudo rm -rf /Applications/Funput.app              # entry-point app (.pkg)
-rm -rf "$HOME/Applications/Funput.app"            # entry-point app (.app.zip)
 sudo pkgutil --forget com.funput.installer        # .pkg receipt
+```
+
+**Remove the `.app.zip` installation**
+
+```bash
+rm -rf "$HOME/Library/Input Methods/Funput.app"   # .app.zip install
+rm -rf "$HOME/Applications/Funput.app"            # entry-point app (.app.zip)
+```
+
+**Only run these commands if you also want to erase settings**
+
+```bash
 defaults delete app.funput.inputmethod.Funput     # settings
 defaults delete app.funput.Funput
 ```
@@ -298,13 +279,13 @@ defaults delete app.funput.Funput
 
 <FAQ id="spotlight-cannot-find-funput" question={"Spotlight cannot find \"Funput\""}>
 
-That is expected: the input method sits in a folder Spotlight does not index. See [Where to find Funput after installing](#where-to-find-funput-after-installing) — the entry-point app in `Applications` is what Spotlight sees.
+Look in [Applications](#where-to-find-funput-after-installing) for the settings app. Spotlight may not find the input method in `Library/Input Methods`.
 
 </FAQ>
 
 <FAQ id="funput-is-selected-but-i-still-get-english" question={"Funput is selected but I still get English"}>
 
-Funput may be in English mode. Press **`⌃` + `\`** to switch back, or click the **VI** menu bar icon to check the current state.
+Press <Shortcut keys={["⌃", "\\"]} /> to turn on Vietnamese input or check the **VI** icon in the menu bar.
 
 </FAQ>
 
@@ -316,7 +297,7 @@ VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` i
 
 <FAQ id="chrome--vs-code--slack-stops-accepting-characters" question={"Chrome / VS Code / Slack stops accepting characters"}>
 
-See [Known limitations](#known-limitations) — this is a Chromium-side issue on macOS 26/27 beta, not a Funput bug.
+Click outside the field, select Funput and click back in the field. See [known limitations](#known-limitations).
 
 </FAQ>
 

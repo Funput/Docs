@@ -1,29 +1,18 @@
 ---
 title: Windows
+description: Install Funput from Microsoft Store or run the portable version and try typing in Notepad.
 sidebar_position: 3
 ---
 
-import {Tabs, TabItem, SettingsPath} from '@site/src/components/Guide';
+import {Tabs, TabItem, SettingsPath, TypingCheck, FAQ, Shortcut, Steps, Step, DownloadCard} from '@site/src/components/Guide';
 
 # Install on Windows
 
-Funput is available on **[Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)**. Install it for free, open it from Start, and receive updates through the Store. It runs in the **system tray** for Vietnamese typing, with no Input Source to add as on macOS or Linux.
-
-A **single portable `.exe` file** is also available on GitHub Releases if you prefer to keep the app in a folder you can carry with you.
+Install Funput from Microsoft Store to manage updates through the Store. Choose **Portable** if you want to carry Funput on a USB drive.
 
 ## Requirements
 
-| | |
-| --- | --- |
-| **Operating system** | Windows 10 version **1809** (build 17763) or newer · Windows 11 |
-| **Architecture** | **x86-64**. Windows on ARM runs it under emulation, but there is no native build yet |
-| **External runtime** | None — no WebView2, no .NET |
-
-:::note[Why build 17763?]
-That is the Windows version where the **Acrylic** backdrop used by Funput's Control Center became available. Older Windows versions are not blocked from running the app, but they are untested and the Control Center loses its backdrop material.
-
-The **Mica** backdrop is Windows 11 only. On Windows 10 the Settings window is drawn opaque — a deliberate choice so the window does not lag while being dragged or resized, not a bug.
-:::
+Use **Windows 10 version 1809** (build 17763) or later, or **Windows 11**. Funput runs on x86-64 and under emulation on Windows on ARM. You don’t need to install WebView2 or .NET.
 
 ## Download
 
@@ -32,76 +21,85 @@ The **Mica** backdrop is Windows 11 only. On Windows 10 the Settings window is d
 
 ### Microsoft Store (recommended)
 
-Open **[Funput on Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)** and choose **Get** or **Install**. If your browser asks to open the Microsoft Store app, continue there to finish installing.
+<DownloadCard platform="desktop" file="Microsoft Store" href="https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS">Get Funput for Windows for free</DownloadCard>
+
+Choose **Get** or **Install**. If your browser prompts you, open the link in Microsoft Store.
 
 </TabItem>
 <TabItem value="portable" label="Portable" icon="portable">
 
 ### Portable build
 
-Get the portable build from [GitHub Releases](https://github.com/Funput/Funput/releases):
+<DownloadCard platform="desktop" file="GitHub Releases" href="https://github.com/Funput/Funput/releases">Download the portable app and its SHA-256 checksum</DownloadCard>
 
 | File | Description |
 | ---- | ----------- |
 | `Funput-<version>.exe` | Portable app, single file |
 | `Funput-<version>.exe.sha256` | SHA-256 checksum for integrity verification |
 
-**Verify SHA-256** (PowerShell):
+Open PowerShell in the download folder and run the following command.
 
 ```powershell
 Get-FileHash .\Funput-*.exe -Algorithm SHA256
 ```
 
-Compare the output with the contents of the `.sha256` file on the release page.
+Compare the hash with the contents of the `.sha256` file. If they differ, download the file again and verify it before running it.
 
 </TabItem>
 </Tabs>
 
 ## Install / first run
 
+Quit any other Vietnamese input method before opening Funput. To switch editions, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> in the old edition and import the file in the new one.
+
 <Tabs label="Install" queryString="method" defaultValue="store">
 <TabItem value="store" label="Microsoft Store" icon="store">
 
 ### Install from Microsoft Store
 
-1. Open [Funput on Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS) and install the app.
-2. Choose **Open** in the Store or search for **Funput** in Start.
-3. Follow onboarding to pick an input method. The Funput icon appears in the system tray.
-4. Choose Telex, Telex+ or VNI and try typing in Notepad.
+<Steps>
 
-Quit any running portable build or other Vietnamese input method before opening the new build. To keep settings when switching builds, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} />, then import it in the new build.
+<Step>
+
+Select **Open** in Microsoft Store or search for **Funput** in Start.
+
+</Step>
+
+<Step>
+
+Choose **Telex**, **Telex+** or **VNI** when Funput opens for the first time.
+
+</Step>
+
+</Steps>
 
 </TabItem>
 <TabItem value="portable" label="Portable" icon="portable">
 
 ### Run the portable build
 
-The folder, executable rename and SmartScreen instructions below apply only to the portable build.
+<Steps>
 
-1. Download `Funput-*.exe` from GitHub Releases.
-2. Put the file in a fixed folder, e.g. `%LOCALAPPDATA%\Programs\Funput\`.
-3. Double-click to run — the Funput **f** icon appears in the system tray (bottom-right of the screen).
-4. An **Onboarding** window walks you through picking an input method; after that you can type Vietnamese anywhere.
+<Step>
 
-:::tip[Where to put the file]
-Do not leave the app in **Downloads** — it is easy to delete by accident when clearing out downloads, and your settings live next to the app, so they would go with it. `%LOCALAPPDATA%\Programs\Funput\` is a good choice: no admin rights needed, and Funput can write its settings there.
-:::
+Move `Funput-<version>.exe` to a permanent folder you can write to, such as `%LOCALAPPDATA%\Programs\Funput\`.
 
-:::danger[The file you downloaded renames itself — this is expected]
+</Step>
 
-On its first run, `Funput-<version>.exe` **copies itself to `Funput.exe`** in the same folder, relaunches from that copy, and then **deletes the versioned file**.
+<Step>
 
-This is deliberate: launch-at-login and auto-update need a stable path that does not change with every release. From then on, you only ever run `Funput.exe`.
+Double-click the file and choose an input method.
 
+</Step>
+
+</Steps>
+
+:::note[File name after the first launch]
+Funput creates `Funput.exe` in the same folder, restarts and removes the versioned file. Open `Funput.exe` from now on. Keep the folder outside Downloads to avoid losing settings during cleanup.
 :::
 
 :::warning[SmartScreen]
-
-The portable build downloaded from GitHub may show a **SmartScreen** warning the first time. If you downloaded from the official [GitHub Releases](https://github.com/Funput/Funput/releases):
-
-1. Click **More info**
-2. Click **Run anyway**
-
+If Windows shows a warning, check that the file came from the official GitHub release and verify its SHA-256 hash. If you can’t verify the download, stop and use the Microsoft Store edition.
 :::
 
 </TabItem>
@@ -109,54 +107,32 @@ The portable build downloaded from GitHub may show a **SmartScreen** warning the
 
 ## Getting started
 
-The default shortcut to turn Vietnamese on and off is **`Ctrl` + `` ` ``** (changeable in Settings to `Ctrl Space` or `Alt Shift`).
+Look for Funput in the system tray. A color icon means Vietnamese input is on. A monochrome icon means English input is on.
 
-Try typing:
+Press <Shortcut keys={["Ctrl", "`"]} /> to switch modes. In **Settings**, you can change this to <Shortcut keys={["Ctrl", "Space"]} /> or <Shortcut keys={["Alt", "Shift"]} />.
+
+<TypingCheck />
+
+<FAQ id="more-examples" question="How do I type a phrase using Telex or VNI?">
 
 | Input method | Type this | You get |
 | --- | --- | --- |
 | **Telex** | `tieesng vieejt` | tiếng việt |
 | **VNI** | `xin chao2` | xin chào |
 
-:::info[How Telex and VNI differ]
-**Telex** marks tones with letters: `s` acute, `f` grave, `r` hook, `x` tilde, `j` dot below — so `chaof` gives `chào`.
+</FAQ>
 
-**VNI** marks tones with digits: `1` acute, `2` grave, `3` hook, `4` tilde, `5` dot below — so `chao2` is what gives `chào`.
-
-Funput also offers **Telex+**: plain Telex plus a leading `w` and the `[` / `]` shortcuts for `ư` and `ơ`.
-:::
+See the [Telex and VNI key charts](../input-methods/vietnamese) for other tone marks. With [Advanced Telex](../input-methods/advanced-telex), type `]` for **ư** and `[` for **ơ**.
 
 ## Using the system tray
 
-The Funput tray icon is the control hub:
+**Left-click** the Funput icon to open or close **Control Center**. Switch input methods, toggle Vietnamese, spell check, English restore or auto-capitalization, and check your shortcut and tone placement. Open **Settings** for more options.
 
-| Action | What it does |
-| ------ | ------------ |
-| **Left click** | Open / close the **Control Center** |
-| **Right click** | Open the context menu |
-
-The **Control Center** (left click) is a quick panel, so you rarely need full Settings:
-
-- Turn **Vietnamese typing** on or off
-- Switch **input method** — Telex · Telex+ · VNI
-- Quick-toggle **spell check**, **English restore**, **auto-capitalization**
-- See the current **toggle shortcut** and **tone placement style**
-- **Open full settings**
-
-The portable build’s **right-click menu** has four items. The Microsoft Store build omits Check for updates:
-
-- **Settings…**
-- **Charset converter…**
-- **Check for updates…**
-- **Quit**
-
-:::tip
-The tray icon switches between **colour and monochrome**: colour means Vietnamese typing is on, monochrome means you are typing English. One glance tells you which mode you are in.
-:::
+**Right-click** for **Settings**, **Charset converter** or **Quit**. The portable edition also includes **Check for updates**.
 
 ## Configuration
 
-Open **Settings…** from the tray menu. The window has six sections:
+Right-click Funput in the system tray, choose **Settings** and select a section.
 
 | Section | What you can change |
 | --- | --- |
@@ -171,7 +147,7 @@ Changes take effect immediately and persist across restarts.
 
 ### Where settings are stored
 
-In the **portable build**, configuration lives next to `Funput.exe` so the whole app can travel on a USB stick. It picks a location in this order:
+The portable edition can keep `settings.json` next to `Funput.exe` so your settings travel with you. Funput checks these locations in order.
 
 | Order | Location | When it applies |
 | --- | --- | --- |
@@ -179,33 +155,29 @@ In the **portable build**, configuration lives next to `Funput.exe` so the whole
 | 2 | `<folder containing Funput.exe>\settings.json` | **The usual case** — when that folder is writable |
 | 3 | `%APPDATA%\Funput\settings.json` | Fallback, when the app's folder is read-only |
 
-:::info
-Putting the app in `C:\Program Files\Funput\` lands you in case 3, because that folder needs admin rights to write. Putting it in `%LOCALAPPDATA%\Programs\Funput\` keeps settings alongside the app.
-:::
+<FAQ id="read-only" question="Why are my settings in AppData?">
+
+Funput generally can’t write to `C:\Program Files\Funput\`. Use `%LOCALAPPDATA%\Programs\Funput\` to keep your settings beside the app.
+
+</FAQ>
 
 For the **Microsoft Store build**, Windows manages the install directory. Do not move or modify files in `WindowsApps`; use <SettingsPath inline items={["Settings", "Data"]} /> to export and import configuration.
 
 ## Known limitations
 
-:::danger[Typing does not work in apps running as Administrator]
+Windows may block typing in elevated windows such as Registry Editor. When possible, reopen the target app without administrator privileges.
 
-Task Manager, Registry Editor, some installers and admin tools run at a higher privilege level than Funput, so Windows **blocks** it from sending keystrokes into those windows. This is an OS security boundary, not an app bug.
+<FAQ id="windows-appearance" question="Why is the Settings background opaque on Windows 10?">
 
-**For the portable build:** right-click `Funput.exe` → **Run as administrator**. Funput will then type into both normal and elevated apps.
+Windows 10 version 1809 supports the Acrylic effect used in Control Center. The Mica background in Settings requires Windows 11.
 
-:::
-
-- **The portable build has no background update checks.** Choose **Check for updates…** yourself.
-- **The Store build updates through Microsoft Store.** Do not replace its executable manually.
-- **The portable build may show SmartScreen** on the first run. Only download it from the official GitHub Releases page.
+</FAQ>
 
 ## Updating
 
 ### Microsoft Store build
 
-Open Microsoft Store and check for Funput updates in its app management / Library section. The Store manages updates for this build; <SettingsPath inline items={["Settings", "About"]} /> displays **Cập nhật qua Microsoft Store** (Update through Microsoft Store), without GitHub download actions.
-
-The update methods below apply to the **portable build**.
+Open **Library** in Microsoft Store to check for updates. Leave the installed files in place so the Store can manage them.
 
 ### Portable in-app update
 
@@ -214,16 +186,7 @@ The update methods below apply to the **portable build**.
 | **System tray** | Right-click the Funput icon → **Check for updates…** |
 | **Settings** | <SettingsPath inline items={["Settings", "About", "Check for updates…"]} /> |
 
-When a newer version exists:
-
-1. The app reads the `funput-windows.json` manifest from GitHub Releases
-2. Downloads the new `.exe`
-3. **Verifies the Ed25519 signature** (same public key as the macOS build)
-4. Replaces the running executable and relaunches — **no sign-out required**
-
-:::info
-Funput **never checks for updates in the background** — you have to choose **Check for updates…**.
-:::
+Check for portable updates manually. Funput reads `funput-windows.json` from GitHub Releases, downloads the update, verifies its Ed25519 signature and restarts.
 
 ### Portable manual update
 
@@ -240,13 +203,11 @@ Quit Funput from the tray. Open <SettingsPath inline items={["Settings", "Apps"]
 
 ### Portable build
 
-The portable build has no uninstaller. Three things to clean up:
+:::caution
+Deleting the app folder also deletes the `settings.json` inside it. To keep your configuration, go to <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> before uninstalling.
+:::
 
-1. **Quit Funput** from the tray menu, then delete the folder holding the app.
-2. **Remove the launch-at-login entry**, if you enabled it.
-3. **Remove the fallback configuration** under `%APPDATA%`, if there is one.
-
-Run this in PowerShell (adjust the first path to wherever you put the app):
+Quit Funput from the system tray. The commands below remove the app folder, the startup entry and the fallback settings in `%APPDATA%`. Check the folder path on the first line before running them in PowerShell.
 
 ```powershell
 Remove-Item -Recurse "$env:LOCALAPPDATA\Programs\Funput"
@@ -254,45 +215,55 @@ Remove-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name 
 Remove-Item -Recurse "$env:APPDATA\Funput" -ErrorAction SilentlyContinue
 ```
 
-:::caution
-Deleting the app folder also deletes the `settings.json` inside it. To keep your configuration, go to <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> before uninstalling.
-:::
-
 ## Troubleshooting
 
-### SmartScreen blocks or warns
+<FAQ id="smartscreen-blocks-or-warns" question="What if SmartScreen warns me?">
 
 For the portable build, see [Install / first run](#install--first-run). Only download from the official [GitHub Releases](https://github.com/Funput/Funput/releases).
 
-### Typing does not work in apps running as Administrator
+</FAQ>
 
-See [Known limitations](#known-limitations). For the portable build, run Funput via **Run as administrator**.
+<FAQ id="typing-does-not-work-in-apps-running-as-administrator" question="Why can’t I type in an app running as administrator?">
 
-### `Funput-<version>.exe` disappeared after I ran it
+Try opening the app without administrator rights. If it requires elevation, you can right-click the portable `Funput.exe` and select **Run as administrator**. Only elevate a verified copy.
 
-That is expected. Funput renamed it to `Funput.exe` in the same folder — see [Install / first run](#install--first-run).
+</FAQ>
 
-### VNI typing produces no tone marks
+<FAQ id="funput-versionexe-disappeared-after-i-ran-it" question="Where did the versioned file go?">
+
+Look for `Funput.exe` in the same folder. The portable edition uses a stable file name after the first launch so the startup path stays the same.
+
+</FAQ>
+
+<FAQ id="vni-typing-produces-no-tone-marks" question="Why aren’t VNI tone marks appearing?">
 
 VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method in the Control Center or <SettingsPath inline items={["Settings", "Typing"]} />.
 
-### Funput does not start with Windows
+</FAQ>
+
+<FAQ id="funput-does-not-start-with-windows" question="How do I start Funput with Windows?">
 
 Enable **Launch at login** in <SettingsPath inline items={["Settings", "Overview"]} />. For the Store build, also check <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> if Windows disabled startup. For the portable build, if you moved `Funput.exe` to a different folder, toggle the option off and on again so Funput records the new path.
 
-### The Funput icon is missing from the system tray
+</FAQ>
 
-- Check the **hidden icons** area (the ^ arrow on the taskbar) — Windows usually hides new icons there.
-- Open Funput from Start (Store build) or run `Funput.exe` again (portable build). If Funput is already running, the second launch simply opens the Settings window — a sign the app is alive and the icon is only hidden.
-- Restart Windows if the app crashed silently.
+<FAQ id="the-funput-icon-is-missing-from-the-system-tray" question="Where is the Funput icon?">
 
-### Settings are not being saved
+Expand the hidden icons on the taskbar. If Funput is missing, open it from Start or run `Funput.exe`. If Settings opens, Funput is already running. Restart Windows if the app still doesn’t respond.
+
+</FAQ>
+
+<FAQ id="settings-are-not-being-saved" question="Why aren’t my settings saved?">
 
 The app's folder may be read-only. Check where `settings.json` actually lives using the table in [Where settings are stored](#where-settings-are-stored), or move the app to `%LOCALAPPDATA%\Programs\Funput\`.
 
-### The `.exe` looks corrupted
+</FAQ>
+
+<FAQ id="the-exe-looks-corrupted" question="How do I verify the download?">
 
 Compare the SHA-256 (see [Download](#download)) and re-download if it does not match.
+
+</FAQ>
 
 ## Need more help?
 
