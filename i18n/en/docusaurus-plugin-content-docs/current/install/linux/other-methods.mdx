@@ -13,7 +13,12 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <div className={styles.guideBody}>
 
-On most computers, install from the Funput repository to receive new releases through system updates. If that route does not fit your setup, open one of the options below. [Install from the Funput repository](./index.mdx)
+[Use the Funput repository](./index.mdx) to get updates with your system. For a different setup, choose an option based on your permissions and package format.
+
+- **No administrator access** · [Install for your account](#user-install)
+- **Need a specific version?** [Choose a release](#install-sh)
+- **Already have a DEB or RPM?** [Verify and install it](#releases)
+- **Distribution missing?** [Check other options](#unsupported-distros)
 
 <LinuxGuideDisclosure id="install-sh" label="Install with one command or choose a version">
 
@@ -22,6 +27,12 @@ This option requires administrator access. The installer detects your Linux dist
 On **Arch Linux**, follow the repository guide to install Funput and update the system in one operation. [Install Fcitx5 on Arch](./fcitx5.mdx#step-2-add-repo) or [install IBus on Arch](./ibus.mdx#install).
 
 Open **Terminal** and copy the command for the input method you use.
+
+**Preview the install commands before running them**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/install.sh | bash -s -- --dry-run
+```
 
 **Fcitx5**
 
@@ -33,12 +44,6 @@ curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/install.sh | bash -s -- --ibus
-```
-
-**Preview the install commands before running them**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/install.sh | bash -s -- --dry-run
 ```
 
 <LinuxGuideDisclosure label="Choose a release or skip the repository">

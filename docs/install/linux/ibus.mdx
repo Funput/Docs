@@ -20,13 +20,13 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <span id="when-to-choose-ibus" />
 
-Dùng hướng dẫn này nếu máy đang dùng IBus. Ba bước, khoảng 5 phút, không cần đăng xuất. Trên GNOME, bạn sẽ thêm Funput trong mục **Nguồn nhập** của Cài đặt.
+Nếu máy đã dùng IBus, bạn có thể thêm Funput trong khoảng 5 phút. Trên GNOME, bạn sẽ chọn bộ gõ trong **Nguồn nhập** mà không cần đăng xuất.
 
 <GuideSteps>
 
 <GuideStep n={1} id="install" title="Cài gói Funput cho IBus" meta="Khoảng 2 phút. Chạy lệnh trong Terminal.">
 
-Mở **Terminal** từ menu ứng dụng rồi chọn bản phân phối bên dưới. Nếu máy đã thêm kho `repo.funput.app`, bắt đầu ở **Cài gói**. Nếu đây là lần đầu dùng kho Funput, chạy cả hai khối lệnh theo thứ tự.
+Chọn bản phân phối Linux của bạn. Mở **Terminal** và chạy lần lượt các lệnh bên dưới. Nếu máy đã có kho `repo.funput.app`, bạn có thể bỏ qua bước thêm kho.
 
 <DistroPicker compact>
 <DistroFamily id="debian">
@@ -95,6 +95,8 @@ sudo pacman -Syu funput-ibus
 </DistroFamily>
 </DistroPicker>
 
+Khi Terminal trở lại dấu nhắc, kiểm tra xem có thông báo lỗi nào không. Nếu APT báo thiếu gói, hãy [kiểm tra các gói phụ thuộc](./troubleshooting.mdx#apt-dependency-error) trước khi tiếp tục.
+
 <LinuxGuideDisclosure label="Terminal hỏi mật khẩu hoặc bạn thiếu quyền cài đặt?">
 
 - Nếu `sudo` hỏi mật khẩu, nhập mật khẩu tài khoản rồi nhấn **Enter**. Terminal không hiện ký tự khi bạn gõ, đó là bình thường.
@@ -122,9 +124,13 @@ Chuyển sang **Funput** từ biểu tượng ngôn ngữ trên thanh hệ thố
 
 <GuideStep n={3} id="try-typing" title="Gõ thử tiếng Việt">
 
-Mở ứng dụng **Funput** để chọn **Telex** hoặc **VNI**. Sau đó mở một trình soạn thảo văn bản và gõ giống hoạt cảnh dưới đây.
+Chọn **Telex** hoặc **VNI** trong Funput. Mở trình soạn thảo văn bản, gõ theo mẫu rồi nhấn phím cách. Bạn sẽ thấy chữ **tiếng**.
 
 <TypingDemo />
+
+[Luyện gõ Telex](../../playground.mdx?method=telex) · [Luyện gõ VNI](../../playground.mdx?method=vni)
+
+[Chưa thấy chữ có dấu? Kiểm tra nguồn nhập IBus.](#troubleshooting)
 
 </GuideStep>
 
@@ -134,10 +140,27 @@ Mở ứng dụng **Funput** để chọn **Telex** hoặc **VNI**. Sau đó m�
 
 Nếu đã thêm kho Funput, bạn có thể nhận bản mới khi cập nhật phần mềm trên máy. Nếu dùng Terminal, chỉ chạy lệnh dành cho bản phân phối của bạn.
 
+**Debian / Ubuntu**
+
 ```bash
 sudo apt update && sudo apt upgrade funput-ibus   # Debian / Ubuntu
+```
+
+**Fedora**
+
+```bash
 sudo dnf upgrade funput-ibus                      # Fedora
+```
+
+**openSUSE**
+
+```bash
 sudo zypper update funput-ibus                    # openSUSE
+```
+
+**Arch Linux (cập nhật cả hệ thống)**
+
+```bash
 sudo pacman -Syu                                  # Arch (cập nhật cả hệ thống)
 ```
 

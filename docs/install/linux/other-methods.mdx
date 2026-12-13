@@ -13,7 +13,12 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <div className={styles.guideBody}>
 
-Với đa số máy, hãy cài từ kho Funput để nhận bản mới cùng các bản cập nhật hệ thống. Nếu cách đó chưa phù hợp, mở một mục bên dưới. [Hướng dẫn cài từ kho Funput](./index.mdx)
+Bạn có thể [cài từ kho Funput](./index.mdx) để nhận bản mới khi cập nhật hệ thống. Nếu cần cách khác, hãy chọn theo quyền trên máy và loại gói bạn muốn cài.
+
+- **Không có quyền quản trị** · [Cài cho tài khoản của bạn](#user-install)
+- **Cần một phiên bản cụ thể** · [Chọn phiên bản khi cài](#install-sh)
+- **Đã tải gói DEB hoặc RPM** · [Kiểm tra và cài gói](#releases)
+- **Không thấy bản phân phối của bạn** · [Xem các lựa chọn khác](#unsupported-distros)
 
 <LinuxGuideDisclosure id="install-sh" label="Cài nhanh bằng một lệnh hoặc chọn phiên bản">
 
@@ -22,6 +27,12 @@ Cách này cần quyền quản trị. Lệnh cài tự nhận diện bản Linu
 Trên Arch Linux `x86_64`, dùng hướng dẫn cài từ kho để cài Funput và cập nhật hệ thống trong cùng một lần chạy. [Cài Fcitx5 trên Arch](./fcitx5.mdx#step-2-add-repo) hoặc [cài IBus trên Arch](./ibus.mdx#install).
 
 Mở **Terminal** rồi sao chép lệnh cho bộ gõ bạn dùng.
+
+**Xem trước các lệnh cài mà chưa chạy**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/install.sh | bash -s -- --dry-run
+```
 
 **Fcitx5**
 
@@ -33,12 +44,6 @@ curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/install.sh | bash -s -- --ibus
-```
-
-**Xem trước các lệnh cài mà chưa chạy**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/Funput/Funput/main/platforms/linux/install.sh | bash -s -- --dry-run
 ```
 
 <LinuxGuideDisclosure label="Cài một phiên bản cụ thể hoặc cài không thêm kho">

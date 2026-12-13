@@ -13,9 +13,21 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <div className={styles.guideBody}>
 
-Mở mục khớp với vấn đề bạn gặp sau khi cài. Nếu đang cài lần đầu, hãy bắt đầu từ [bước thiết lập Fcitx5 trên máy](./fcitx5.mdx#step-3-wire-session).
+Nếu mới cài, hãy [thiết lập Fcitx5 cho môi trường làm việc](./fcitx5.mdx#step-3-wire-session) trước. Nếu đã đăng nhập lại mà vẫn chưa gõ được, hãy [xem cấu hình Fcitx5 đang dùng](#verify).
 
 ## Kiểm tra theo trường hợp
+
+<LinuxGuideDisclosure id="verify" label="Xem máy đã nạp những thiết lập nào">
+
+Mở Terminal sau khi đăng nhập lại và chạy:
+
+```bash
+fcitx5-diagnose
+```
+
+Kết quả cho biết Fcitx5 đang đọc các biến nào và đã nạp bộ gõ nào. Nếu Funput đã được chọn nhưng bạn vẫn chưa gõ được, xem [trang xử lý sự cố](./troubleshooting.mdx).
+
+</LinuxGuideDisclosure>
 
 <LinuxGuideDisclosure id="where-to-set" label="Đăng nhập lại rồi nhưng máy chưa nhận thiết lập">
 
@@ -76,18 +88,6 @@ env QT_IM_MODULE=fcitx wps
 <LinuxGuideDisclosure id="kde-no-restart" label="Cần nạp lại Fcitx5 trên KDE Wayland">
 
 Nếu đã chọn Fcitx5 trong **System Settings → Virtual Keyboard**, hãy **lưu công việc, đăng xuất rồi đăng nhập lại**. KDE cấp kết nối bộ gõ khi bạn đăng nhập. Dùng `fcitx5 -r` hoặc chọn **Restart** ở khay hệ thống có thể làm mất kết nối này đến lần đăng nhập sau.
-
-</LinuxGuideDisclosure>
-
-<LinuxGuideDisclosure id="verify" label="Xem máy đã nạp những thiết lập nào">
-
-Mở Terminal sau khi đăng nhập lại và chạy:
-
-```bash
-fcitx5-diagnose
-```
-
-Kết quả cho biết Fcitx5 đang đọc các biến nào và đã nạp bộ gõ nào. Nếu Funput đã được chọn nhưng bạn vẫn chưa gõ được, xem [trang xử lý sự cố](./troubleshooting.mdx).
 
 </LinuxGuideDisclosure>
 

@@ -19,13 +19,13 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <div className={styles.guideBody}>
 
-Bốn bước, khoảng 10 phút, có một lần đăng xuất. Bạn cần mở **Terminal** và biết mật khẩu đăng nhập máy. [Đang dùng IBus trên GNOME?](./ibus.mdx)
+Dành khoảng 10 phút để cài đặt. Bạn sẽ cần Terminal và mật khẩu quản trị. Hãy lưu công việc trước khi đăng xuất ở bước 2. [Nếu máy đã dùng IBus, xem hướng dẫn IBus](./ibus.mdx).
 
 <GuideSteps>
 
 <GuideStep n={1} id="step-2-add-repo" title="Cài gói Funput" meta="Khoảng 2 phút. Chạy lệnh trong Terminal.">
 
-Mở **Terminal** từ menu ứng dụng, chọn bản Linux của bạn bên dưới rồi chạy lệnh theo thứ tự. Nếu đã thêm kho Funput, chuyển thẳng đến **Cài gói**.
+Chọn bản phân phối Linux của bạn. Mở **Terminal** và chạy lần lượt các lệnh bên dưới. Nếu máy đã có kho `repo.funput.app`, bạn có thể bỏ qua bước thêm kho.
 
 <DistroPicker compact>
 <DistroFamily id="debian">
@@ -94,6 +94,8 @@ Arch không tự cài cửa sổ cấu hình Fcitx5 và phần giúp ứng dụn
 
 </DistroFamily>
 </DistroPicker>
+
+Khi Terminal trở lại dấu nhắc, kiểm tra xem có thông báo lỗi nào không. Nếu APT báo thiếu gói, hãy [kiểm tra các gói phụ thuộc](./troubleshooting.mdx#apt-dependency-error) trước khi tiếp tục.
 
 <LinuxGuideDisclosure label="Terminal hỏi mật khẩu hoặc báo thiếu curl">
 
@@ -236,11 +238,13 @@ Chọn **Funput** từ biểu tượng Fcitx5 gần đồng hồ. Khi đang gõ 
 
 <GuideStep n={4} id="step-5-verify" title="Gõ thử tiếng Việt">
 
-Mở ứng dụng **Funput** để chọn **Telex** hoặc **VNI**. Sau đó mở một trình soạn thảo văn bản và gõ giống hoạt cảnh dưới đây.
+Chọn **Telex** hoặc **VNI** trong Funput. Mở trình soạn thảo văn bản, gõ theo mẫu rồi nhấn phím cách. Bạn sẽ thấy chữ **tiếng**.
 
 <TypingDemo />
 
-Nếu vẫn ra chữ không dấu, kiểm tra xem **Funput** đã được chọn trong Fcitx5 chưa và chế độ tiếng Việt đã bật chưa. Nếu vẫn chưa được, xem [các bước kiểm tra khi Funput không gõ được tiếng Việt](./troubleshooting.mdx#typing-does-nothing).
+[Luyện gõ Telex](../../playground.mdx?method=telex) · [Luyện gõ VNI](../../playground.mdx?method=vni)
+
+Nếu chữ vẫn chưa có dấu, [kiểm tra bộ gõ và phiên đăng nhập](./troubleshooting.mdx#typing-does-nothing).
 
 </GuideStep>
 
@@ -259,10 +263,27 @@ Nếu vẫn ra chữ không dấu, kiểm tra xem **Funput** đã được chọ
 
 Nếu cài từ kho, bạn có thể nhận bản Funput mới khi cập nhật phần mềm trên máy. Nếu cập nhật qua Terminal, chỉ chạy lệnh dành cho bản phân phối bạn dùng.
 
+**Debian / Ubuntu**
+
 ```bash
 sudo apt update && sudo apt upgrade funput   # Debian / Ubuntu
+```
+
+**Fedora**
+
+```bash
 sudo dnf upgrade funput                      # Fedora
+```
+
+**openSUSE**
+
+```bash
 sudo zypper update funput                    # openSUSE
+```
+
+**Arch Linux (cập nhật cả hệ thống)**
+
+```bash
 sudo pacman -Syu                             # Arch (cập nhật cả hệ thống)
 ```
 

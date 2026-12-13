@@ -12,7 +12,7 @@ import Chooser, {ChoiceRow, LinkCards, LinkIcon} from '@site/src/components/Linu
 
 <div className={styles.overview}>
 
-Funput for Linux comes in two builds, **Fcitx5** and **IBus**. Both support **Telex** and **VNI**. Choose the one that fits your desktop to see how to install and enable Funput.
+Already using **IBus** on GNOME? Keep it to use your usual keyboard switcher. For KDE Plasma, WPS Office or a first installation with no existing input framework, choose **Fcitx5**.
 
 {/* Keep links to the former setup steps near the Fcitx5 guide. */}
 <span id="step-1-check-session" />
@@ -31,7 +31,7 @@ Funput for Linux comes in two builds, **Fcitx5** and **IBus**. Both support **Te
 <span className={styles.recommendation}>Recommended</span>
 </div>
 
-Choose Fcitx5 if you are unsure where to start or often type in WPS Office.
+Install `funput`, configure your desktop session and add Funput to Fcitx5.
 
 <dl className={styles.package}>
   <div>
@@ -58,7 +58,7 @@ Choose Fcitx5 if you are unsure where to start or often type in WPS Office.
 <h2 id="ibus">IBus</h2>
 </div>
 
-Choose IBus if your desktop already uses it, as Ubuntu with GNOME commonly does, and you want to keep switching input methods the same way.
+Add Funput directly to the input sources in GNOME Settings.
 
 <dl className={styles.package}>
   <div>
@@ -114,6 +114,8 @@ Pick [Fcitx5](./fcitx5.mdx), the recommended choice for most machines.
 Open the **Funput** app to choose a typing method and shortcuts. If you installed Funput from its repository, new releases arrive with your system updates.
 
 <LinkCards>
+
+- <LinkIcon name="keyboard" /> [Practice typing](../../playground.mdx) <span>Follow a Telex or VNI example</span>
 
 - <LinkIcon name="keyboard" /> [Telex and VNI typing guide](../../input-methods/vietnamese.mdx) <span>Which key adds which mark</span>
 - <LinkIcon name="update" /> [Update the Fcitx5 build](./fcitx5.mdx#update) <span>Update commands for each distribution</span>
