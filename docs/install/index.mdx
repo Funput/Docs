@@ -3,19 +3,24 @@ title: Tổng quan cài đặt
 sidebar_position: 1
 ---
 
+import {DownloadCard, DownloadGrid} from '@site/src/components/Guide';
 import PlatformGrid from '@site/src/components/Help/PlatformGrid';
 
 # Tổng quan cài đặt
 
-Funput hỗ trợ **iPhone**, **iPad**, **Android**, **macOS**, **Windows** và **Linux**. Chọn hướng dẫn phù hợp với hệ điều hành bạn đang dùng:
+Chọn thiết bị để xem cách cài đặt, bật bộ gõ và gõ thử tiếng Việt.
 
-<PlatformGrid/>
+<PlatformGrid />
 
 ## Tải xuống \{#downloads\}
 
-- **iPhone và iPad:** [Funput trên App Store](https://apps.apple.com/vn/app/id6788829996)
-- **Android:** [Funput trên Google Play](https://play.google.com/store/apps/details?id=app.funput.funput)
-- **Windows:** [Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)
-- **macOS, Linux và bản Windows portable:** [Bản phát hành trên GitHub](https://github.com/Funput/Funput/releases)
+Nếu đã biết cách cài đặt, bạn có thể tải Funput trực tiếp từ các nguồn sau.
 
-Mỗi bản phát hành trên GitHub kèm file checksum **SHA-256** (`.sha256`) để bạn kiểm tra tính toàn vẹn của file tải về.
+<DownloadGrid>
+  <DownloadCard platform="mobile" file="App Store" href="https://apps.apple.com/vn/app/id6788829996">iPhone và iPad</DownloadCard>
+  <DownloadCard platform="mobile" file="Google Play" href="https://play.google.com/store/apps/details?id=app.funput.funput">Điện thoại và máy tính bảng Android</DownloadCard>
+  <DownloadCard platform="desktop" file="Microsoft Store" href="https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS">Windows</DownloadCard>
+  <DownloadCard platform="desktop" file="GitHub Releases" href="https://github.com/Funput/Funput/releases">macOS, Linux và Windows portable</DownloadCard>
+</DownloadGrid>
+
+Với tệp tải từ GitHub, hãy đối chiếu mã **SHA-256** của tệp với mã trong tệp `.sha256` đi kèm trước khi cài.
