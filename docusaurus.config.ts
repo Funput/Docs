@@ -7,7 +7,7 @@ const FACEBOOK_URL = 'https://www.facebook.com/FunputIME';
 const APP_STORE_URL = 'https://apps.apple.com/vn/app/id6788829996';
 const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=app.funput.funput';
-const DOCS_EDIT_BASE = `${GITHUB_URL}/tree/main/Docs`;
+const DOCS_EDIT_BASE = 'https://github.com/Funput/Docs/edit/main/';
 
 const config: Config = {
   title: 'Funput',
@@ -32,29 +32,12 @@ const config: Config = {
     facebookUrl: FACEBOOK_URL,
   },
 
-  headTags: [
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'preconnect',
-        href: 'https://fonts.googleapis.com',
-      },
-    },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossorigin: 'anonymous',
-      },
-    },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
-      },
-    },
+  themes: [
+    ['@easyops-cn/docusaurus-search-local', {
+      indexBlog: false,
+      hashed: false,
+      searchBarShortcut: false,
+    }],
   ],
 
   // Self-hosted Umami analytics for docs.funput.app.
@@ -114,7 +97,7 @@ const config: Config = {
       },
     ],
     colorMode: {
-      defaultMode: 'dark',
+      defaultMode: 'light',
       respectPrefersColorScheme: true,
     },
     navbar: {

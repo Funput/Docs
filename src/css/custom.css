@@ -1,197 +1,245 @@
-/**
- * Funput brand theme for Docusaurus (Infima).
- * Palette aligned with logo gradients and landing-page/src/styles.css.
- */
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
 
 :root {
-  /* Brand tokens (shared) */
-  --funput-orange-50: #fff7ed;
-  --funput-orange-100: #ffedd5;
-  --funput-orange-500: #f97316;
-  --funput-orange-600: #ea580c;
-  --funput-orange-700: #c2410c;
-  --funput-orange-logo: #ffa43f;
-
-  --funput-pink-500: #ec4899;
-  --funput-pink-logo: #f600a5;
-
-  --funput-purple-500: #a855f7;
-  --funput-purple-logo: #9f00ee;
-
-  --funput-blue-500: #1e72ff;
-  --funput-cyan-500: #38bdf8;
-  --funput-cyan-logo: #25d9f6;
-
-  --funput-dark-950: #09090b;
-  --funput-dark-900: #121214;
-  --funput-dark-800: #1a1a1e;
-  --funput-dark-700: #26262b;
-  --funput-dark-600: #3f3f46;
-
-  /* Light mode — warm orange primary from logo top ribbon */
-  --ifm-color-primary: var(--funput-orange-500);
-  --ifm-color-primary-dark: var(--funput-orange-600);
-  --ifm-color-primary-darker: var(--funput-orange-700);
-  --ifm-color-primary-darkest: #9a3412;
-  --ifm-color-primary-light: #fb923c;
-  --ifm-color-primary-lighter: #fdba74;
-  --ifm-color-primary-lightest: var(--funput-orange-100);
-
-  --ifm-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
-  --ifm-heading-font-family: var(--ifm-font-family-base);
-  --ifm-code-font-size: 95%;
-  --ifm-link-color: var(--funput-orange-600);
-  --ifm-link-hover-color: var(--funput-orange-700);
-
-  --ifm-footer-background-color: #fafafa;
-  --ifm-footer-color: #52525b;
-  --ifm-footer-title-color: #18181b;
-  --ifm-footer-link-color: #3f3f46;
-  --ifm-footer-link-hover-color: var(--funput-orange-600);
-
-  --ifm-toc-border-color: #e4e4e7;
-
-  --docusaurus-highlighted-code-line-bg: rgba(249, 115, 22, 0.12);
+  --paper: #f7f5ef;
+  --surface: white;
+  --ink: #24251f;
+  --muted: #5e6257;
+  --accent: #e94e25;
+  --link: #ba3919;
+  --sage: #e8eddb;
+  --line: #deded4;
 }
-
-/* Dark mode — logo on black; brighter accents on zinc surfaces */
-[data-theme='dark'] {
-  --ifm-color-primary: var(--funput-orange-logo);
-  --ifm-color-primary-dark: var(--funput-orange-500);
-  --ifm-color-primary-darker: var(--funput-orange-600);
-  --ifm-color-primary-darkest: var(--funput-orange-700);
-  --ifm-color-primary-light: #ffb86a;
-  --ifm-color-primary-lighter: #ffc98a;
-  --ifm-color-primary-lightest: #ffe4c4;
-
-  --ifm-background-color: var(--funput-dark-950);
-  --ifm-background-surface-color: var(--funput-dark-900);
-  --ifm-navbar-background-color: var(--funput-dark-900);
-  --ifm-footer-background-color: var(--funput-dark-900);
-  --ifm-footer-color: #a1a1aa;
-  --ifm-footer-title-color: #f4f4f5;
-  --ifm-footer-link-color: #d4d4d8;
-  --ifm-footer-link-hover-color: var(--funput-orange-logo);
-
-  --ifm-font-color-base: #f4f4f5;
-  --ifm-font-color-secondary: #a1a1aa;
-  --ifm-link-color: var(--funput-orange-logo);
-  --ifm-link-hover-color: #ffb86a;
-
-  --ifm-menu-color: #e4e4e7;
-  --ifm-menu-color-active: var(--funput-orange-logo);
-  --ifm-navbar-link-color: #e4e4e7;
-  --ifm-navbar-link-hover-color: var(--funput-orange-logo);
-
-  --ifm-color-emphasis-100: var(--funput-dark-800);
-  --ifm-color-emphasis-200: var(--funput-dark-700);
-  --ifm-color-emphasis-300: var(--funput-dark-600);
-
-  --ifm-toc-border-color: var(--funput-dark-700);
-  --ifm-hr-border-color: var(--funput-dark-700);
-  --ifm-table-border-color: var(--funput-dark-700);
-  --ifm-color-secondary-dark: var(--funput-dark-800);
-
-  --docusaurus-highlighted-code-line-bg: rgba(255, 164, 63, 0.15);
+html[data-theme=dark] {
+  --paper: #111116;
+  --surface: #1b1b24;
+  --ink: #f5f4f8;
+  --muted: #b4b3c2;
+  --accent: #ff8965;
+  --link: #ff8965;
+  --sage: #20242b;
+  --line: #343440;
 }
-
-/* Text selection — matches landing page */
-::selection {
-  background-color: rgba(249, 115, 22, 0.3);
-  color: #ffffff;
+html:root {
+  --wash: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --ifm-font-family-base: 'Be Vietnam Pro', sans-serif;
+  --ifm-line-height-base: 1.75;
+  --ifm-heading-line-height: 1.3;
+  --ifm-background-color: var(--paper);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-font-color-base: var(--ink);
+  --ifm-font-color-secondary: var(--muted);
+  --ifm-color-primary: var(--link);
+  --ifm-color-primary-dark: var(--link);
+  --ifm-color-primary-light: var(--accent);
+  --ifm-link-color: var(--link);
+  --ifm-link-hover-color: var(--link);
+  --ifm-menu-color: var(--muted);
+  --ifm-menu-color-active: var(--link);
+  --ifm-menu-color-background-active: var(--wash);
+  --ifm-menu-color-background-hover: var(--sage);
+  --ifm-menu-link-padding-vertical: .68rem;
+  --ifm-global-radius: 12px;
+  --ifm-code-font-size: 86%;
+  --ifm-code-background: var(--sage);
+  --ifm-toc-border-color: var(--line);
+  --ifm-toc-link-color: var(--muted);
+  --ifm-table-border-color: var(--line);
+  --ifm-hr-border-color: var(--line);
+  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-navbar-shadow: 0 1px var(--line);
+  --ifm-navbar-link-color: var(--ink);
+  --ifm-footer-background-color: var(--paper);
+  --ifm-footer-color: var(--muted);
+  --ifm-footer-title-color: var(--ink);
+  --ifm-footer-link-color: var(--muted);
+  --ifm-footer-link-hover-color: var(--link);
+  --doc-sidebar-width: 264px;
+  /* Existing Linux controls */
+  --funput-orange-50: var(--paper);
+  --funput-orange-100: var(--wash);
+  --funput-orange-500: var(--accent);
+  --funput-orange-600: var(--link);
+  --funput-orange-700: var(--link);
+  --funput-dark-700: var(--line);
+  --funput-dark-900: var(--surface);
 }
-
-[data-theme='dark'] ::selection {
-  background-color: rgba(255, 164, 63, 0.35);
-  color: #ffffff;
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent) }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+h1, .navbar__title { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-serif; font-weight: 800; letter-spacing: -.04em }
+.navbar { font-size: .9rem; padding-inline: clamp(1rem, 2vw, 2rem) }
+.navbar__title { font-size: 1.38rem }
+.navbar__brand { padding-right: 1.3rem; border-right: 1px solid var(--line); margin-right: .5rem }
+.navbar__logo { height: 2.2rem }
+.navbar__inner, [class^=docRoot_], .footer .container { max-width: 1440px; margin-inline: auto }
+.navbar__items--right { gap: .25rem }
+.navbar__item { padding-inline: .6rem }
+.guide-search, .guide-dialog header, .guide-dialog a {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
 }
-
-/* Hero banner gradient echoing logo spine (orange → purple → blue) */
-.hero--primary {
-  --ifm-hero-text-color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    var(--funput-orange-600) 0%,
-    var(--funput-purple-logo) 52%,
-    var(--funput-blue-500) 100%
-  );
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--ifm-hero-text-color);
+.guide-search {
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: .85rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
 }
-
-.hero--primary .hero__title,
-.hero--primary .hero__subtitle {
-  color: var(--ifm-hero-text-color);
+.guide-search kbd { margin-left: auto; font-size: .78rem; background: var(--paper); border-color: var(--line); box-shadow: none }
+.guide-dialog {
+  margin: 12vh auto auto;
+  max-height: 75vh;
+  width: min(560px,92vw);
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
 }
+.guide-dialog::backdrop { background: #12131170; backdrop-filter: blur(4px) }
+.guide-dialog > div { padding: 1rem }
+.guide-dialog header { padding: 0 .5rem .75rem; border-bottom: 1px solid var(--line) }
+.guide-dialog :is(input,button) { font: inherit; color: inherit; background: transparent; border: none }
+.guide-dialog button { display: flex; cursor: pointer }
+.guide-dialog input { flex: 1; min-width: 0; font-size: 1rem }
+.guide-dialog [role=status]:not(:empty) { padding: 1rem; color: var(--muted) }
+.guide-dialog a { padding: .8rem; color: var(--ink); border-radius: 10px }
+.guide-dialog a:hover, .guide-dialog a:focus { background: var(--sage); text-decoration: none }
+.guide-dialog small { margin-left: auto; color: var(--muted) }
+.guide-dialog svg { flex-shrink: 0 }
 
-.hero--primary .hero__subtitle {
-  opacity: 0.92;
-}
-
-[data-theme='dark'] .hero--primary {
-  --ifm-hero-text-color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    rgba(249, 115, 22, 0.92) 0%,
-    rgba(159, 0, 238, 0.88) 50%,
-    rgba(30, 114, 255, 0.9) 100%
-  );
-}
-
-[data-theme='dark'] .hero--primary .hero__subtitle {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Footer — theme-aware surface matching navbar/docs */
-.footer {
-  border-top: 1px solid var(--ifm-toc-border-color);
-  position: relative;
-}
-
-/* Brand hairline echoing the hero gradient (orange → purple → blue) */
-.footer::before {
+/* Navigation */
+.theme-doc-sidebar-container .menu { padding: 2rem 1rem; font-size: .9rem }
+.menu__link { border-radius: 10px; line-height: 1.5; gap: .7rem }
+.menu__link--sublist:not([aria-current]) { color: var(--ink); font-weight: 600 }
+.menu__list .menu__list { padding-left: .45rem }
+.menu__list-item-collapsible { border-radius: 10px }
+.menu__link[href$="/intro"] { --symbol: url('/img/platform/book.svg') }
+.menu__link[href$="/install/"] { --symbol: url('/img/platform/download.svg') }
+.menu__link[href$="/vietnamese"] { --symbol: url('/img/platform/keyboard.svg') }
+.menu__link[href$="/ios"] { --symbol: url('/img/platform/ios.svg') }
+.menu__link[href$="/macos"] { --symbol: url('/img/platform/apple.svg') }
+.menu__link[href$="/android"] { --symbol: url('/img/platform/android.svg') }
+.menu__link[href$="/windows"] { --symbol: url('/img/platform/windows.svg') }
+.menu__link:is([href$="/linux/"],[href$="/linux"]) { --symbol: url('/img/platform/linux.svg') }
+.menu__link:is([href$="/intro"],[href$="/install/"],[href$="/vietnamese"],[href$="/ios"],[href$="/macos"],[href$="/android"],[href$="/windows"],[href$="/linux/"],[href$="/linux"])::before {
   content: '';
-  position: absolute;
-  inset: -1px 0 auto 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--funput-orange-500) 0%,
-    var(--funput-purple-logo) 52%,
-    var(--funput-blue-500) 100%
-  );
-  opacity: 0.9;
+  flex: 0 0 18px;
+  height: 18px;
+  mask: var(--symbol) center/contain no-repeat;
+  background: currentColor;
 }
+.theme-doc-sidebar-menu > li + li { margin-top: .75rem }
+.theme-doc-sidebar-menu > li:last-child:not(:first-child) { border-top: 1px solid var(--line); padding-top: .75rem }
+.menu__link[aria-current=page] { font-weight: 600 }
+.theme-doc-toc-desktop { font-size: .81rem; line-height: 1.55 }
+.theme-doc-toc-desktop::before { content: 'Trong trang này'; font-weight: 600; display: block; margin: 0 0 .7rem 1rem }
+html[lang=en] .theme-doc-toc-desktop::before { content: 'On this page' }
+.table-of-contents__link--active { font-weight: 600 }
+.table-of-contents li { margin-block: .65rem }
+.breadcrumbs__link { color: var(--muted) }
+.breadcrumbs__item--active .breadcrumbs__link { color: var(--link); background: var(--wash) }
 
-.footer__title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 0.875rem;
+/* Reader */
+.theme-doc-markdown { overflow-wrap: anywhere }
+.markdown h1 { font-size: clamp(2rem,3.2vw,2.85rem); margin: 1.5rem 0 1rem }
+.markdown h2 { font-size: 1.55rem; letter-spacing: -.03em; margin-top: 2.6rem }
+.markdown h3 { font-size: 1.2rem; letter-spacing: -.015em }
+.markdown h4 { font-size: 1.05rem }
+.markdown :is(header,h1) + p { font-size: 1.08rem; color: var(--muted) }
+html[class*="docs-doc-id-install/macos"] .markdown h1::before {
+  content: '';
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  margin-right: .3em;
+  mask: url('/img/platform/apple.svg') center/contain no-repeat;
+  background: currentColor;
 }
-
-.footer__item {
-  padding: 0.25rem 0;
+.markdown :is(p,li,td) a { text-decoration: underline; text-underline-offset: .2em }
+.markdown table {
+  width: 100%;
+  display: table;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  font-size: .925rem;
+  overflow: hidden;
 }
-
-.footer__link-item {
-  font-size: 0.9375rem;
-  transition: color 150ms ease;
+.markdown table :is(th,td) { padding: .85rem 1rem; border: none; vertical-align: top; text-align: left }
+.markdown table th { background: var(--sage); font-weight: 600 }
+.markdown table tr { background: transparent }
+.markdown table td { border-top: 1px solid var(--line) }
+.markdown table td:first-child { min-width: 8rem }
+.markdown table code { white-space: normal }
+.markdown .alert {
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--paper));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) 7%, var(--surface));
+  padding: 1.2rem 1.35rem;
+  box-shadow: none;
+  --tone: #5991c2;
+  --ifm-alert-foreground-color: var(--ink);
 }
+.markdown .alert--danger { --tone: #dc5436 }
+.markdown .alert--warning { --tone: #cd960f }
+.markdown .alert--success { --tone: #62904c }
+.markdown [class*="admonitionHeading"] { text-transform: none; font-size: 1rem; line-height: 1.55 }
+.theme-code-block { border: 1px solid var(--line); box-shadow: none; border-radius: 12px }
+.tabs__item { padding: .65rem 1rem; font-size: .9rem }
+.pagination-nav__link { background: var(--surface); border-color: var(--line); padding: 1.15rem }
+.pagination-nav__label { font-weight: 600 }
+.pagination-nav__link--prev .pagination-nav__label::before { content: '← ' }
+.pagination-nav__link--next .pagination-nav__label::after { content: ' →' }
+.footer { border-top: 1px solid var(--line); font-size: .9rem }
+.footer__title { font-size: .9rem }
 
-.footer__copyright {
-  font-size: 0.875rem;
-  opacity: 0.85;
+.hero--primary { background: var(--sage); color: var(--ink) }
+.hero--primary .button { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.hero--primary .button--outline { background: transparent; color: var(--ink) }
+
+@media (min-width: 997px) {
+  .guide-search { position: absolute; left: 47%; top: 50%; transform: translate(-50%,-50%); width: clamp(240px,25vw,380px) }
+  main[class^=docMainContainer] > .container { padding-inline: min(3vw,3rem); max-width: 1120px !important }
+  main .row:has(> [class*="docItemCol"]) { justify-content: center }
+  main .row > .col[class*="docItemCol"] { flex: 1 1 0; min-width: 0 }
+  /* Override the theme's important 75% width in its own cascade layer. */
+  @layer docusaurus.theme-classic {
+    main .row > .col[class*="docItemCol"] { max-width: 792px !important }
+  }
+  main .col:has(> .theme-doc-toc-desktop) { flex: 0 0 236px; max-width: 236px; padding-right: 0 }
 }
-
-.footer__copyright a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (min-width: 997px) and (max-width: 1199px) {
+  main .col:has(> .theme-doc-toc-desktop) { display: none }
+  article .theme-doc-toc-mobile { display: block }
+  .navbar__item { padding-inline: .3rem }
 }
-
-.footer__copyright a:hover {
-  color: var(--ifm-footer-link-hover-color);
+@media (max-width: 996px) {
+  .guide-search :is(span,kbd) { display: none }
+  .guide-search { padding: .72rem }
+  .theme-doc-markdown { font-size: 1rem }
+  .navbar__brand { border: none }
+  .navbar__title::after { content: ' / Docs'; color: var(--muted); font-size: .95rem; letter-spacing: 0 }
+}
+@media (max-width: 640px) {
+  .markdown table { display: block; overflow-x: auto; font-size: .85rem }
+  .markdown table :is(th,td) { padding: .65rem }
+  .markdown table td:first-child { min-width: 6rem }
+  .pagination-nav { grid-template-columns: 1fr }
+  .pagination-nav__link--next { grid-column: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important }
 }
