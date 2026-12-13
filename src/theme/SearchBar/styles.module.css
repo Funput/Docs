@@ -1,0 +1,250 @@
+html:has(.dialog[open]) {
+  overflow: hidden;
+}
+.dialog {
+  margin: min(12dvh, 112px) auto auto;
+  width: min(640px, 94vw);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 80px #08061638,
+    0 4px 18px #08061616;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.dialog::backdrop {
+  background: #10101965;
+  backdrop-filter: blur(5px);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(78dvh, 660px, calc(var(--visible-height, 100dvh) - 15dvh));
+}
+.field,
+.row,
+.keys,
+.keys span,
+.status {
+  display: flex;
+  align-items: center;
+}
+.dialog svg {
+  flex: none;
+}
+.field {
+  flex: none;
+  padding: 14px 18px 14px 23px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.field:focus-within {
+  color: var(--link);
+  border-color: color-mix(in srgb, var(--link) 35%, var(--line));
+}
+.field input,
+.field button {
+  font: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  caret-color: var(--link);
+  font-size: 17px;
+  outline: none;
+}
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.field button {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  min-width: 36px;
+  border-radius: 9px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.field button:hover {
+  color: var(--link);
+  background: var(--wash);
+}
+.close span {
+  display: none;
+}
+.dialog kbd {
+  display: inline-grid;
+  place-items: center;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 4px;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px var(--line);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  font-family: inherit;
+}
+.close kbd {
+  background: var(--paper);
+  height: 26px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.body {
+  padding: 0 12px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 10px;
+}
+.heading,
+.status:not(:empty) {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 20px 12px 9px;
+  gap: 8px;
+}
+.row,
+.device {
+  color: var(--ink);
+  font-weight: 500;
+  border-radius: 11px;
+}
+.row {
+  padding: 11px 13px;
+  gap: 14px;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.row svg {
+  color: var(--muted);
+}
+.row svg:last-child {
+  margin-left: auto;
+}
+.row small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.devices {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 12px 10px 5px;
+}
+.device {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.platform {
+  width: 17px;
+  height: 17px;
+  mask: center / contain no-repeat;
+  background: currentColor;
+}
+.dialog [role='option'][aria-selected='true'] {
+  background: var(--wash);
+  color: var(--link);
+  border-color: currentColor;
+  text-decoration: none;
+}
+.row[aria-selected='true'] svg {
+  color: inherit;
+}
+.keys {
+  flex: none;
+  padding: 13px 23px;
+  gap: 22px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--paper) 65%, var(--surface));
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.keys kbd {
+  margin-right: 4px;
+}
+.keys kbd:last-child {
+  margin-right: 8px;
+}
+.keys svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 640px), (max-height: 520px) {
+  .dialog {
+    margin-top: 3dvh;
+    border-radius: 16px;
+  }
+  .panel {
+    max-height: min(92dvh, calc(var(--visible-height, 100dvh) - 5dvh));
+  }
+  .field {
+    padding: 9px 10px 9px 16px;
+    gap: 6px;
+  }
+  .field input {
+    font-size: 16px;
+  }
+  .keys,
+  .close kbd {
+    display: none;
+  }
+  .close span {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--link);
+  }
+  .body {
+    padding: 0 6px 10px;
+  }
+  .heading,
+  .status:not(:empty) {
+    margin: 14px 10px 6px;
+  }
+  .row {
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .devices {
+    margin: 8px 8px 4px;
+    gap: 5px;
+  }
+  .device {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 9px 0;
+    gap: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .devices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
