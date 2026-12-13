@@ -280,25 +280,6 @@
   grid-template-columns: 1fr 2fr;
   gap: 24px;
 }
-.faq summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq summary::after {
-  content: '+';
-  font-size: 1.4rem;
-  line-height: 1;
-  color: var(--link);
-}
-.faq details[open] summary::after {
-  content: '−';
-}
 .support {
   padding: 32px;
   background: var(--sage);
