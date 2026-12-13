@@ -4,64 +4,72 @@ sidebar_position: 2
 description: Cách cài đặt và bật bàn phím Funput trên điện thoại hoặc máy tính bảng Android từ Google Play.
 ---
 
-import {Gallery, SettingsPath} from '@site/src/components/Guide';
+import {Gallery, SettingsPath, DownloadCard, TypingCheck, FAQ} from '@site/src/components/Guide';
 
-# Cài đặt Funput trên Android
+# Cài Funput trên Android
 
-Funput là bàn phím tiếng Việt cho điện thoại và máy tính bảng Android, hỗ trợ hai kiểu gõ **VNI** và **Telex**. Sau khi cài ứng dụng, bạn cần bật Funput trong cài đặt bàn phím của Android trước khi gõ được trong Ghi chú, Tin nhắn và các ứng dụng khác.
+Sau khi tải Funput từ Google Play, hãy bật bàn phím trong cài đặt Android rồi chọn Funput khi nhập văn bản.
 
 ## Tải ứng dụng \{#download\}
 
-Tải Funput miễn phí trên Google Play:
-
-- [Funput trên Google Play](https://play.google.com/store/apps/details?id=app.funput.funput)
+<DownloadCard platform="mobile" file="Google Play" href="https://play.google.com/store/apps/details?id=app.funput.funput">Tải miễn phí cho điện thoại và máy tính bảng</DownloadCard>
 
 ## Yêu cầu \{#requirements\}
 
-- Điện thoại hoặc máy tính bảng chạy Android 8.0 (Oreo, API 26) trở lên.
-- Đã cài ứng dụng Funput từ [Google Play](https://play.google.com/store/apps/details?id=app.funput.funput).
+Android 8.0 (Oreo, API 26) trở lên.
 
 ## Bước 1: Mở Funput \{#step-1-open\}
 
-Mở **Funput** từ màn hình chính. Trong tab **Cài đặt**, thẻ **Thiết lập Funput** sẽ hướng dẫn hai bước cần thực hiện.
+Mở **Funput**. Trong thẻ **Cài đặt**, tìm mục **Thiết lập Funput**.
 
 ## Bước 2: Bật Funput \{#step-2-enable\}
 
-Chạm **Bật Funput** trong ứng dụng, hoặc vào cài đặt bàn phím của Android và bật Funput.
+Chạm **Bật Funput** để mở cài đặt bàn phím của Android. Bật công tắc bên cạnh **Funput**.
 
-Tên một số mục có thể khác nhẹ tùy hãng máy và phiên bản Android. Đường dẫn thường gặp:
+Khi bạn bật Funput, Android cho phép bàn phím nhận các phím bạn gõ. Nếu thấy thông báo về quyền này, hãy đọc kỹ trước khi xác nhận. [Xem chính sách quyền riêng tư](https://funput.app/privacy).
+
+Bạn cũng có thể mở cài đặt theo đường dẫn dưới đây. Tên các mục có thể khác tùy thiết bị.
 
 <SettingsPath items={["Cài đặt", "Hệ thống", "Ngôn ngữ & nhập liệu", "Bàn phím trên màn hình", "Funput"]} />
 
 ## Bước 3: Chọn Funput khi gõ \{#step-3-select\}
 
-1. Mở ứng dụng bất kỳ có ô nhập văn bản.
-2. Chạm vào ô nhập để hiện bàn phím.
-3. Chạm biểu tượng bàn phím trên thanh điều hướng, hoặc chạm và giữ phím 🌐 / phím cách tùy máy.
-4. Chọn **Funput** trong danh sách.
-5. Gõ thử một câu tiếng Việt.
+1. Quay lại Funput và chạm **Chọn bàn phím**.
+2. Chọn **Funput** trong danh sách.
+3. Mở một ghi chú và chạm vào vùng nhập văn bản để xem bàn phím.
+
+Bạn cũng có thể chạm biểu tượng bàn phím trên thanh điều hướng. Trên một số máy, hãy chạm giữ phím hình quả địa cầu hoặc phím cách.
 
 <Gallery images={[
-  {"src": "/img/android/keyboard.png", "alt": "Bàn phím Funput theme sáng trên Android", "caption": "Bàn phím Funput trên Android.", "variant": "android"},
-  {"src": "/img/android/settings.png", "alt": "Bàn phím Funput theme tối trên Android", "caption": "Bàn phím Funput với giao diện tối.", "variant": "android"},
+  {"src": "/img/android/keyboard.png", "alt": "Bàn phím Funput ở chế độ sáng trên Android", "caption": "Bàn phím Funput trên Android.", "variant": "android"},
+  {"src": "/img/android/settings.png", "alt": "Bàn phím Funput ở chế độ tối trên Android", "caption": "Bàn phím Funput với giao diện tối.", "variant": "android"},
   {"src": "/img/android/typing.png", "alt": "Gõ tiếng Việt bằng bàn phím Funput trên Android", "caption": "Gõ thử tiếng Việt để xác nhận Funput hoạt động.", "variant": "android"}
 ]} />
 
-Quay lại ứng dụng Funput. Khi bàn phím đã được chọn, thẻ thiết lập sẽ đổi thành **Funput đã sẵn sàng**.
+## Chọn kiểu gõ và gõ thử \{#choose-vni-or-telex\}
 
-## Chọn VNI hoặc Telex \{#choose-vni-or-telex\}
+Mở <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu gõ"]} />. Chọn **Telex** nếu bạn muốn đặt dấu bằng chữ cái hoặc **VNI** nếu bạn quen dùng phím số.
 
-Mở <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu gõ"]} />, sau đó chọn **VNI** hoặc **Telex**. Xem bảng phím và ví dụ tại [Hướng dẫn gõ tiếng Việt](../input-methods/vietnamese).
+<TypingCheck />
 
-VNI luôn cần hàng phím số để nhập dấu, nên Funput tự bật hàng số khi bạn chọn VNI. Với Telex, hàng số là tuỳ chọn — bật hay tắt trong <SettingsPath inline items={["Cài đặt", "Bàn phím", "Hàng phím số"]} />.
+Với VNI, Funput tự bật hàng phím số để bạn gõ dấu. Với Telex, bạn có thể bật hoặc tắt hàng số trong <SettingsPath inline items={["Cài đặt", "Bàn phím", "Hàng phím số"]} />.
 
-## Nếu chưa thấy Funput \{#troubleshooting\}
+## Câu hỏi thường gặp \{#troubleshooting\}
 
-- Kiểm tra Funput đã được bật trong cài đặt bàn phím của Android.
-- Đóng rồi mở lại ứng dụng đang nhập văn bản.
-- Chạm biểu tượng bàn phím trên thanh điều hướng, hoặc chạm và giữ phím 🌐 / phím cách, rồi chọn Funput.
-- Mở bàn phím Funput trong một ô nhập ít nhất một lần, sau đó quay lại ứng dụng Funput để trạng thái được cập nhật.
+<FAQ id="missing-keyboard" question="Vì sao tôi chưa thấy Funput trong danh sách bàn phím?">
+
+Kiểm tra xem bạn đã [bật Funput](#step-2-enable) chưa. Đóng rồi mở lại ứng dụng đang dùng và chọn Funput từ biểu tượng bàn phím trên thanh điều hướng.
+
+</FAQ>
+
+<FAQ id="setup-status" question="Vì sao Funput vẫn yêu cầu thiết lập?">
+
+Mở một ghi chú, chuyển sang bàn phím Funput ít nhất một lần rồi quay lại ứng dụng Funput để cập nhật trạng thái.
+
+</FAQ>
 
 :::note
-Một số ô mật khẩu hoặc ô nhập liệu bảo mật có thể dùng bàn phím hệ thống. Đây là cơ chế bảo vệ của Android, không phải lỗi của Funput.
+Khi bạn nhập mật khẩu hoặc điền một số trường bảo mật, thiết bị có thể tự chuyển sang bàn phím hệ thống. Hãy thử lại trong một ghi chú thông thường.
 :::
+
+[Luyện gõ](../playground) · [Bảng phím Telex và VNI](../input-methods/vietnamese) · [Xử lý sự cố](../troubleshooting)
