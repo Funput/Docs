@@ -1,63 +1,99 @@
 ---
 title: Funput Term
 sidebar_position: 1
+description: Gõ tiếng Việt trong terminal bằng Telex hoặc VNI trên macOS, Linux và Windows.
 ---
+
+import {Shortcut, FAQ, Tabs, TabItem} from '@site/src/components/Guide';
 
 # Funput Term
 
-**Funput Term** cho phép bạn gõ tiếng Việt **ngay trong ứng dụng terminal** — bằng cách bọc
-chương trình bạn chạy qua một lớp PTY trong suốt, rồi biến các phím ASCII thành tiếng Việt
-trước khi chúng tới chương trình con.
+Muốn gõ tiếng Việt trong terminal? [Cài Funput Term](./install/index.mdx), sau đó chạy lệnh dưới đây để mở một phiên mới. Chỉ các chương trình chạy trong phiên này mới nhận phím từ Funput Term.
 
-Đây **không phải một IME**: không cần hook hệ thống, không xin quyền, không chạy nền. Nó chạy
-trong **mọi terminal emulator** và chỉ hoạt động với đúng chương trình bạn bọc.
+<Tabs label="Chọn hệ điều hành" queryString="platform" defaultValue="unix">
+<TabItem value="unix" label="macOS / Linux" icon="terminal">
 
 ```bash
-funput term -- $SHELL      # bọc cả shell của bạn
-funput term -- claude      # hoặc chỉ một lệnh cụ thể
+funput term -- $SHELL
 ```
 
-`funput term` là một lệnh con của binary thương hiệu **`funput`** (cài qua [Homebrew](./install/)).
+</TabItem>
+<TabItem value="windows" label="Windows" icon="desktop">
 
-## Vì sao dùng Funput Term? \{#why\}
+```powershell
+funput term -- powershell
+```
 
-- **Gõ tiếng Việt ở nơi IME chịu thua.** Nhiều TUI và ứng dụng terminal (vim, REPL, công cụ
-  CLI…) không phối hợp tốt với IME hệ thống. Funput Term xử lý ở tầng luồng byte nên hoạt động
-  bất kể ứng dụng.
-- **Không quyền, không cài đặt hệ thống.** Không cần cấp quyền Accessibility hay cài input
-  method vào hệ thống — chỉ là một chương trình bạn chạy.
-- **Hành vi gõ y hệt IME Funput.** Dùng **chung engine** với bộ gõ Funput, nên cách bỏ dấu,
-  khôi phục tiếng Anh… đều nhất quán.
+</TabItem>
+</Tabs>
 
-## Tính năng \{#features\}
+Nếu chỉ cần gõ trong một chương trình, đặt tên chương trình sau `--`. Ví dụ sau dùng `claude` nếu máy đã cài lệnh này.
 
-- **Telex & VNI** — cùng lõi xử lý với IME Funput.
-- **Khôi phục tiếng Anh thông minh** (smart restore), **kiểm tra chính tả**, **tự động viết
-  hoa đầu câu**, và **gõ tắt** (text expansion) — kế thừa từ engine chung.
-- **Bật/tắt tiếng Việt** bằng `Ctrl-\`.
-- **Đổi Telex ↔ VNI ngay lúc gõ** bằng `Ctrl-^`.
-- **Chỉ báo trạng thái trực quan:** tiêu đề cửa sổ hiển thị `Funput · VI · Telex` (VI/EN và
-  phương thức hiện tại), kèm **đổi màu con trỏ** khi đang gõ tiếng Việt.
-- **Dùng chung cấu hình với IME Funput** — đọc cùng file `settings.json`.
+```bash
+funput term -- claude
+```
 
-:::info[Không phải IME — đừng chạy chung]
-
-Funput Term và IME hệ thống (macOS IMKit, fcitx5/ibus trên Linux) xử lý tiếng Việt **độc lập**.
-Đừng bật cả hai cùng lúc: IME hệ thống soạn tiếng Việt **trước** khi phím tới terminal, khiến
-`Ctrl-\` có vẻ "không tắt được". Hãy đặt IME hệ thống về tiếng Anh khi dùng Funput Term.
-
+:::caution[Tránh gõ dấu hai lần]
+Chuyển bộ gõ hệ thống sang tiếng Anh trước khi dùng Funput Term. Nếu cả hai cùng bật, bộ gõ hệ thống có thể thêm dấu trước khi phím đến terminal.
 :::
+
+## Khi nào nên dùng Funput Term? \{#why\}
+
+Dùng Funput Term khi bạn muốn nhập tiếng Việt trong Vim, trình thông dịch hoặc công cụ dòng lệnh mà bộ gõ hệ thống hoạt động không ổn định. Khi thoát chương trình, phiên Funput Term cũng kết thúc.
+
+## Phím tắt và trạng thái \{#features\}
+
+- <Shortcut keys={["Ctrl", "\\"]} /> bật hoặc tắt tiếng Việt.
+- <Shortcut keys={["Ctrl", "^"]} /> chuyển giữa Telex và VNI.
+- Nhìn tiêu đề cửa sổ để biết chế độ đang dùng, chẳng hạn `Funput · VI · Telex` hoặc `Funput · EN`. Màu con trỏ cũng có thể thay đổi tùy terminal.
+
+Funput Term hỗ trợ khôi phục tiếng Anh, kiểm tra chính tả, tự viết hoa đầu câu và gõ tắt.
+
+## Cài đặt \{#install\}
+
+| Hệ điều hành | Cách cài đặt |
+| --- | --- |
+| macOS (Apple Silicon / Intel) | [Homebrew](./install/macos.mdx) |
+| Linux (x86_64 / arm64) | [Homebrew](./install/linux.mdx) |
+| Windows (x86_64) | [Scoop](./install/windows.mdx) |
+
+## Tự mở một chương trình qua Funput Term \{#enable-in-shell\}
+
+Nếu thường dùng `claude` trong Bash, Zsh hoặc Fish, bạn có thể đặt bí danh để mỗi lần chạy `claude`, shell sẽ gọi `funput term -- claude`. Xem trước cấu hình bằng lệnh sau.
+
+```bash
+funput term install --alias claude
+```
+
+Để lưu bí danh vào tệp cấu hình của shell, chạy lệnh sau rồi mở một phiên mới.
+
+```bash
+funput term install --alias claude --write
+```
 
 ## Cấu hình \{#configuration\}
 
-Funput Term đọc cấu hình theo thứ tự ưu tiên: **cờ dòng lệnh > biến môi trường > file
-`settings.json` > mặc định**.
+Để chọn Telex cho một chương trình, đặt `--method telex` trước `--`.
 
-**File cấu hình** dùng chung với IME Funput tại `~/.config/Funput/settings.json` (đặt lại bằng
-`FUNPUT_CONFIG`). Các trường có tác dụng: `method`, `toneStyle`, `enabled`, `smartRestore`,
-`eagerRestore`, `spellCheck`, `autoCapitalize`, `shortcuts`.
+```bash
+funput term --method telex -- claude
+```
 
-**Biến môi trường** để ghi đè nhanh:
+Trong Bash hoặc Zsh, bạn cũng có thể mở một phiên với Telex và bật sẵn tiếng Việt.
+
+```bash
+FUNPUT_METHOD=telex FUNPUT_ENABLED=true funput term -- $SHELL
+```
+
+<FAQ id="config-file" question="Funput Term đọc cài đặt từ đâu?">
+
+Tùy chọn trên dòng lệnh có ưu tiên cao nhất, tiếp theo là biến môi trường, tệp `settings.json` và cuối cùng là giá trị mặc định. Trên Linux, đường dẫn thường là `~/.config/Funput/settings.json`. Trên macOS, Funput Term dùng tệp riêng với bộ gõ hệ thống.
+
+Các trường được hỗ trợ gồm `method`, `toneStyle`, `enabled`, `smartRestore`, `eagerRestore`, `spellCheck`, `autoCapitalize`, `shortcuts`.
+
+</FAQ>
+
+<FAQ id="environment" question="Có thể đặt những biến môi trường nào?">
 
 | Biến | Ý nghĩa |
 | ---- | ------- |
@@ -66,36 +102,12 @@ Funput Term đọc cấu hình theo thứ tự ưu tiên: **cờ dòng lệnh > 
 | `FUNPUT_TOGGLE` | Phím bật/tắt, vd `ctrl-\`, `ctrl-]`, `ctrl-space` |
 | `FUNPUT_CYCLE_METHOD` | Phím đổi Telex↔VNI, hoặc `off` để tắt |
 | `FUNPUT_CURSOR_COLOR_VI` | Màu con trỏ khi đang gõ tiếng Việt |
-| `FUNPUT_CONFIG` | Đường dẫn file `settings.json` khác |
+| `FUNPUT_CONFIG` | Đường dẫn đến tệp `settings.json` khác |
 
-```bash
-# Ví dụ: bọc shell, ép dùng Telex, bắt đầu ở chế độ tiếng Việt
-FUNPUT_METHOD=telex FUNPUT_ENABLED=true funput term -- $SHELL
-```
+</FAQ>
 
-Bạn cũng có thể chỉ định phương thức trực tiếp bằng cờ:
+<FAQ id="pty" question="Funput Term xử lý phím như thế nào?">
 
-```bash
-funput term --method telex -- claude
-```
+Funput Term mở một terminal giả lập (PTY, hoặc ConPTY trên Windows) cho chương trình bạn chọn. Bộ xử lý Telex và VNI chuyển các phím bạn gõ thành tiếng Việt trước khi gửi văn bản tới chương trình đó. Bạn không cần cài thêm bộ gõ hệ thống hoặc cấp quyền Trợ năng.
 
-## Luôn bật trong shell \{#enable-in-shell\}
-
-Để không phải gõ `funput term --` mỗi lần, thêm alias vào shell của bạn:
-
-```bash
-# In ra đoạn tích hợp (an toàn để xem trước)
-funput term install --alias claude
-
-# Ghi thẳng vào file rc của shell (zsh/bash/fish tự nhận diện)
-funput term install --alias claude --write
-```
-
-Sau đó `claude` sẽ tự chạy qua `funput term -- claude`. Xem thêm ở phần
-[Cài đặt](./install/).
-
-## Cài đặt \{#install\}
-
-- [Tổng quan](./install/) — cài qua Homebrew trên macOS và Linux
-- [Cài đặt trên macOS](./install/macos)
-- [Cài đặt trên Linux](./install/linux)
+</FAQ>

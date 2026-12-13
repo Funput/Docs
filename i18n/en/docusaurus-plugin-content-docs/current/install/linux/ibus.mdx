@@ -20,13 +20,13 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <span id="when-to-choose-ibus" />
 
-Use this guide if your desktop already uses IBus. Three steps, about 5 minutes, no sign-out needed. On GNOME, you add Funput under **Input Sources** in Settings.
+If your desktop already uses IBus, setup takes about five minutes. On GNOME, add Funput under **Input Sources** without signing out.
 
 <GuideSteps>
 
 <GuideStep n={1} id="install" title="Install the Funput package for IBus" meta="About 2 minutes. Run commands in Terminal.">
 
-Open **Terminal** from your application menu and select your Linux distribution below. If you already added `repo.funput.app`, start at **Install the package**. If this is your first time using the Funput repository, run both command blocks in order.
+Choose your distribution and open **Terminal**. Run the commands in order. If you’ve already added `repo.funput.app`, skip the repository setup.
 
 <DistroPicker compact>
 <DistroFamily id="debian">
@@ -95,6 +95,8 @@ sudo pacman -Syu funput-ibus
 </DistroFamily>
 </DistroPicker>
 
+When the prompt returns, check for errors. If APT reports missing packages, [resolve the dependencies](./troubleshooting.mdx#apt-dependency-error) before continuing.
+
 <LinuxGuideDisclosure label="Terminal asks for a password, or you lack install rights?">
 
 - If `sudo` asks for a password, type your account password and press **Enter**. Terminal shows nothing while you type, which is normal.
@@ -122,9 +124,13 @@ Switch to **Funput** from the language icon in the top bar, or press <kbd>Super<
 
 <GuideStep n={3} id="try-typing" title="Try typing Vietnamese">
 
-Open the **Funput** app to choose **Telex** or **VNI**. Then open a text editor and type along with the animation below.
+Choose **Telex** or **VNI** in Funput. Open a text editor, follow the matching example and press Space. You should see **tiếng**.
 
 <TypingDemo />
+
+[Practice Telex](../../playground.mdx?method=telex) · [Practice VNI](../../playground.mdx?method=vni)
+
+[Still missing accents? Check your IBus input source.](#troubleshooting)
 
 </GuideStep>
 
@@ -134,10 +140,27 @@ Open the **Funput** app to choose **Telex** or **VNI**. Then open a text editor 
 
 If you added the Funput repository, new releases arrive with your system updates. If you use Terminal, run only the line for your distribution.
 
+**Debian / Ubuntu**
+
 ```bash
 sudo apt update && sudo apt upgrade funput-ibus   # Debian / Ubuntu
+```
+
+**Fedora**
+
+```bash
 sudo dnf upgrade funput-ibus                      # Fedora
+```
+
+**openSUSE**
+
+```bash
 sudo zypper update funput-ibus                    # openSUSE
+```
+
+**Arch Linux (full system upgrade)**
+
+```bash
 sudo pacman -Syu                                  # Arch (updates the whole system)
 ```
 

@@ -1,36 +1,6 @@
 {
-  "homepage.tagline": {
-    "message": "Vietnamese IME for iOS, Android, macOS, Windows, and Linux"
-  },
-  "homepage.getStarted": {
-    "message": "Get Started"
-  },
-  "homepage.download": {
-    "message": "Download"
-  },
   "footer.tagline": {
-    "message": "An open-source Vietnamese input method — lightweight and privacy-respecting."
-  },
-  "homepage.description": {
-    "message": "Funput docs — an open-source Vietnamese input method that is lightweight and privacy-focused. Type with Telex or VNI on iOS, Android, macOS, Windows, and Linux."
-  },
-  "homepage.feature.platform.title": {
-    "message": "Cross-platform"
-  },
-  "homepage.feature.platform.description": {
-    "message": "One consistent Vietnamese typing experience on iOS, Android, macOS, Windows, and Linux."
-  },
-  "homepage.feature.input.title": {
-    "message": "Telex & VNI"
-  },
-  "homepage.feature.input.description": {
-    "message": "Supports popular input methods — Telex and VNI — so you can type the way you already know."
-  },
-  "homepage.feature.opensource.title": {
-    "message": "Open Source"
-  },
-  "homepage.feature.opensource.description": {
-    "message": "Free and open source under the MIT license. Contributions, bug reports, and feedback are welcome on GitHub."
+    "message": "An open-source Vietnamese input method."
   },
   "theme.ErrorPageContent.title": {
     "message": "This page crashed.",

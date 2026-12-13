@@ -1,37 +1,42 @@
 ---
 sidebar_position: 1
+description: Install Funput, enable the keyboard and type your first word with Telex or VNI.
 ---
+
+import PlatformGrid from '@site/src/components/Help/PlatformGrid';
+import {TypingCheck} from '@site/src/components/Guide';
+import Link from '@docusaurus/Link';
 
 # Getting Started
 
-**Funput** is a modern, open-source Vietnamese keyboard for **iPhone**, **iPad**, **Android**, **macOS**, **Windows**, and **Linux**.
+Choose your device to install Funput. Already installed it? [Enable Vietnamese input](#enable).
 
-It aims to deliver a consistent typing experience across platforms, with support for **Telex** and **VNI**.
+## 1. Install Funput \{#installation\}
 
-## Installation
+<PlatformGrid />
 
-See platform-specific installation guides:
+## 2. Enable Vietnamese input \{#enable\}
 
-- [Installation overview](install/) — choose your platform
-- [Install on iOS](install/ios) — add and enable the keyboard on iPhone or iPad
-- [Install on Android](install/android) — add and enable the keyboard on a phone or tablet
-- [Install on macOS](install/macos) — full guide (available)
-- [Install on Windows](install/windows) — full guide (available)
-- [Install on Linux](install/linux) — full guide (available)
+- **[iPhone and iPad](install/ios) or [Android](install/android)** — enable Funput in your keyboard settings, then switch to it in a text field.
+- **[macOS](install/macos)** — add Funput to Input Sources and select it from the menu bar.
+- **[Windows](install/windows)** — launch Funput and check the Vietnamese mode in the system tray.
+- **[Linux](install/linux/)** — add Funput to Fcitx5 or IBus, then select it as your input method.
 
-## User guide
+## 3. Try typing \{#user-guide\}
 
-- [Vietnamese typing guide](input-methods/vietnamese) — VNI and Telex key mappings with reviewer-friendly test examples
+<TypingCheck />
+
+<Link className="practice-link" to="/docs/playground">Start practicing →</Link>
+
+[Explore the key mappings](input-methods/vietnamese) or [troubleshoot typing](troubleshooting).
 
 ## Download
 
-- [Funput on the App Store](https://apps.apple.com/vn/app/id6788829996) — iPhone and iPad
-- [Funput on Google Play](https://play.google.com/store/apps/details?id=app.funput.funput) — Android
-- [GitHub Releases](https://github.com/Funput/Funput/releases) — macOS, Windows, and Linux
+[Find official downloads for each platform](install/#download).
 
 ## Project status
 
-Funput is under active development. Features and architecture may change in early releases.
+Funput is open source. Features may change between releases.
 
 Bug reports, discussions, and contributions are welcome on [GitHub](https://github.com/Funput/Funput).
 

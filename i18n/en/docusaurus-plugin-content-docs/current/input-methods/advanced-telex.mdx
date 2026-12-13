@@ -1,32 +1,29 @@
 ---
 title: Advanced Telex
 sidebar_position: 1
-description: V5 specification for Funput's selectable Full Telex mode.
+description: Type ơ, ư and ươ with Advanced Telex shortcuts and compare them with standard Telex.
 ---
+
+import {KeySequence, FAQ} from '@site/src/components/Guide';
+import Link from '@docusaurus/Link';
 
 # Advanced Telex
 
-:::info[Status]
+Type <KeySequence keys="t]" /> for **tư** or <KeySequence keys="m[" /> for **mơ**. The usual Telex tone keys work with both shortcuts.
 
-Advanced Telex ships on all five platforms: macOS, Windows, Linux, iOS, and Android.
-This page describes the **V5 specification** the implementation follows.
+Select **Advanced Telex** (Telex+) as your input method in Funput on iOS, Android, macOS, Windows or Linux.
 
-:::
+<Link className="practice-link" to="/docs/playground?method=advanced-telex">Practice Advanced Telex →</Link>
 
-**Advanced Telex** is a separately selectable mode. It inherits all behavior from the
-current Telex mode and adds common Full Telex shortcuts. The current Telex mode remains
-unchanged.
+## Three shortcuts \{#v5-scope\}
 
-## V5 scope
+| Key | Result | Try it |
+| --- | --- | --- |
+| <KeySequence keys="]" /> | ư | `t]` → **tư** |
+| <KeySequence keys="[" /> | ơ | `m[` → **mơ** |
+| <KeySequence keys="w" /> | ư before a vowel appears | `thw` → **thư** |
 
-| Key | Result in Advanced Telex |
-| --- | --- |
-| `]` | `ư` |
-| `[` | `ơ` |
-| `w` while the syllable has no vowel yet | `ư` |
-
-Vowels created by these shortcuts accept tone marks and participate in all existing
-Telex rules just like vowels created through canonical sequences.
+Type `][` to get **ươ**. Try these sequences to add consonants and tone marks.
 
 ```text
 t]       → tư
@@ -40,21 +37,11 @@ giwx     → giữ
 wngf     → ừng
 ```
 
-The `]` → `ư`, `[` → `ơ` pair follows what UniKey actually does (the engine shared by
-UniKey for Windows and its Linux ports) and OpenKey, so UniKey users still get `ươ` from
-`][`. Note that the [UniKey manual](https://www.unikey.org/support/ukmanual.html) prints
-the pair the other way round; Funput follows UniKey's behavior, not its manual. Funput
-calls this mode “Advanced Telex” to distinguish it from the safer default Telex mode.
+### When does w produce ư? \{#w-after-onset\}
 
-### `w` after an onset \{#w-after-onset\}
+Before the first vowel, `w` produces **ư**. Try `nhwng` for **nhưng**. This also works after `gi` (`giwx` → **giữ**, `giwax` → **giữa**), but not immediately after `q`.
 
-`w` is the `ư` key anywhere the syllable has no vowel yet, not only at the start of a
-word: `thw` → `thư`, `nhwng` → `nhưng`. The `gi` onset counts as having no vowel, since
-its `i` is a medial glide: `giwx` → `giữ`, `giwax` → `giữa`. Only `q` is excluded, as
-no syllable reads `qư`.
-
-In exchange, a `w` typed straight after the onset no longer waits to mark a later vowel
-the way it does in standard Telex:
+If you usually press `w` before the vowel, try the alternatives in the last column.
 
 | Keys | Telex | Advanced Telex | Other ways in Advanced Telex |
 | --- | --- | --- | --- |
@@ -63,22 +50,15 @@ the way it does in standard Telex:
 
 The `ươ` rhyme still resolves: `thwongf` → `thường`, `ngwoif` → `người`.
 
-## Inherited behavior
+## When should I use standard Telex? \{#difference-from-current-telex\}
 
-Advanced Telex must share the Telex implementation and inherit:
+If you often type code or need literal brackets, try [standard Telex](./vietnamese.mdx#telex-input). In Advanced Telex, use **Flip** to restore your original keystrokes, including `[` and `]`.
 
-- Free-position `aa`, `ee`, and `oo` with tone convergence.
-- Deferred/free-order `w` after a vowel and `ươ`/`ưa`/`ưu` normalization (a `w` right
-  after the onset is the exception — see [`w` after an onset](#w-after-onset)).
-- Convergence of one deferred `w` with a `d` modifier.
-- Traditional and Modern tone placement.
-- Spell check, smart/eager restore, Vietnamese-first behavior, and Flip.
-- Existing raw-key, minimal-diff, and revert semantics.
+## Technical reference · V5
 
-Flip must restore the exact raw sequence when the user wants Latin or literal `[`/`]`.
-The Latin choice remains sticky across a word boundary as it does in current Telex.
+<FAQ id="inherited-behavior" question="Which Telex rules carry over?">
 
-## Difference from current Telex
+Both methods share tone placement, flexible `aa`, `ee` and `oo` sequences, normalization of `ươ`, `ưa` and `ưu`, and the interaction between deferred `w` and `d`. See [the exception after an initial consonant](#w-after-onset). Both support traditional and modern tone placement, spell checking, English restore and Flip.
 
 | Situation | Telex | Advanced Telex |
 | --- | --- | --- |
@@ -86,18 +66,17 @@ The Latin choice remains sticky across a word boundary as it does in current Tel
 | `w` while the syllable has no vowel | Literal, or waits for a later vowel | Produces `ư` |
 | V1–V3 rules | Included | Included |
 
-Current Telex must remain unchanged to avoid collisions in English and source code.
-Users who select Advanced Telex accept the broader transform surface and use Flip as the
-official escape.
+The table describes Funput’s bracket mapping. See also the [UniKey manual](https://www.unikey.org/support/ukmanual.html).
 
-## Out of scope
+</FAQ>
 
-V5 does not include deferred tones, arbitrary modifier permutations, a dictionary,
-prediction, autocorrect, or changes to default Telex behavior. Mapping `{` → `Ơ` and
-`}` → `Ư` (UniKey's capitals for `[`/`]`) requires a separate product decision before
-entering the specification.
+<FAQ id="out-of-scope" question="What falls outside V5?">
 
-## Architecture contract
+V5 leaves standard Telex unchanged. It does not add deferred tones, arbitrary modifier order, dictionaries, prediction, autocorrection or uppercase mappings for `{` → `Ơ` and `}` → `Ư`.
+
+</FAQ>
+
+<FAQ id="architecture-contract" question="How is Advanced Telex implemented?">
 
 - `funput-core` is the single source of truth for mappings, validation, and transforms.
 - `funput-engine` continues to own sessions, raw keys, Flip, restore, and diffs; it must
@@ -108,6 +87,4 @@ entering the specification.
 - CLI and configuration import/export should use a stable identifier, proposed as
   `advanced-telex`; old configurations retain their existing behavior.
 
-The behavior is therefore implemented once in the Rust core, but the new mode still
-requires engine-boundary, FFI/JNI, and platform UI/settings wiring before users can
-select it.
+</FAQ>

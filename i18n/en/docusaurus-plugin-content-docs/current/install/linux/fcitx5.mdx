@@ -19,13 +19,13 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <div className={styles.guideBody}>
 
-Four steps, about 10 minutes, with one sign-out. You need to open **Terminal** and know the password you sign in with. [Already using IBus on GNOME?](./ibus.mdx)
+Allow about 10 minutes. You’ll need Terminal and administrator access. Save your work before signing out in step 2. [Already using IBus? Follow the IBus guide](./ibus.mdx).
 
 <GuideSteps>
 
 <GuideStep n={1} id="step-2-add-repo" title="Install the Funput package" meta="About 2 minutes. Run commands in Terminal.">
 
-Open **Terminal** from your application menu, select your Linux distribution below, and run the commands in order. If you already added the Funput repository, skip to **Install the package**.
+Choose your distribution and open **Terminal**. Run the commands in order. If you’ve already added `repo.funput.app`, skip the repository setup.
 
 <DistroPicker compact>
 <DistroFamily id="debian">
@@ -94,6 +94,8 @@ Funput sometimes needs a rebuild to use Arch's new library versions. The reposit
 
 </DistroFamily>
 </DistroPicker>
+
+When the prompt returns, check for errors. If APT reports missing packages, [resolve the dependencies](./troubleshooting.mdx#apt-dependency-error) before continuing.
 
 <LinuxGuideDisclosure label="Terminal asks for a password or says curl is missing">
 
@@ -236,11 +238,13 @@ Select **Funput** from the Fcitx5 icon near the clock. While Vietnamese typing i
 
 <GuideStep n={4} id="step-5-verify" title="Try typing Vietnamese">
 
-Open the **Funput** app to choose **Telex** or **VNI**. Then open a text editor and type along with the animation below.
+Choose **Telex** or **VNI** in Funput. Open a text editor, follow the matching example and press Space. You should see **tiếng**.
 
 <TypingDemo />
 
-If you still get letters without accents, check that **Funput** is selected in Fcitx5 and that Vietnamese typing is on. If it still doesn't work, see [what to check when Funput doesn't type Vietnamese](./troubleshooting.mdx#typing-does-nothing).
+[Practice Telex](../../playground.mdx?method=telex) · [Practice VNI](../../playground.mdx?method=vni)
+
+If the word still has no accents, [check the input method and desktop session](./troubleshooting.mdx#typing-does-nothing).
 
 </GuideStep>
 
@@ -259,10 +263,27 @@ If you still get letters without accents, check that **Funput** is selected in F
 
 If you installed from the repository, new Funput releases arrive with your system updates. If you update from Terminal, run only the line for your distribution.
 
+**Debian / Ubuntu**
+
 ```bash
 sudo apt update && sudo apt upgrade funput   # Debian / Ubuntu
+```
+
+**Fedora**
+
+```bash
 sudo dnf upgrade funput                      # Fedora
+```
+
+**openSUSE**
+
+```bash
 sudo zypper update funput                    # openSUSE
+```
+
+**Arch Linux (full system upgrade)**
+
+```bash
 sudo pacman -Syu                             # Arch (updates the whole system)
 ```
 

@@ -1,0 +1,156 @@
+.bar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, clamp(300px, 35vw, 480px)) 1fr;
+  align-items: center;
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  height: 100%;
+  font-size: 14px;
+  font-weight: 500;
+}
+.left,
+.actions,
+.control,
+.install,
+.dropdown a {
+  display: flex;
+  align-items: center;
+}
+.actions {
+  justify-content: flex-end;
+  gap: 4px;
+}
+.control,
+.install {
+  font: inherit;
+  font-weight: 600;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  gap: 7px;
+  padding: 0 10px;
+  height: 40px;
+  min-width: 40px;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.control:hover,
+.control[aria-expanded='true'] {
+  color: var(--link);
+  background: var(--wash);
+  text-decoration: none;
+}
+.control[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+.install {
+  padding-inline: 16px;
+  margin-left: 10px;
+  color: var(--surface);
+  background: var(--link);
+}
+.install:hover {
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+}
+.short {
+  display: none;
+}
+.dropdown {
+  position: relative;
+}
+.locales {
+  position: absolute;
+  top: calc(100% + 10px);
+  padding: 7px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow:
+    0 14px 42px #0806161c,
+    0 3px 8px #08061609;
+}
+.locales {
+  right: 0;
+  width: 170px;
+}
+.dropdown a {
+  gap: 13px;
+  border-radius: 11px;
+  padding: 11px 13px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.dropdown a[aria-current] {
+  background: var(--wash);
+  color: var(--link);
+}
+.dropdown a:hover {
+  background: var(--sage);
+  text-decoration: none;
+}
+.locales a {
+  justify-content: space-between;
+}
+.bar :is(a, button):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+@media (min-width: 997px) and (max-width: 1080px) {
+  .actions {
+    gap: 0;
+  }
+  .install {
+    padding-inline: 12px;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 996px) {
+  .bar {
+    display: flex;
+    gap: 8px;
+  }
+  .left {
+    flex: 1;
+    gap: 10px;
+  }
+  .actions > .control,
+  .dropdown,
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .install {
+    padding: 0 12px;
+    margin: 0;
+  }
+  .install svg {
+    width: 19px;
+    height: 19px;
+  }
+  .search:empty {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .short {
+    display: none;
+  }
+  .install {
+    padding: 0;
+  }
+  .bar,
+  .left {
+    gap: 5px;
+  }
+}

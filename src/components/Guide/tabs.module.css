@@ -1,0 +1,54 @@
+.root {
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 1rem 0 2rem;
+  min-width: 0;
+}
+.list {
+  display: flex;
+  overflow-x: auto;
+  padding: 5px;
+  gap: 4px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+.list button {
+  background: none;
+  color: var(--muted);
+  font: 600 0.9rem var(--ifm-font-family-base);
+  border: 0;
+  border-radius: 9px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.list button[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--link);
+  box-shadow: 0 1px 4px #0001;
+}
+.panel {
+  padding: 1.2rem 0.95rem;
+}
+.panel > :first-child {
+  margin-top: 0;
+}
+.panel > :last-child {
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) {
+    animation: appear 0.18s ease-out;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+}

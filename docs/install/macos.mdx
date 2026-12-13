@@ -1,190 +1,216 @@
 ---
 title: macOS
+description: Chọn bản cài đặt cho máy Mac, thêm Funput vào Nguồn nhập và gõ thử tiếng Việt.
 sidebar_position: 2
 ---
 
+import {FAQ, Steps, Step, DownloadCard, DownloadGrid, Keycap, Shortcut, SettingsPath, TypingCheck, Tabs, TabItem} from '@site/src/components/Guide';
+
 # Cài đặt trên macOS
 
-Funput là **Input Method native** trên macOS — tích hợp sâu vào hệ thống, hiển thị trên thanh menu và hoạt động trong mọi ứng dụng.
+Chọn bản `.pkg` để cài cho mọi tài khoản trên máy Mac. Nếu bạn không có quyền quản trị, hãy dùng bản `.app.zip` cho tài khoản của mình.
 
 ## Yêu cầu \{#requirements\}
 
-| | |
-| --- | --- |
-| **Hệ điều hành tối thiểu** | **macOS 26 (Tahoe)**. macOS 27 được hỗ trợ đầy đủ |
-| **Chip** | **Apple Silicon (M-series) và Intel** — bản phát hành là universal binary |
-| **Chữ ký** | Ký **Developer ID** và **notarized**, nên Gatekeeper không chặn |
-
-:::danger[macOS 26 là yêu cầu bắt buộc]
-
-Trên **macOS 15 (Sequoia) trở xuống, Funput không chạy được** — hệ thống từ chối nạp bộ gõ, và không có chế độ chạy giới hạn nào thay thế. Đây là giới hạn cứng ghi trong chính bundle, không phải khuyến nghị.
-
-Nguyên nhân là giao diện Funput dựng trên các API SwiftUI mới của macOS 26 (Liquid Glass), không phải ở phần xử lý gõ tiếng Việt.
-
-Kiểm tra phiên bản máy bạn:  → **About This Mac**.
-
-:::
-
-## Tính năng \{#features\}
-
-| | |
-| --- | --- |
-| **Ba kiểu gõ** | Telex · Telex nâng cao (thêm `w` đầu từ, phím tắt `[` `]`) · VNI |
-| **Kiểu đặt dấu** | Truyền thống (`hòa`, `khỏe`) hoặc hiện đại (`hoà`, `khoẻ`) |
-| **Gõ thông minh** | Tự khôi phục từ tiếng Anh · khôi phục tức thì · kiểm tra chính tả · tự động viết hoa |
-| **Bỏ dấu sau Backspace** | Xoá lùi rồi gõ dấu khác, Funput đặt lại dấu cho đúng từ |
-| **Nhớ theo ứng dụng** | Bật tiếng Việt ở Pages, tắt ở Terminal — Funput tự chuyển khi bạn đổi app |
-| **Gõ tắt** | Bảng viết tắt tự bung, tuỳ chọn khớp cả hoa lẫn thường |
-| **Chuyển mã** | Đổi qua lại giữa Unicode dựng sẵn, Unicode tổ hợp, TCVN3 (ABC) và VNI-Windows |
-| **Xuất / nhập cấu hình** | Mang toàn bộ tuỳ chọn và gõ tắt sang máy khác bằng một tệp |
+Bạn cần máy Mac dùng chip Apple Silicon hoặc Intel, chạy **macOS 26 (Tahoe) trở lên**. Để kiểm tra phiên bản, mở <SettingsPath inline items={["Apple", "About This Mac"]} />.
 
 ## Tải xuống \{#download\}
 
-Tải bản phát hành mới nhất từ [GitHub Releases](https://github.com/Funput/Funput/releases). Mỗi bản macOS có hai file cài đặt:
+Mở GitHub Releases và chọn tệp phù hợp trong bản phát hành mới nhất.
 
-| File | Mô tả |
-| ---- | ----- |
-| `Funput-*.pkg` | Cài system-wide, **cần quyền admin** |
-| `Funput-*.app.zip` | Giải nén và cài thủ công, **không cần admin** |
+<DownloadGrid>
+<DownloadCard recommended permission="Cần quyền quản trị" file="Funput-*.pkg" href="https://github.com/Funput/Funput/releases">Cài một lần cho mọi tài khoản.</DownloadCard>
+<DownloadCard permission="Không cần quyền quản trị" file="Funput-*.app.zip" href="https://github.com/Funput/Funput/releases">Giải nén và cài riêng cho tài khoản của bạn.</DownloadCard>
+</DownloadGrid>
 
-:::tip[Chọn cách cài phù hợp]
-
-- Có quyền admin trên máy → dùng **`.pkg`** (nhanh, một bước, dùng chung cho mọi tài khoản).
-- Không có quyền admin (máy công ty, tài khoản Standard) → dùng **`.app.zip`**.
-
-:::
-
-**Kiểm tra SHA-256** trước khi cài — so kết quả với file `.sha256` trên trang release:
+Trước khi cài, mở Terminal trong thư mục chứa tệp vừa tải. Chạy lệnh dưới đây cho bản `.pkg`. Nếu tải bản nén, thay `Funput-*.pkg` bằng tên tệp `.app.zip`.
 
 ```bash
 shasum -a 256 Funput-*.pkg
 ```
 
-## Cách 1: Cài bằng `.pkg` (khuyến nghị) \{#install-pkg\}
+Đối chiếu kết quả với tệp `.sha256` tương ứng trên GitHub. Nếu hai mã khác nhau, hãy tải lại tệp trước khi cài.
 
-1. Double-click file `Funput-*.pkg` — macOS mở **Installer.app**.
-2. Làm theo hướng dẫn trên màn hình và **nhập mật khẩu** khi được hỏi.
-3. Funput được cài vào `/Library/Input Methods/Funput.app`.
+## Cài đặt
 
-:::info
-Đường dẫn trên là thư mục Input Methods **toàn hệ thống** (system-wide), khác với thư mục trong thư mục người dùng (`~/Library/Input Methods`).
-:::
+<Tabs label="Cách cài đặt" queryString="method" defaultValue="pkg">
+<TabItem value="pkg" label=".pkg" icon="desktop">
 
-Sau khi cài xong, chuyển sang mục [Bật bộ gõ](#enable) bên dưới.
+### Cách 1: Cài bằng `.pkg` (khuyến nghị) \{#install-pkg\}
 
-## Cách 2: Cài bằng `.app.zip` (không cần admin) \{#install-zip\}
+<Steps>
 
-1. Double-click file `Funput-*.app.zip` để giải nén — bạn sẽ có `Funput.app`.
-2. Mở thư mục **Input Methods** trong thư mục người dùng:
-   - Mở **Finder**
-   - Nhấn `Cmd + Shift + G`
-   - Gõ `~/Library/Input Methods` rồi Enter
-   - Nếu thư mục chưa tồn tại, tạo mới với tên `Input Methods`
-3. Kéo `Funput.app` vào thư mục `Input Methods`.
-4. Chuyển sang mục [Bật bộ gõ](#enable) bên dưới.
+<Step>
+
+Nhấp đúp vào `Funput-*.pkg` để mở trình cài đặt.
+
+</Step>
+
+<Step>
+
+Làm theo hướng dẫn. Nhập mật khẩu quản trị khi được hỏi.
+
+</Step>
+
+</Steps>
+
+Sau khi cài xong, bạn sẽ thấy `Funput.app` trong `/Library/Input Methods`.
+
+</TabItem>
+<TabItem value="zip" label=".app.zip" icon="portable">
+
+### Cài riêng cho tài khoản của bạn \{#install-zip\}
+
+<Steps>
+
+<Step>
+
+Nhấp đúp vào `Funput-*.app.zip` để giải nén. Bạn sẽ thấy `Funput.app`.
+
+</Step>
+
+<Step>
+
+Trong Finder, nhấn <Shortcut keys={["⌘", "Shift", "G"]} />. Nhập `~/Library/Input Methods` rồi nhấn <Keycap>Return</Keycap>.
+
+</Step>
+
+<Step>
+
+Nếu chưa có thư mục này, mở `~/Library` và tạo thư mục `Input Methods`.
+
+</Step>
+
+<Step>
+
+Kéo `Funput.app` vào thư mục `Input Methods`.
+
+</Step>
+
+</Steps>
 
 :::caution
-Không chạy Funput trực tiếp từ thư mục Downloads hoặc Desktop lâu dài — hãy đặt vào `~/Library/Input Methods` để macOS nhận diện đúng như một Input Method.
+macOS cần tìm thấy bộ gõ trong `Input Methods`. Đừng chạy Funput trực tiếp từ Downloads hoặc Desktop.
 :::
+
+</TabItem>
+</Tabs>
 
 ## Bật bộ gõ \{#enable\}
 
-:::warning
-Cài xong **chưa gõ tiếng Việt được ngay**. macOS bắt buộc bạn thêm Funput vào danh sách nguồn nhập trước.
-:::
+Sau khi cài đặt, hãy thêm Funput vào danh sách nguồn nhập của macOS.
 
-1. Mở **System Settings** (Cài đặt Hệ thống)
-2. Vào **Keyboard** → **Input Sources** (Bàn phím → Nguồn nhập)
-3. Nhấn **+** (Thêm)
-4. Chọn **Vietnamese** → **Funput**
-5. Nhấn **Add** (Thêm)
+<Steps>
 
-Funput sẽ xuất hiện trên thanh menu. Dùng phím tắt chuyển bộ gõ của macOS (mặc định thường là `⌃Space` hoặc phím 🌐) để chọn Funput.
+<Step>
+
+Mở <SettingsPath inline items={["Cài đặt hệ thống", "Bàn phím", "Nguồn nhập"]} />.
+
+</Step>
+
+<Step>
+
+Nhấn **Sửa** (Edit) nếu có, rồi nhấn **+**.
+
+</Step>
+
+<Step>
+
+Chọn **Tiếng Việt** (Vietnamese), chọn **Funput** rồi nhấn **Thêm** (Add).
+
+</Step>
+
+<Step>
+
+Chọn **Funput** trên thanh menu. Bạn cũng có thể chuyển nguồn nhập bằng <Shortcut keys={["⌃", "Space"]} /> hoặc phím hình quả địa cầu, tùy cài đặt trên máy.
+
+</Step>
+
+</Steps>
 
 ## Bắt đầu gõ \{#start-typing\}
 
-Sau khi chọn Funput làm nguồn nhập, phím tắt bật/tắt tiếng Việt mặc định là **`⌃` + `\`** (Control + dấu gạch chéo ngược). Đổi được trong **Cài đặt → Phím tắt**.
+Nhấn <Shortcut keys={["⌃", "\\"]} /> để bật hoặc tắt tiếng Việt. Bạn có thể đổi tổ hợp này trong <SettingsPath inline items={["Cài đặt", "Phím tắt"]} />.
 
-Thử gõ nhanh:
+<TypingCheck />
+
+<FAQ id="more-examples" question="Gõ một cụm từ bằng Telex hoặc VNI như thế nào?">
 
 | Kiểu gõ | Gõ thế này | Ra thế này |
 | --- | --- | --- |
-| **Telex** | `tieesng vieejt` | tiếng việt |
-| **VNI** | `xin chao2` | xin chào |
+| **Telex** | <Keycap>tieesng vieejt</Keycap> | tiếng việt |
+| **VNI** | <Keycap>xin chao2</Keycap> | xin chào |
 
-:::info[Telex và VNI khác nhau chỗ nào?]
-**Telex** đặt dấu bằng chữ cái: `s` sắc, `f` huyền, `r` hỏi, `x` ngã, `j` nặng — nên `chaof` ra `chào`.
+</FAQ>
 
-**VNI** đặt dấu bằng chữ số: `1` sắc, `2` huyền, `3` hỏi, `4` ngã, `5` nặng — nên `chao2` mới ra `chào`.
+Dùng [bảng phím Telex và VNI](../input-methods/vietnamese) để tra các dấu khác. Nếu dùng [Telex nâng cao](../input-methods/advanced-telex), bạn có thể gõ `]` để viết **ư** và `[` để viết **ơ**.
 
-Funput còn có **Telex nâng cao**: giữ nguyên Telex và thêm `w` đầu từ cùng phím tắt `[` `]` cho `ư` `ơ`.
-:::
+## Tính năng \{#features\}
+
+| Tính năng | Chi tiết |
+| --- | --- |
+| **Ba kiểu gõ** | Telex · Telex nâng cao (thêm `w` đầu từ, phím tắt `[` `]`) · VNI |
+| **Kiểu đặt dấu** | Truyền thống (`hòa`, `khỏe`) hoặc hiện đại (`hoà`, `khoẻ`) |
+| **Gõ thông minh** | Tự khôi phục từ tiếng Anh · khôi phục tức thì · kiểm tra chính tả · tự động viết hoa |
+| **Bỏ dấu sau Backspace** | Xoá lùi rồi gõ dấu khác, Funput đặt lại dấu cho đúng từ |
+| **Nhớ theo ứng dụng** | Bật tiếng Việt ở Pages, tắt ở Terminal — Funput tự chuyển khi bạn chuyển ứng dụng |
+| **Gõ tắt** | Tự mở rộng từ viết tắt, tùy chọn phân biệt chữ hoa và chữ thường |
+| **Chuyển mã** | Đổi qua lại giữa Unicode dựng sẵn, Unicode tổ hợp, TCVN3 (ABC) và VNI-Windows |
+| **Xuất / nhập cấu hình** | Mang toàn bộ tuỳ chọn và gõ tắt sang máy khác bằng một tệp |
 
 ## Tìm Funput ở đâu sau khi cài \{#where-is-funput\}
 
-Bộ gõ nằm trong thư mục `Library/Input Methods`, mà **Spotlight không đánh chỉ mục thư mục đó** — nên gõ "Funput" vào Spotlight sẽ không ra gì nếu chỉ có bộ gõ.
-
-Để giải quyết, Funput tự đặt thêm một app nhỏ làm lối vào:
+Tìm **Funput** trong Spotlight để mở **Cài đặt**. Ứng dụng mở cài đặt nằm ở một trong hai vị trí sau.
 
 | Cách cài | App nằm ở |
 | --- | --- |
 | `.pkg` | `/Applications/Funput.app` |
-| `.app.zip` | `~/Applications/Funput.app` — app tự tạo ở lần chạy đầu |
+| `.app.zip` | `~/Applications/Funput.app` — được tạo khi mở lần đầu |
 
-App này không phải bộ gõ, nó chỉ mở thẳng cửa sổ **Cài đặt**. Nhờ vậy bạn gõ "Funput" trong Spotlight là vào được cài đặt như một ứng dụng bình thường.
-
-Ngoài ra, icon **VI** trên thanh menu cũng mở nhanh bảng điều khiển: bật/tắt tiếng Việt, đổi kiểu gõ, mở Cài đặt. Tắt icon này được trong **Cài đặt → Tổng quan → Hiện biểu tượng thanh menu**.
+Biểu tượng **VI** trên thanh menu cho phép bạn bật/tắt tiếng Việt, đổi kiểu gõ, mở Cài đặt. Để ẩn biểu tượng, mở <SettingsPath inline items={["Cài đặt", "Tổng quan", "Hiện biểu tượng thanh menu"]} />.
 
 ## Cấu hình \{#configuration\}
 
-Cửa sổ **Cài đặt** có bốn mục chính, cộng các công cụ ở cuối thanh bên:
+Mở **Cài đặt** và chọn một mục trong thanh bên.
 
 | Mục | Chỉnh được gì |
 | --- | --- |
 | **Tổng quan** | Trạng thái · kiểu gõ · khởi động cùng máy · hiện biểu tượng thanh menu |
 | **Cách gõ** | Kiểu gõ · kiểu đặt dấu · tự khôi phục từ tiếng Anh · khôi phục tức thì · kiểm tra chính tả · tự động viết hoa |
 | **Phím tắt** | Phím chuyển Việt/Anh · phím lật lại từ vừa gõ |
-| **Gõ tắt** | Bảng viết tắt tự bung, tuỳ chọn khớp cả hoa lẫn thường |
+| **Gõ tắt** | Tự mở rộng từ viết tắt, tùy chọn phân biệt chữ hoa và chữ thường |
 | **Công cụ** | Chuyển mã · nhập / xuất cấu hình · kiểm tra cập nhật · giới thiệu |
 
 :::info[Tổ hợp phím tự đặt]
-Phím tắt bạn tự ghi bắt buộc phải kèm `⌃`, `⌥` hoặc `⌘`. Một phím trần sẽ bắn nhầm ngay giữa lúc gõ, nên Funput từ chối nhận.
+Khi đặt phím tắt, hãy giữ ít nhất một phím bổ trợ như <Keycap>⌃</Keycap>, <Keycap>⌥</Keycap> hoặc <Keycap>⌘</Keycap>.
 :::
 
 ### Cấu hình lưu ở đâu \{#config-location\}
 
-macOS không dùng file cấu hình riêng — Funput lưu vào `UserDefaults` của hệ thống:
+Muốn mang cấu hình sang máy khác, dùng <SettingsPath inline items={["Cài đặt", "Dữ liệu", "Xuất cấu hình"]} /> thay vì chép tệp thủ công.
 
-| Domain | Của |
+<FAQ id="preferences" question="Funput lưu tùy chọn nào trong UserDefaults?">
+
+| Khóa UserDefaults | Thành phần |
 | --- | --- |
 | `app.funput.inputmethod.Funput` | Bộ gõ và mọi tuỳ chọn |
-| `app.funput.Funput` | App lối vào trong Applications |
+| `app.funput.Funput` | Ứng dụng mở cài đặt |
 
-Muốn mang cấu hình sang máy khác, dùng **Cài đặt → Dữ liệu → Xuất cấu hình** thay vì chép file thủ công.
+</FAQ>
 
 ## Giới hạn đã biết \{#known-limitations\}
 
-:::danger[Gõ vào app Chromium/Electron trên macOS 26/27 beta có thể đứng im]
+:::caution[Chrome, VS Code hoặc Slack ngừng nhận chữ]
+Trên một số bản beta của macOS 26 và 27, ứng dụng dùng Chromium hoặc Electron có thể ngừng nhận chữ khi bạn đổi nguồn nhập. Các phím tắt vẫn hoạt động nhưng ứng dụng có thể mất 15–30 giây để phản hồi.
 
-**Hiện tượng:** sau khi chuyển nguồn nhập trong lúc một ô nhập của Chrome, Cursor, VS Code, Slack, Discord, Notion… đang có focus, phím chữ ngừng ra chữ. Phím tắt không cần bộ gõ (⌘C, Delete, phím mũi tên) vẫn chạy bình thường. Nặng hơn thì app đứng 15–30 giây.
-
-**Không phải lỗi của Funput.** Apple đổi nội bộ `TextInputUIMacHelper` trên macOS 26/27 beta, và cầu nối `NSTextInputContext` của Chromium chưa theo kịp. Mọi bộ gõ bên thứ ba đều dính — Funput, OpenKey, EVKey, GoTiengViet đều vậy, vì macOS không có API nào khác cho bộ gõ tuỳ chỉnh.
-
-**Cách né:** chuyển sang Funput **trước** khi bấm vào ô nhập, hoặc bấm ra ngoài rồi bấm lại vào ô nhập sau khi đổi nguồn. App AppKit thuần (TextEdit, Notes, Mail, Safari, Pages) không bị.
-
+Hãy chọn Funput trước khi nhấp vào ô nhập. Nếu đã đổi nguồn nhập, hãy nhấp ra ngoài rồi nhấp lại vào ô nhập. Thử gõ trong TextEdit để kiểm tra.
 :::
 
-- **Bỏ dấu sau Backspace không chạy trong Cursor.** Cursor báo vị trí con trỏ mâu thuẫn, nên Funput từ chối thay vì đoán bừa và làm hỏng văn bản. VS Code thì bình thường.
-- **Không tự kiểm tra cập nhật nền** — bạn cần chủ động bấm **Kiểm tra cập nhật**.
-- **Không có bản Mac App Store.** Bộ gõ không thể chạy trong sandbox, nên Funput chỉ phát hành trực tiếp qua GitHub Releases.
+Trong Cursor, bạn chưa thể đổi dấu sau khi nhấn <Keycap>Backspace</Keycap>. Hãy gõ lại từ đó.
 
 ## Cập nhật \{#update\}
 
-Mở **Cài đặt → Kiểm tra cập nhật**. Funput đọc `appcast.xml` đã ký từ GitHub Releases, xác minh chữ ký **Ed25519**, rồi cài bản mới.
-
-:::info
-Funput **không tự kiểm tra cập nhật nền** và cũng không hiện thông báo khi có bản mới — bạn cần chủ động bấm **Kiểm tra cập nhật**.
-:::
+Mở <SettingsPath inline items={["Cài đặt", "Kiểm tra cập nhật"]} />. Funput chỉ kiểm tra khi bạn yêu cầu. Ứng dụng xác minh chữ ký Ed25519 của bản cập nhật trước khi cài.
 
 Nếu muốn cập nhật thủ công:
 
@@ -193,75 +219,108 @@ Nếu muốn cập nhật thủ công:
 
 ## Gỡ cài đặt \{#uninstall\}
 
-macOS nhớ nguồn nhập độc lập với file trên đĩa, nên **thứ tự rất quan trọng**:
+Trước khi xóa tệp, hãy gỡ Funput khỏi danh sách nguồn nhập.
 
-1. Mở **System Settings → Keyboard → Input Sources**, chọn **Funput**, nhấn **−**.
-2. Xoá các file của Funput (xem bên dưới).
+1. Mở <SettingsPath inline items={["System Settings", "Keyboard", "Input Sources"]} />, chọn **Funput**, nhấn **−**.
+2. Xoá các tệp của Funput (xem bên dưới).
 3. **Đăng xuất rồi đăng nhập lại**, hoặc khởi động lại máy, để macOS quên hẳn nguồn nhập.
 
-Nếu bạn có mã nguồn, script gỡ dọn sạch mọi thứ — cả bản system-wide lẫn bản per-user, app lối vào, receipt của `.pkg`, preferences và cache:
+Nếu có mã nguồn, mở Terminal trong thư mục `platforms/macos`. Chọn **một** trong hai lệnh dưới đây. Dùng lệnh có `--keep-prefs` nếu bạn muốn giữ cài đặt.
+
+:::warning
+Chạy lệnh bằng tài khoản của bạn. Đừng chạy `sudo ./uninstall.sh` vì lệnh sẽ xử lý cài đặt của tài khoản root. Công cụ gỡ cài đặt tự yêu cầu quyền quản trị khi cần.
+:::
+
+**Gỡ ứng dụng và giữ cài đặt**
 
 ```bash
-./scripts/uninstall.sh              # gỡ sạch
 ./scripts/uninstall.sh --keep-prefs # gỡ app nhưng giữ lại cài đặt
 ```
 
-:::warning
-Chạy script bằng tài khoản thường, **đừng `sudo ./uninstall.sh`**. Script tự gọi `sudo` đúng chỗ cần; chạy cả script dưới root sẽ xoá preferences của root thay vì của bạn.
-:::
+**Gỡ ứng dụng và xóa cài đặt**
 
-Muốn xoá tay thì đây là toàn bộ đường dẫn liên quan:
+```bash
+./scripts/uninstall.sh              # gỡ sạch
+```
+
+Nếu gỡ thủ công, chỉ chạy nhóm lệnh tương ứng với bản đã cài.
+
+**Gỡ bản `.pkg`**
 
 ```bash
 sudo rm -rf "/Library/Input Methods/Funput.app"   # bản .pkg
-rm -rf "$HOME/Library/Input Methods/Funput.app"   # bản .app.zip
-sudo rm -rf /Applications/Funput.app              # app lối vào (.pkg)
-rm -rf "$HOME/Applications/Funput.app"            # app lối vào (.app.zip)
+sudo rm -rf /Applications/Funput.app              # ứng dụng mở cài đặt (.pkg)
 sudo pkgutil --forget com.funput.installer        # receipt của .pkg
+```
+
+**Gỡ bản `.app.zip`**
+
+```bash
+rm -rf "$HOME/Library/Input Methods/Funput.app"   # bản .app.zip
+rm -rf "$HOME/Applications/Funput.app"            # ứng dụng mở cài đặt (.app.zip)
+```
+
+**Chỉ chạy thêm hai lệnh này nếu bạn muốn xóa cài đặt**
+
+```bash
 defaults delete app.funput.inputmethod.Funput     # cài đặt
 defaults delete app.funput.Funput
 ```
 
 ## Xử lý sự cố \{#troubleshooting\}
 
-### Không thấy Funput trong Input Sources \{#not-in-input-sources\}
+<FAQ id="not-in-input-sources" question={"Không thấy Funput trong Input Sources"}>
 
 - **Đăng xuất và đăng nhập lại** (log out/in) một lần — macOS chỉ quét lại danh sách Input Method khi phiên đăng nhập bắt đầu.
 - Kiểm tra `Funput.app` đã nằm đúng trong `/Library/Input Methods` hoặc `~/Library/Input Methods` chưa.
 - Kiểm tra máy bạn chạy **macOS 26 trở lên** — bản cũ hơn sẽ không nạp bộ gõ, xem mục [Yêu cầu](#requirements).
 
-### Spotlight không tìm thấy "Funput" \{#spotlight\}
+</FAQ>
 
-Bình thường: bộ gõ nằm trong thư mục Spotlight không đánh chỉ mục. Xem mục [Tìm Funput ở đâu sau khi cài](#where-is-funput) — app lối vào trong `Applications` mới là thứ Spotlight thấy.
+<FAQ id="spotlight" question={"Spotlight không tìm thấy \"Funput\""}>
 
-### Đã chọn Funput nhưng gõ ra tiếng Anh \{#types-english\}
+Mở thư mục [Applications](#where-is-funput) để tìm ứng dụng cài đặt. Spotlight có thể không tìm thấy bộ gõ trong `Library/Input Methods`.
 
-Funput có thể đang ở chế độ tiếng Anh. Nhấn **`⌃` + `\`** để bật lại, hoặc bấm icon **VI** trên thanh menu để xem trạng thái.
+</FAQ>
 
-### Gõ VNI mà không ra dấu \{#vni-no-tones\}
+<FAQ id="types-english" question={"Đã chọn Funput nhưng gõ ra tiếng Anh"}>
 
-VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trên thanh menu hoặc trong **Cài đặt → Cách gõ**.
+Nhấn <Shortcut keys={["⌃", "\\"]} /> để bật tiếng Việt hoặc kiểm tra trạng thái bằng biểu tượng **VI** trên thanh menu.
 
-### Đang gõ thì app Chrome / VS Code / Slack ngừng nhận chữ \{#app-stops-accepting\}
+</FAQ>
 
-Xem mục [Giới hạn đã biết](#known-limitations) — đây là lỗi phía Chromium trên macOS 26/27 beta, không phải của Funput.
+<FAQ id="vni-no-tones" question={"Gõ VNI mà không ra dấu"}>
 
-### macOS cảnh báo khi mở file \{#gatekeeper-warning\}
+VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trên thanh menu hoặc trong <SettingsPath inline items={["Cài đặt", "Cách gõ"]} />.
 
-Bản phát hành chính thức đã được ký và notarized. Nếu vẫn gặp cảnh báo:
+</FAQ>
 
-- Đảm bảo bạn tải từ [GitHub Releases](https://github.com/Funput/Funput/releases) chính thức, không phải mirror lạ.
-- Kiểm tra checksum **SHA-256** (file `.sha256` đi kèm trên trang release) để xác nhận file tải về không bị hỏng.
+<FAQ id="app-stops-accepting" question={"Chrome, VS Code hoặc Slack ngừng nhận chữ"}>
 
-### Kiểm tra SHA-256 \{#verify-sha256\}
+Nhấp ra ngoài ô nhập, chọn Funput rồi nhấp lại vào ô nhập. Xem thêm [giới hạn đã biết](#known-limitations).
 
-Trên macOS, chạy lệnh sau trong Terminal (thay tên file cho đúng):
+</FAQ>
+
+<FAQ id="gatekeeper-warning" question={"macOS cảnh báo khi mở tệp"}>
+
+Bản phát hành chính thức đã được ký và công chứng bởi Apple. Nếu vẫn gặp cảnh báo:
+
+- Đảm bảo bạn tải từ [GitHub Releases](https://github.com/Funput/Funput/releases) chính thức, tránh các trang tải lại.
+- Kiểm tra mã **SHA-256** (tệp `.sha256` đi kèm trên trang release) để xác nhận tệp tải về không bị hỏng.
+
+</FAQ>
+
+<FAQ id="verify-sha256" question={"Kiểm tra SHA-256"}>
+
+Trên macOS, chạy lệnh sau trong Terminal (thay tên tệp cho đúng):
 
 ```bash
 shasum -a 256 Funput-*.pkg
 ```
 
-So sánh kết quả với nội dung file `.sha256` trên trang release.
+So sánh kết quả với nội dung tệp `.sha256` trên trang release.
+
+</FAQ>
 
 ## Cần trợ giúp thêm? \{#help\}
 

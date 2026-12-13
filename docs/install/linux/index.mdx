@@ -12,7 +12,7 @@ import Chooser, {ChoiceRow, LinkCards, LinkIcon} from '@site/src/components/Linu
 
 <div className={styles.overview}>
 
-Funput cho Linux có hai bản, **Fcitx5** và **IBus**. Cả hai đều hỗ trợ **Telex** và **VNI**. Chọn bản phù hợp với máy bạn để xem các bước cài và bật bộ gõ.
+Bạn đang dùng **IBus** trên GNOME? Giữ IBus để tiếp tục chuyển bàn phím như trước. Nếu bạn dùng KDE Plasma, thường làm việc với WPS Office hoặc chưa chọn bộ gõ, hãy dùng **Fcitx5**.
 
 {/* Keep links to the former setup steps near the Fcitx5 guide. */}
 <span id="step-1-check-session" />
@@ -34,7 +34,7 @@ Funput cho Linux có hai bản, **Fcitx5** và **IBus**. Cả hai đều hỗ tr
 <span className={styles.recommendation}>Khuyến nghị</span>
 </div>
 
-Chọn Fcitx5 nếu bạn chưa biết bắt đầu từ đâu hoặc thường gõ trong WPS Office.
+Cài gói `funput`, thiết lập phiên đăng nhập rồi thêm Funput vào Fcitx5.
 
 <dl className={styles.package}>
   <div>
@@ -61,7 +61,7 @@ Chọn Fcitx5 nếu bạn chưa biết bắt đầu từ đâu hoặc thường 
 <h2 id="ibus">IBus</h2>
 </div>
 
-Chọn IBus nếu máy đã dùng IBus, thường gặp trên Ubuntu với GNOME, và bạn muốn giữ cách chuyển bộ gõ hiện tại.
+Thêm Funput vào danh sách nguồn nhập ngay trong Cài đặt của GNOME.
 
 <dl className={styles.package}>
   <div>
@@ -89,7 +89,7 @@ Chọn IBus nếu máy đã dùng IBus, thường gặp trên Ubuntu với GNOME
 
 ## Chưa biết chọn bản nào? \{#choose\}
 
-Nhìn màn hình máy bạn rồi tìm ô giống nhất.
+Chọn môi trường làm việc để xem cách cài phù hợp.
 
 <Chooser>
 <ChoiceRow look="gnome" title="GNOME trên Ubuntu hoặc Fedora" hint="Thanh mỏng ở cạnh trên màn hình">
@@ -118,7 +118,9 @@ Mở ứng dụng **Funput** để chọn kiểu gõ và phím tắt. Nếu cài
 
 <LinkCards>
 
-- <LinkIcon name="keyboard" /> [Cách gõ Telex và VNI](../../input-methods/vietnamese.mdx) <span>Phím nào thêm dấu nào</span>
+- <LinkIcon name="keyboard" /> [Luyện gõ](../../playground.mdx) <span>Gõ thử theo mẫu với Telex hoặc VNI</span>
+
+- <LinkIcon name="keyboard" /> [Cách gõ Telex và VNI](../../input-methods/vietnamese.mdx) <span>Tra phím đặt dấu và xem ví dụ</span>
 - <LinkIcon name="update" /> [Cập nhật Fcitx5](./fcitx5.mdx#update) <span>Lệnh cập nhật cho từng bản Linux</span>
 - <LinkIcon name="update" /> [Cập nhật IBus](./ibus.mdx#update) <span>Lệnh cập nhật cho từng bản Linux</span>
 

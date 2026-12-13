@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.funput.app/sitemap.xml
+Sitemap: https://docs.funput.app/en/sitemap.xml

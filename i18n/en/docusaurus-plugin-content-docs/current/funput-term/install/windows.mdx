@@ -1,0 +1,91 @@
+---
+title: Windows
+sidebar_position: 4
+description: Install Funput Term on Windows, test Vietnamese input and manage updates.
+---
+
+import {Shortcut, FAQ} from '@site/src/components/Guide';
+
+# Install Funput Term on Windows
+
+Use [Scoop](https://scoop.sh) to install Funput Term for your Windows x86_64 account. For typing outside the terminal, see [Funput for Windows](../../install/windows.mdx).
+
+[View the latest release on GitHub](https://github.com/Funput/Funput/releases/latest).
+
+## Before you start \{#requirements\}
+
+If you have Scoop and Git, skip to [installation](#install). Otherwise open PowerShell as a regular user. Only change the script execution policy if necessary and permitted on your device.
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Use the [Scoop installer](https://scoop.sh), then install Git to add the Funput bucket.
+
+```powershell
+irm get.scoop.sh | iex
+scoop install git
+```
+
+## Install \{#install\}
+
+```powershell
+scoop bucket add funput https://github.com/Funput/scoop-funput
+scoop install funput
+```
+
+Once installed, the `funput` command is available in PowerShell and Command Prompt.
+
+## Test Vietnamese input \{#verify\}
+
+Check that your terminal can find `funput`.
+
+```powershell
+funput --version
+```
+
+If the command prints a version number, installation succeeded.
+
+:::caution[Avoid processing each key twice]
+Switch your system keyboard to English before starting Funput Term. Otherwise the system input method may add accents before keystrokes reach the terminal.
+:::
+
+Start a new session.
+
+```powershell
+funput term -- powershell
+```
+
+Use <Shortcut keys={["Ctrl", "\\"]} /> to toggle Vietnamese and <Shortcut keys={["Ctrl", "^"]} /> to select Telex. Type `Tieesng Vieejt` at the prompt. You should see **Tiếng Việt**. Clear the line before entering another command.
+
+## Run one program in PowerShell \{#enable-in-shell\}
+
+To enable Funput for one program, put its command after `--`. For example, if you have `claude` installed, run the following.
+
+```powershell
+funput term -- claude
+```
+
+The command `funput term install --alias claude --write` supports Bash, Zsh and Fish only. It does not add an alias to your PowerShell profile.
+
+<FAQ id="conpty" question="Why doesn’t the cursor change color?">
+
+Funput Term uses ConPTY. Older versions of `conhost.exe` may not display cursor color changes. Check the window title for VI or EN, or try Windows Terminal.
+
+</FAQ>
+
+## Update or uninstall \{#update-uninstall\}
+
+**Update Funput**
+
+```powershell
+scoop update funput
+```
+
+**Uninstall Funput**
+
+Run this command only if you want to remove the `funput` command-line tool.
+
+```powershell
+scoop uninstall funput
+```

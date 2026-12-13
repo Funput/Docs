@@ -1,28 +1,28 @@
 ---
 title: Windows
 sidebar_position: 4
+description: Cài Funput Term trên Windows, kiểm tra phím gõ tiếng Việt và cập nhật công cụ.
 ---
+
+import {Shortcut, FAQ} from '@site/src/components/Guide';
 
 # Cài Funput Term trên Windows
 
-Funput Term cài qua **[Scoop](https://scoop.sh)** — trình quản lý gói per-user, **không cần quyền
-admin**, hợp với triết lý "không quyền hệ thống" của Funput Term. Hỗ trợ **x86_64 (64-bit)**.
+Dùng [Scoop](https://scoop.sh) để cài Funput Term cho tài khoản của bạn trên Windows x86_64. Nếu muốn gõ trong các ứng dụng ngoài terminal, xem [bộ gõ Funput cho Windows](../../install/windows.mdx).
 
-:::note
+[Xem bản phát hành mới nhất trên GitHub](https://github.com/Funput/Funput/releases/latest).
 
-Đây là kênh cho **Funput Term** (công cụ terminal). IME hệ thống trên Windows cài riêng bằng file
-`Funput-*.exe` ở [trang tải về](https://github.com/Funput/Funput/releases/latest).
+## Chuẩn bị \{#requirements\}
 
-:::
-
-## Điều kiện \{#requirements\}
-
-Scoop **không có sẵn** trong Windows nên phải cài trước (kèm `git` để dùng bucket của bên thứ ba) —
-đều **không cần admin**:
+Nếu đã có Scoop và Git, chuyển đến [cài đặt](#install). Nếu chưa, mở PowerShell bằng tài khoản thông thường. Chỉ đổi chính sách chạy tập lệnh khi cần và khi quy định trên máy cho phép.
 
 ```powershell
-# Cho phép chạy script cài (nếu policy đang chặn)
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Dùng trình cài đặt của [Scoop](https://scoop.sh), sau đó cài Git để thêm kho Funput.
+
+```powershell
 irm get.scoop.sh | iex
 scoop install git
 ```
@@ -34,37 +34,58 @@ scoop bucket add funput https://github.com/Funput/scoop-funput
 scoop install funput
 ```
 
-Scoop tạo shim `funput` trong PATH, dùng được từ PowerShell, cmd hay Windows Terminal.
+Sau khi cài, bạn có thể gọi `funput` trong PowerShell hoặc Command Prompt.
 
-## Kiểm tra \{#verify\}
+## Kiểm tra bộ gõ \{#verify\}
+
+Kiểm tra xem terminal đã nhận lệnh `funput` chưa.
 
 ```powershell
 funput --version
+```
+
+Nếu thấy số phiên bản, bạn đã cài xong.
+
+:::caution[Tránh gõ dấu hai lần]
+Chuyển bộ gõ hệ thống sang tiếng Anh trước khi dùng Funput Term. Nếu cả hai cùng bật, bộ gõ hệ thống có thể thêm dấu trước khi phím đến terminal.
+:::
+
+Mở một phiên mới bằng lệnh sau.
+
+```powershell
 funput term -- powershell
 ```
 
-Trong phiên `funput term`, gõ thử `Tieesng Vieejt` (Telex) → ra `Tiếng Việt`. Nhấn `Ctrl-\` để
-bật/tắt tiếng Việt; tiêu đề cửa sổ đổi giữa `Funput · VI · Telex` và `Funput · EN`.
+Dùng <Shortcut keys={["Ctrl", "\\"]} /> để bật tiếng Việt và <Shortcut keys={["Ctrl", "^"]} /> để chọn Telex. Gõ `Tieesng Vieejt` tại dấu nhắc. Bạn sẽ thấy **Tiếng Việt**. Xóa dòng vừa gõ trước khi chạy lệnh khác.
 
-:::tip
+## Chạy một chương trình trong PowerShell \{#enable-in-shell\}
 
-Chạy qua **ConPTY**: hoạt động tốt nhất trên **Windows Terminal** (bật sẵn VT). Trên `conhost.exe`
-cổ, chỉ dấu **màu con trỏ** (OSC 12/112) có thể không hiển thị; chỉ dấu **tiêu đề cửa sổ** vẫn chạy.
-
-:::
-
-## Luôn bật trong shell \{#enable-in-shell\}
+Để bật Funput cho riêng một chương trình, đặt lệnh sau `--`. Ví dụ với `claude` nếu đã cài chương trình này.
 
 ```powershell
-funput term install --alias claude --write
+funput term -- claude
 ```
 
-Đoạn tích hợp được ghi vào profile của shell. Mở shell mới, `claude` sẽ tự chạy qua
-`funput term -- claude`. Bỏ `--write` để chỉ xem trước.
+Tùy chọn `funput term install --alias claude --write` chỉ hỗ trợ Bash, Zsh và Fish. Lệnh này không thêm bí danh vào hồ sơ PowerShell.
 
-## Cập nhật & gỡ \{#update-uninstall\}
+<FAQ id="conpty" question="Vì sao con trỏ không đổi màu?">
+
+Funput Term dùng ConPTY. Một số phiên bản `conhost.exe` cũ chưa hỗ trợ đổi màu con trỏ. Hãy xem trạng thái VI hoặc EN trên tiêu đề cửa sổ hoặc thử Windows Terminal.
+
+</FAQ>
+
+## Cập nhật và gỡ cài đặt \{#update-uninstall\}
+
+**Cập nhật Funput**
 
 ```powershell
 scoop update funput
+```
+
+**Gỡ Funput**
+
+Chỉ chạy lệnh này nếu bạn muốn xóa công cụ dòng lệnh `funput`.
+
+```powershell
 scoop uninstall funput
 ```

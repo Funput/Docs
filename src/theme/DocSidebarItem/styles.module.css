@@ -1,0 +1,130 @@
+.entry {
+  --row-height: 40px;
+  color: var(--muted);
+  list-style: none;
+  margin: 0;
+}
+.section {
+  padding: 0 12px;
+  margin: 24px 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.105em;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+.entry:first-child .section {
+  margin-top: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.link,
+.children :global(.menu__link),
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--row-height);
+  border-radius: 10px;
+  color: var(--muted);
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+.link,
+.children :global(.menu__link) {
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  padding: 7px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+  text-decoration: none;
+}
+.platform,
+.link svg {
+  flex: 0 0 18px;
+  height: 18px;
+}
+.platform {
+  mask: center/contain no-repeat;
+  background-color: currentColor;
+}
+.badge {
+  margin-inline-start: auto;
+  border-radius: 6px;
+  background: var(--sage);
+  color: var(--muted);
+  padding: 3px 7px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+}
+.toggle {
+  justify-content: center;
+  width: var(--row-height);
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.toggle svg {
+  transition: transform 150ms;
+}
+.toggle[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+.children {
+  list-style: none;
+  margin: 2px 0 4px 21px;
+  padding: 0 0 0 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.children :global(.menu__list-item) {
+  margin: 0;
+}
+.children :global(.menu__link) {
+  font-size: 13px;
+}
+.entry :is(a, button):hover {
+  color: var(--ink);
+  background-color: var(--sage);
+  text-decoration: none;
+}
+.entry :is(a, button):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+.entry a[aria-current='page'] {
+  background: var(--wash);
+  color: var(--link);
+  font-weight: 600;
+}
+@container (max-width: 255px) {
+  .badge[data-device='ios'] {
+    display: none;
+  }
+}
+@container (max-width: 220px) {
+  .badge {
+    display: none;
+  }
+}
+@media (max-width: 996px) {
+  .entry {
+    --row-height: 44px;
+  }
+  .entry:first-child .section {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry :is(a, button, svg) {
+    transition: none;
+  }
+}

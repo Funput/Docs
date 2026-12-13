@@ -132,7 +132,7 @@
 .note {
   font-size: 0.75rem;
   line-height: 1.45;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--muted);
 }
 
 .empty {
@@ -153,7 +153,7 @@
   margin: 0.875rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--ifm-color-emphasis-600);
+  color: var(--muted);
 }
 
 .compact {

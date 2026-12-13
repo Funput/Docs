@@ -1,0 +1,80 @@
+.banner {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--sage);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.banner p {
+  color: var(--muted);
+  margin: 10px 0 20px;
+}
+.banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 11px 18px;
+}
+.banner a:hover {
+  background: var(--link);
+  color: var(--surface);
+  text-decoration: none;
+}
+.preview {
+  text-align: center;
+  min-width: 40%;
+}
+.preview strong {
+  font:
+    800 2.6rem/1.3 'Plus Jakarta Sans',
+    'Be Vietnam Pro',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.preview div {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.preview kbd {
+  display: grid;
+  place-items: center;
+  width: clamp(29px, 4vw, 46px);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 9px;
+  font:
+    600 1.1rem 'Be Vietnam Pro',
+    sans-serif;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px var(--line);
+  transition: transform 0.15s;
+}
+.preview [data-active='true'] {
+  transform: translateY(3px);
+  background: var(--wash);
+  color: var(--link);
+  border-color: var(--accent);
+  box-shadow: 0 2px var(--accent);
+}
+@media (max-width: 767px) {
+  .banner {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .preview div {
+    gap: 4px;
+  }
+  .preview kbd {
+    width: min(9vw, 38px);
+  }
+}

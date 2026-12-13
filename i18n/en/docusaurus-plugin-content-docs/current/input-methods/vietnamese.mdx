@@ -1,47 +1,50 @@
 ---
 title: Vietnamese Typing Guide
 sidebar_position: 3
-description: Reviewer-friendly VNI and Telex key mappings and test examples for the Funput keyboard.
+description: Learn Vietnamese tone marks and letters with Telex and VNI key charts and examples.
 ---
+
+import {KeySequence, TypingCheck, SettingsPath, Screenshot, FAQ} from '@site/src/components/Guide';
+import Link from '@docusaurus/Link';
 
 # Vietnamese Typing Guide
 
-Funput is a system-wide Vietnamese keyboard for iPhone and iPad. It supports the two most common Vietnamese input methods: **VNI**, which uses number keys, and **Telex**, which uses letter combinations.
+Choose [VNI](#vni-input) to add tone marks with numbers or [Telex](#telex-input) to use letters. On mobile, switch methods in <SettingsPath inline items={["Funput", "Settings", "Keyboard", "Input method"]} />.
 
-No account, login, purchase, subscription, sample file, or network service is required. To test Funput, first [enable the keyboard on iOS](../install/ios), then open a normal text field in an app such as Apple Notes.
-
-To change the input method, open **Funput → Settings → Keyboard → Input method**, select **VNI** or **Telex**, and return to the test text field. The selected method is applied to the Funput keyboard.
+<TypingCheck />
 
 ## VNI input
 
-VNI uses number keys to create Vietnamese letters and tone marks. Funput always displays the number row when VNI is selected.
+<Link className="practice-link" to="/docs/playground?method=vni">Practice VNI →</Link>
+
+VNI uses number keys to create Vietnamese letters and tone marks. On mobile, Funput always displays the number row when VNI is selected.
 
 ### VNI key map
 
 | Key | Function | Example |
 | --- | --- | --- |
-| `1` | Acute tone (sắc) | `a1` → `á` |
-| `2` | Grave tone (huyền) | `a2` → `à` |
-| `3` | Hook above (hỏi) | `a3` → `ả` |
-| `4` | Tilde tone (ngã) | `a4` → `ã` |
-| `5` | Dot below (nặng) | `a5` → `ạ` |
-| `6` | Circumflex: â, ê, ô | `a6` → `â`, `e6` → `ê`, `o6` → `ô` |
-| `7` | Horn: ơ, ư | `o7` → `ơ`, `u7` → `ư` |
-| `8` | Breve: ă | `a8` → `ă` |
-| `9` | Stroked d: đ | `d9` → `đ` |
-| `0` | Remove the tone mark | `á0` → `a` |
+| <KeySequence keys="1" /> | Acute tone (sắc) | `a1` → `á` |
+| <KeySequence keys="2" /> | Grave tone (huyền) | `a2` → `à` |
+| <KeySequence keys="3" /> | Hook above (hỏi) | `a3` → `ả` |
+| <KeySequence keys="4" /> | Tilde tone (ngã) | `a4` → `ã` |
+| <KeySequence keys="5" /> | Dot below (nặng) | `a5` → `ạ` |
+| <KeySequence keys="6" /> | Circumflex: â, ê, ô | `a6` → `â`, `e6` → `ê`, `o6` → `ô` |
+| <KeySequence keys="7" /> | Horn: ơ, ư | `o7` → `ơ`, `u7` → `ư` |
+| <KeySequence keys="8" /> | Breve: ă | `a8` → `ă` |
+| <KeySequence keys="9" /> | Stroked d: đ | `d9` → `đ` |
+| <KeySequence keys="0" /> | Remove the tone mark | `á0` → `a` |
 
 ### VNI test examples
 
 | Type | Expected output | Meaning |
 | --- | --- | --- |
-| `To6i` | Tôi | I/me |
-| `tie61ng` | tiếng | language/sound |
-| `Vie65t` | Việt | Vietnamese/Viet |
-| `d9u7o7ng2` | đường | road |
-| `ngu7o7i2` | người | person |
+| <KeySequence keys="To6i" /> | Tôi | I/me |
+| <KeySequence keys="tie61ng" /> | tiếng | language/sound |
+| <KeySequence keys="Vie65t" /> | Việt | Vietnamese/Viet |
+| <KeySequence keys="d9u7o7ng2" /> | đường | road |
+| <KeySequence keys="ngu7o7i2" /> | người | person |
 
-Recommended full-sentence test:
+Try a full sentence
 
 ```text
 Type:     To6i ye6u tie61ng Vie65t.
@@ -49,62 +52,61 @@ Expected: Tôi yêu tiếng Việt.
 Meaning:  I love Vietnamese.
 ```
 
-Funput automatically adds a circumflex to `iê` when a final consonant or `u` follows, because `ie` before a final consonant must be `iê`. Typing an extra circumflex key (as in Unikey) still produces the same result and no longer removes the circumflex.
+<FAQ id="vni-circumflex" question="Why does Funput add a circumflex to “viec”?">
+
+Funput changes `ie` to `iê` before a final consonant or `u`. If you normally type the circumflex key yourself, you’ll get the same word.
 
 | VNI | Result |
 | --- | --- |
-| `viec5` | việc (circumflex added automatically) |
-| `viec56` | việc |
+| <KeySequence keys="viec5" /> | việc (circumflex added automatically) |
+| <KeySequence keys="viec56" /> | việc |
 
 Typing the circumflex key once more after it is already present removes it, as before. Only `iê` gets an automatic circumflex; `uô` still requires typing the circumflex key.
 
-<div className="text--center">
-  <img
-    src="/img/funput-vni.png"
-    alt="Funput in VNI mode with the number row visible"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Funput in VNI mode. The number row is always visible.</em></p>
-</div>
+</FAQ>
+
+<Screenshot variant="plain" src="/img/funput-vni.png" alt="Funput in VNI mode with the number row visible" caption="Funput in VNI mode. The number row is always visible." />
 
 ## Telex input
 
-Telex uses letters to add Vietnamese diacritics and does not require the number row. The optional number row can be enabled under **Settings → Keyboard → Number row**.
+<Link className="practice-link" to="/docs/playground?method=telex">Practice Telex →</Link>
+
+Telex uses letters to add Vietnamese diacritics and does not require the number row. The optional number row can be enabled under <SettingsPath inline items={["Settings", "Keyboard", "Number row"]} />.
 
 ### Telex tone keys
 
 | Key | Tone | Example |
 | --- | --- | --- |
-| `s` | Acute (sắc) | `as` → `á` |
-| `f` | Grave (huyền) | `af` → `à` |
-| `r` | Hook above (hỏi) | `ar` → `ả` |
-| `x` | Tilde (ngã) | `ax` → `ã` |
-| `j` | Dot below (nặng) | `aj` → `ạ` |
-| `z` | Remove the tone mark | `asz` → `a` |
+| <KeySequence keys="s" /> | Acute (sắc) | `as` → `á` |
+| <KeySequence keys="f" /> | Grave (huyền) | `af` → `à` |
+| <KeySequence keys="r" /> | Hook above (hỏi) | `ar` → `ả` |
+| <KeySequence keys="x" /> | Tilde (ngã) | `ax` → `ã` |
+| <KeySequence keys="j" /> | Dot below (nặng) | `aj` → `ạ` |
+| <KeySequence keys="z" /> | Remove the tone mark | `asz` → `a` |
 
 ### Telex letter combinations
 
 | Type | Output |
 | --- | --- |
-| `aa` | â |
-| `aw` | ă |
-| `ee` | ê |
-| `oo` | ô |
-| `ow` | ơ |
-| `uw` | ư |
-| `dd` | đ |
+| <KeySequence keys="aa" /> | â |
+| <KeySequence keys="aw" /> | ă |
+| <KeySequence keys="ee" /> | ê |
+| <KeySequence keys="oo" /> | ô |
+| <KeySequence keys="ow" /> | ơ |
+| <KeySequence keys="uw" /> | ư |
+| <KeySequence keys="dd" /> | đ |
 
 ### Telex test examples
 
 | Type | Expected output | Meaning |
 | --- | --- | --- |
-| `Tooi` | Tôi | I/me |
-| `tieengs` | tiếng | language/sound |
-| `Vieetj` | Việt | Vietnamese/Viet |
-| `dduwowngf` | đường | road |
-| `nguwowif` | người | person |
+| <KeySequence keys="Tooi" /> | Tôi | I/me |
+| <KeySequence keys="tieengs" /> | tiếng | language/sound |
+| <KeySequence keys="Vieetj" /> | Việt | Vietnamese/Viet |
+| <KeySequence keys="dduwowngf" /> | đường | road |
+| <KeySequence keys="nguwowif" /> | người | person |
 
-Recommended full-sentence test:
+Try a full sentence
 
 ```text
 Type:     Tooi yeeu tieengs Vieetj.
@@ -112,41 +114,38 @@ Expected: Tôi yêu tiếng Việt.
 Meaning:  I love Vietnamese.
 ```
 
-Funput automatically adds a circumflex to `iê` when a final consonant or `u` follows, because `ie` before a final consonant must be `iê`. Typing an extra circumflex key (as in Unikey) still produces the same result and no longer removes the circumflex.
+<FAQ id="telex-circumflex" question="Why does Funput add a circumflex to “viec”?">
+
+Funput changes `ie` to `iê` before a final consonant or `u`. If you normally type the circumflex key yourself, you’ll get the same word.
 
 | Telex | Result |
 | --- | --- |
-| `viecj` | việc (circumflex added automatically) |
-| `vieecj`, `viecej`, `viecje` | việc |
-| `tiengs`, `tiengse` | tiếng |
+| <KeySequence keys="viecj" /> | việc (circumflex added automatically) |
+| <KeySequence keys="vieecj" />, <KeySequence keys="viecej" />, <KeySequence keys="viecje" /> | việc |
+| <KeySequence keys="tiengs" />, <KeySequence keys="tiengse" /> | tiếng |
 
 Typing the circumflex key once more after you have already typed it removes the circumflex (`vieecje` → viẹce). Only `iê` gets an automatic circumflex; `uô` still requires typing the circumflex key (`muoonj` or `muonjo` → muộn).
 
-<div className="text--center">
-  <img
-    src="/img/funput-telex.png"
-    alt="Funput in Telex mode with Telex hints on relevant keys"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Funput in Telex mode with input hints on the relevant keys.</em></p>
-</div>
+</FAQ>
+
+<Screenshot variant="plain" src="/img/funput-telex.png" alt="Funput in Telex mode with Telex hints on relevant keys" caption="Funput in Telex mode with input hints on the relevant keys." />
 
 ## Switch between Vietnamese and English
 
-In a standard text field, swipe horizontally across the **space bar** to switch between **Tiếng Việt** and **English**. English mode allows names, addresses, and English text to be entered without VNI or Telex transformations.
+On the Funput mobile keyboard, swipe across the **space bar** to switch to **English** for names or addresses. Swipe again to return to **Tiếng Việt**.
 
 ## Tone placement style
 
-Under **Funput → Settings → Keyboard → Tone placement**, the user can select:
+On mobile, go to <SettingsPath inline items={["Funput", "Settings", "Keyboard", "Tone placement"]} />. Compare the two styles below.
 
 - **Traditional:** the mark sits on the first vowel — `hòa`, `khỏe`, `thúy`.
 - **Modern:** the mark sits on the main vowel — `hoà`, `khoẻ`, `thuý`.
 
 New installs start on modern placement. An existing install keeps whichever style it is already on when it updates.
 
-This setting only changes tone placement on the open glide-initial rhymes (`oa`, `oe`, `uy`). The VNI and Telex key mappings remain unchanged.
+The difference shows up in open syllables ending in `oa`, `oe` or `uy`. You use the same keys for both styles.
 
-## Quick App Review checklist
+<FAQ id="quick-app-review-checklist" question="How can I test both input methods on iOS?">
 
 1. Enable Funput and **Allow Full Access** using the [iOS installation guide](../install/ios).
 2. Open Apple Notes and select Funput using the globe key.
@@ -157,3 +156,5 @@ This setting only changes tone placement on the open glide-initial rhymes (`oa`,
 7. Swipe horizontally on the space bar and confirm that the label changes between **Tiếng Việt** and **English**.
 
 The core typing flow is fully available after keyboard setup and does not require credentials or external content.
+
+</FAQ>

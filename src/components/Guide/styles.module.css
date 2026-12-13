@@ -1,0 +1,278 @@
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+.steps > li {
+  position: relative;
+  padding: 0 0 1.2rem 3rem;
+  counter-increment: step;
+  margin: 0;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--sage);
+  color: var(--ink);
+  border-radius: 50%;
+  width: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+.steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: 2rem auto 0 1rem;
+  border-left: 1px solid var(--line);
+}
+.steps p:last-child {
+  margin-bottom: 0;
+}
+.key {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 0.1em 0.48em;
+  color: var(--ink);
+  font: 500 0.9em var(--ifm-font-family-base);
+  box-shadow: none;
+}
+.download {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.6rem;
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  margin-bottom: 0.75rem;
+  transition: border-color 0.15s;
+}
+.download:hover {
+  text-decoration: none;
+  border-color: currentColor;
+}
+.download span {
+  grid-column: 2 / -1;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.faq {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 0.65rem;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.faq summary::marker {
+  color: var(--accent);
+}
+.faq[open] summary {
+  margin-bottom: 1rem;
+}
+.faq > :last-child {
+  margin-bottom: 0;
+}
+.stepTitle {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.steps > li {
+  min-height: 2.5rem;
+}
+.shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  flex-wrap: wrap;
+}
+.path,
+.inlinePath {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.45em;
+  font-weight: 500;
+  font-size: 0.92em;
+  color: var(--muted);
+}
+.path {
+  padding: 1rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+}
+.inlinePath {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.path > li,
+.inlinePath > span {
+  display: inline-flex;
+  gap: 0.45em;
+  align-items: center;
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.path svg,
+.inlinePath svg {
+  flex: none;
+  color: var(--muted);
+}
+.path > li:last-child,
+.inlinePath > span:last-child {
+  color: var(--link);
+  font-weight: 600;
+}
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+.downloads .download {
+  margin: 0;
+  align-content: start;
+}
+.download small {
+  grid-column: 2/-1;
+  justify-self: start;
+  font-weight: 600;
+  padding: 0.18em 0.6em;
+  background: var(--wash);
+  border-radius: 12px;
+}
+.download:hover,
+.download:focus-visible {
+  background: color-mix(in srgb, var(--wash) 40%, var(--surface));
+}
+.faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--link);
+}
+.faq[open] summary::after {
+  content: '−';
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq[open] > :not(summary) {
+    animation: reveal 0.18s ease-out;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.check {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: clamp(0.75rem, 3vw, 1.4rem);
+  background: var(--surface);
+  margin-bottom: 1.5rem;
+  container-type: inline-size;
+}
+.check p {
+  margin: 0;
+}
+.check p:last-child {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.example {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  align-items: center;
+  gap: clamp(0.55rem, 4cqi, 2rem);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.example + .example {
+  margin-bottom: 1rem;
+}
+.example a,
+.sequence {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.example strong {
+  justify-self: end;
+  background: var(--sage);
+  padding: 0.15rem 0.65rem;
+  border-radius: 8px;
+  color: var(--ink);
+}
+@container (max-width: 380px) {
+  .example {
+    grid-template-columns: auto auto 1fr;
+  }
+  .example a {
+    grid-column: 1/-1;
+  }
+}
+
+.keySequence {
+  display: inline-flex;
+  gap: 0.15rem;
+  vertical-align: middle;
+}
+.keySequence .key {
+  padding: 0.06em 0.32em;
+  min-width: 1.32em;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .keySequence {
+    gap: 0.08rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Stack the example when enlarged text leaves too little space for five keys. */
+@container (max-width: 16em) {
+  .example {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.45em;
+  }
+  .sequence {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0.16em;
+  }
+  .sequence .key {
+    min-width: 1.25em;
+    padding-inline: 0.14em;
+    text-align: center;
+  }
+  .example strong {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,58 @@
+---
+title: Xử lý sự cố
+description: Tìm cách khắc phục khi Funput không xuất hiện hoặc không gõ được tiếng Việt.
+---
+
+import {KeySequence} from '@site/src/components/Guide';
+
+# Xử lý sự cố
+
+Mở một ghi chú mới và chọn Funput. Gõ <KeySequence keys="chaof" /> nếu dùng Telex hoặc <KeySequence keys="chao2" /> nếu dùng VNI. Nếu bạn thấy **chào**, hãy thử lại trong ứng dụng đang gặp lỗi.
+
+[Chỉ một ứng dụng gặp lỗi](#one-app) · [Lỗi cài đặt hoặc cập nhật](#installation)
+
+## Chưa thấy bàn phím trên điện thoại
+
+Chạm vào ô nhập văn bản để hiện bàn phím. Kiểm tra danh sách bàn phím bằng cách chạm giữ phím hình quả địa cầu hoặc chạm biểu tượng bàn phím trên thanh điều hướng.
+
+- **iPhone và iPad** · [Thêm Funput vào danh sách bàn phím](./install/ios.mdx#missing-keyboard)
+- **Android** · [Bật Funput rồi chọn bàn phím](./install/android.mdx#step-2-enable)
+
+## Không gõ được trên máy tính
+
+Kiểm tra xem Funput đã được chọn và đang ở chế độ tiếng Việt chưa. Nếu đang chạy hai bộ gõ, hãy tắt một bộ rồi thử lại.
+
+- **macOS** · [Kiểm tra nguồn nhập](./install/macos.mdx#not-in-input-sources)
+- **Windows** · [Tìm biểu tượng Funput ở khay hệ thống](./install/windows.mdx#no-tray-icon)
+- **Linux** · [Kiểm tra Fcitx5 hoặc IBus](./install/linux/troubleshooting.mdx#typing-does-nothing)
+
+## Gõ sai dấu
+
+Nếu bạn gõ `chaof` mà vẫn thấy chữ **f**, hãy kiểm tra xem đã chọn [Telex](./input-methods/vietnamese.mdx#telex-tones) chưa. Với [VNI](./input-methods/vietnamese.mdx#vni-keys), dùng số **2** để đặt dấu huyền.
+
+Nếu bạn muốn viết **hòa** thay cho **hoà**, hãy đổi [kiểu đặt dấu](./input-methods/vietnamese.mdx#tone-placement).
+
+## Chỉ một ứng dụng gặp lỗi \{#one-app\}
+
+Thử nhập ở một ô văn bản khác trong cùng ứng dụng. Khi bạn nhập mật khẩu, thiết bị có thể tự chuyển sang bàn phím hệ thống.
+
+- **macOS** · [Chrome, VS Code hoặc Slack ngừng nhận chữ](./install/macos.mdx#app-stops-accepting)
+- **Windows** · [Ứng dụng đang chạy với quyền quản trị](./install/windows.mdx#admin-apps)
+- **Linux** · [Ứng dụng Qt trên Wayland](./install/linux/session-setup.mdx#qt-6-8-2)
+- **Linux** · [Gõ trong WPS Office](./install/linux/troubleshooting.mdx#no-preedit)
+
+## Lỗi cài đặt hoặc cập nhật \{#installation\}
+
+Kiểm tra phiên bản hệ điều hành và [nguồn tải Funput](./install/index.mdx#downloads). Nếu mã SHA-256 không khớp, đừng mở tệp. Hãy tải lại từ nguồn chính thức.
+
+- **macOS** · [Máy cảnh báo khi mở tệp](./install/macos.mdx#gatekeeper-warning)
+- **Windows** · [SmartScreen hiển thị cảnh báo](./install/windows.mdx#smartscreen)
+- **Linux** · [APT báo thiếu gói](./install/linux/troubleshooting.mdx#apt-dependency-error)
+
+Xem cách cập nhật trên [macOS](./install/macos.mdx#update), [Windows](./install/windows.mdx#update), [Fcitx5](./install/linux/fcitx5.mdx#update) hoặc [IBus](./install/linux/ibus.mdx#update).
+
+## Gửi báo lỗi \{#report\}
+
+Nếu vẫn gặp lỗi, [gửi báo cáo trên GitHub](https://github.com/Funput/Funput/issues). Nhớ ghi rõ hệ điều hành, phiên bản Funput, ứng dụng đang dùng và các bước để tái hiện lỗi.
+
+Dùng một từ mẫu như **chào** để mô tả phím đã gõ, kết quả mong muốn và kết quả thực tế. Che thông tin cá nhân trước khi gửi ảnh.

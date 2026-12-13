@@ -4,138 +4,141 @@ sidebar_position: 3
 description: Bảng phím và ví dụ gõ tiếng Việt bằng VNI và Telex trong Funput.
 ---
 
+import {KeySequence, TypingCheck, SettingsPath, Screenshot, FAQ} from '@site/src/components/Guide';
+import Link from '@docusaurus/Link';
+
 # Hướng dẫn gõ tiếng Việt
 
-Funput hỗ trợ hai kiểu gõ tiếng Việt phổ biến: **VNI** và **Telex**. Để chọn kiểu gõ, mở **Funput → Cài đặt → Bàn phím → Kiểu gõ**.
+Bạn quen đặt dấu bằng phím số? Chọn [VNI](#vni). Nếu thích dùng các phím chữ, chọn [Telex](#telex). Trên điện thoại, bạn có thể đổi kiểu gõ trong <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu gõ"]} />.
+
+<TypingCheck />
 
 ## Gõ kiểu VNI \{#vni\}
 
-VNI dùng các phím số để tạo chữ cái tiếng Việt và dấu thanh. Khi chọn VNI, Funput luôn hiển thị hàng phím số.
+<Link className="practice-link" to="/docs/playground?method=vni">Luyện gõ VNI →</Link>
+
+VNI dùng các phím số để tạo chữ cái tiếng Việt và dấu thanh. Khi chọn VNI, bàn phím Funput trên điện thoại luôn hiển thị hàng số.
 
 ### Bảng phím VNI \{#vni-keys\}
 
 | Phím | Chức năng | Ví dụ |
 | --- | --- | --- |
-| `1` | Dấu sắc | `a1` → `á` |
-| `2` | Dấu huyền | `a2` → `à` |
-| `3` | Dấu hỏi | `a3` → `ả` |
-| `4` | Dấu ngã | `a4` → `ã` |
-| `5` | Dấu nặng | `a5` → `ạ` |
-| `6` | Dấu mũ: â, ê, ô | `a6` → `â`, `e6` → `ê`, `o6` → `ô` |
-| `7` | Dấu móc: ơ, ư | `o7` → `ơ`, `u7` → `ư` |
-| `8` | Dấu trăng: ă | `a8` → `ă` |
-| `9` | Chữ đ | `d9` → `đ` |
-| `0` | Xóa dấu thanh | `á0` → `a` |
+| <KeySequence keys="1" /> | Dấu sắc | `a1` → `á` |
+| <KeySequence keys="2" /> | Dấu huyền | `a2` → `à` |
+| <KeySequence keys="3" /> | Dấu hỏi | `a3` → `ả` |
+| <KeySequence keys="4" /> | Dấu ngã | `a4` → `ã` |
+| <KeySequence keys="5" /> | Dấu nặng | `a5` → `ạ` |
+| <KeySequence keys="6" /> | Dấu mũ: â, ê, ô | `a6` → `â`, `e6` → `ê`, `o6` → `ô` |
+| <KeySequence keys="7" /> | Dấu móc: ơ, ư | `o7` → `ơ`, `u7` → `ư` |
+| <KeySequence keys="8" /> | Dấu trăng: ă | `a8` → `ă` |
+| <KeySequence keys="9" /> | Chữ đ | `d9` → `đ` |
+| <KeySequence keys="0" /> | Xóa dấu thanh | `á0` → `a` |
 
 ### Ví dụ VNI \{#vni-examples\}
 
 | Gõ | Kết quả |
 | --- | --- |
-| `To6i` | Tôi |
-| `tie61ng` | tiếng |
-| `Vie65t` | Việt |
-| `d9u7o7ng2` | đường |
-| `ngu7o7i2` | người |
+| <KeySequence keys="To6i" /> | Tôi |
+| <KeySequence keys="tie61ng" /> | tiếng |
+| <KeySequence keys="Vie65t" /> | Việt |
+| <KeySequence keys="d9u7o7ng2" /> | đường |
+| <KeySequence keys="ngu7o7i2" /> | người |
 
-Ví dụ câu hoàn chỉnh:
+Gõ thử cả câu
 
 ```text
 To6i ye6u tie61ng Vie65t.
 → Tôi yêu tiếng Việt.
 ```
 
-Funput tự thêm mũ cho `iê` khi có phụ âm cuối hoặc `u`, vì `ie` đứng trước phụ âm cuối bắt buộc là `iê`. Gõ thêm phím mũ theo thói quen Unikey cũng ra cùng chữ, không còn bị gỡ mũ.
+<FAQ id="vni-circumflex" question="Vì sao tôi gõ “viec” mà Funput tự thêm dấu mũ?">
+
+Khi `ie` đứng trước phụ âm cuối hoặc `u`, Funput tự thêm dấu mũ thành `iê`. Nếu bạn quen gõ thêm phím tạo dấu mũ, kết quả vẫn như nhau.
 
 | VNI | Kết quả |
 | --- | --- |
-| `viec5` | việc (mũ tự thêm) |
-| `viec56` | việc |
+| <KeySequence keys="viec5" /> | việc (mũ tự thêm) |
+| <KeySequence keys="viec56" /> | việc |
 
-Gõ phím mũ thêm một lần nữa sau khi đã có mũ thì gỡ mũ như cũ. Chỉ `iê` được tự thêm mũ; `uô` thì phải gõ mũ.
+Nếu bạn đã nhấn `6`, nhấn `6` lần nữa sẽ bỏ dấu mũ. Với **uô**, bạn cần tự gõ dấu mũ.
 
-<div className="text--center">
-  <img
-    src="/img/funput-vni.png"
-    alt="Bàn phím Funput ở chế độ VNI với hàng phím số"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Bàn phím Funput ở chế độ VNI luôn hiển thị hàng phím số.</em></p>
-</div>
+</FAQ>
+
+<Screenshot variant="plain" src="/img/funput-vni.png" alt="Bàn phím Funput ở chế độ VNI với hàng phím số" caption="Bàn phím Funput ở chế độ VNI luôn hiển thị hàng phím số." />
 
 ## Gõ kiểu Telex \{#telex\}
 
-Telex dùng các chữ cái để tạo dấu nên không bắt buộc có hàng phím số. Bạn có thể bật hàng số riêng tại **Cài đặt → Bàn phím → Hàng phím số**.
+<Link className="practice-link" to="/docs/playground?method=telex">Luyện gõ Telex →</Link>
+
+Telex dùng các chữ cái để tạo dấu nên không bắt buộc có hàng phím số. Bạn có thể bật hàng số riêng tại <SettingsPath inline items={["Cài đặt", "Bàn phím", "Hàng phím số"]} />.
 
 ### Bảng dấu thanh Telex \{#telex-tones\}
 
 | Phím | Dấu | Ví dụ |
 | --- | --- | --- |
-| `s` | Sắc | `as` → `á` |
-| `f` | Huyền | `af` → `à` |
-| `r` | Hỏi | `ar` → `ả` |
-| `x` | Ngã | `ax` → `ã` |
-| `j` | Nặng | `aj` → `ạ` |
-| `z` | Xóa dấu thanh | `asz` → `a` |
+| <KeySequence keys="s" /> | Sắc | `as` → `á` |
+| <KeySequence keys="f" /> | Huyền | `af` → `à` |
+| <KeySequence keys="r" /> | Hỏi | `ar` → `ả` |
+| <KeySequence keys="x" /> | Ngã | `ax` → `ã` |
+| <KeySequence keys="j" /> | Nặng | `aj` → `ạ` |
+| <KeySequence keys="z" /> | Xóa dấu thanh | `asz` → `a` |
 
 ### Bảng chữ cái Telex \{#telex-letters\}
 
 | Gõ | Kết quả |
 | --- | --- |
-| `aa` | â |
-| `aw` | ă |
-| `ee` | ê |
-| `oo` | ô |
-| `ow` | ơ |
-| `uw` | ư |
-| `dd` | đ |
+| <KeySequence keys="aa" /> | â |
+| <KeySequence keys="aw" /> | ă |
+| <KeySequence keys="ee" /> | ê |
+| <KeySequence keys="oo" /> | ô |
+| <KeySequence keys="ow" /> | ơ |
+| <KeySequence keys="uw" /> | ư |
+| <KeySequence keys="dd" /> | đ |
 
 ### Ví dụ Telex \{#telex-examples\}
 
 | Gõ | Kết quả |
 | --- | --- |
-| `Tooi` | Tôi |
-| `tieengs` | tiếng |
-| `Vieetj` | Việt |
-| `dduwowngf` | đường |
-| `nguwowif` | người |
+| <KeySequence keys="Tooi" /> | Tôi |
+| <KeySequence keys="tieengs" /> | tiếng |
+| <KeySequence keys="Vieetj" /> | Việt |
+| <KeySequence keys="dduwowngf" /> | đường |
+| <KeySequence keys="nguwowif" /> | người |
 
-Ví dụ câu hoàn chỉnh:
+Gõ thử cả câu
 
 ```text
 Tooi yeeu tieengs Vieetj.
 → Tôi yêu tiếng Việt.
 ```
 
-Funput tự thêm mũ cho `iê` khi có phụ âm cuối hoặc `u`, vì `ie` đứng trước phụ âm cuối bắt buộc là `iê`. Gõ thêm phím mũ theo thói quen Unikey cũng ra cùng chữ, không còn bị gỡ mũ.
+<FAQ id="telex-circumflex" question="Vì sao tôi gõ “viec” mà Funput tự thêm dấu mũ?">
+
+Khi `ie` đứng trước phụ âm cuối hoặc `u`, Funput tự thêm dấu mũ thành `iê`. Nếu bạn quen gõ thêm phím tạo dấu mũ, kết quả vẫn như nhau.
 
 | Telex | Kết quả |
 | --- | --- |
-| `viecj` | việc (mũ tự thêm) |
-| `vieecj`, `viecej`, `viecje` | việc |
-| `tiengs`, `tiengse` | tiếng |
+| <KeySequence keys="viecj" /> | việc (mũ tự thêm) |
+| <KeySequence keys="vieecj" />, <KeySequence keys="viecej" />, <KeySequence keys="viecje" /> | việc |
+| <KeySequence keys="tiengs" />, <KeySequence keys="tiengse" /> | tiếng |
 
-Gõ phím mũ thêm một lần nữa sau khi chính mình đã gõ mũ thì gỡ mũ như cũ (`vieecje` → viẹce). Chỉ `iê` được tự thêm mũ; `uô` thì phải gõ mũ (`muoonj` hoặc `muonjo` → muộn).
+Nếu bạn đã gõ thêm `e`, nhấn `e` lần nữa sẽ bỏ dấu mũ (`vieecje` → viẹce). Với **uô**, bạn cần tự gõ dấu mũ. Ví dụ, `muoonj` và `muonjo` đều cho ra **muộn**.
 
-<div className="text--center">
-  <img
-    src="/img/funput-telex.png"
-    alt="Bàn phím Funput ở chế độ Telex với gợi ý trên các phím"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Bàn phím Funput ở chế độ Telex với gợi ý dấu trên các phím liên quan.</em></p>
-</div>
+</FAQ>
+
+<Screenshot variant="plain" src="/img/funput-telex.png" alt="Bàn phím Funput ở chế độ Telex với gợi ý trên các phím" caption="Bàn phím Funput ở chế độ Telex với gợi ý dấu trên các phím liên quan." />
 
 ## Chuyển nhanh sang tiếng Anh \{#english-restore\}
 
-Khi đang dùng bố cục tiếng Việt trong ô văn bản thông thường, vuốt ngang trên **phím cách** để chuyển giữa **Tiếng Việt** và **English**. Tính năng này hữu ích khi cần nhập tên riêng, địa chỉ hoặc đoạn văn tiếng Anh mà không muốn các phím VNI/Telex biến đổi ký tự.
+Trên bàn phím Funput của điện thoại, vuốt ngang trên **phím cách** để chuyển sang **English** khi nhập tên riêng hoặc địa chỉ. Vuốt lần nữa để trở về **Tiếng Việt**.
 
 ## Kiểu đặt dấu \{#tone-placement\}
 
-Trong **Funput → Cài đặt → Bàn phím → Kiểu đặt dấu**, bạn có thể chọn:
+Trên điện thoại, mở <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu đặt dấu"]} />. So sánh hai cách viết dưới đây.
 
 - **Truyền thống:** dấu nằm trên nguyên âm đầu — `hòa`, `khỏe`, `thúy`.
 - **Hiện đại:** dấu nằm trên nguyên âm chính — `hoà`, `khoẻ`, `thuý`.
 
 Máy cài mới bắt đầu ở kiểu hiện đại. Nếu bạn đã dùng Funput từ trước, lựa chọn hiện tại của bạn được giữ nguyên khi cập nhật.
 
-Lựa chọn này chỉ thay đổi vị trí dấu ở nhóm vần mở khởi đầu bằng bán nguyên âm (`oa`, `oe`, `uy`); bảng phím VNI và Telex vẫn giữ nguyên.
+Bạn sẽ thấy sự khác biệt ở các vần mở như `oa`, `oe` và `uy`. Các phím đặt dấu vẫn giữ nguyên.

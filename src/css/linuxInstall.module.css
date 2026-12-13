@@ -125,8 +125,8 @@
 }
 
 .featured .cardAction a {
-  color: #211208;
-  background: var(--ifm-color-primary);
+  color: var(--surface);
+  background: var(--link);
   border-color: transparent;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .featured .cardAction a:hover {
-  background-color: var(--ifm-color-primary-light);
+  background-color: var(--ink);
 }
 
 .cardAction a:focus-visible,
@@ -443,4 +443,18 @@
 /* Keep the copy button visible instead of waiting for a hover. */
 .guideBody :global(.theme-code-block) :global([class*='buttonGroup']) button {
   opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .package > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+  .package code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .engineCard {
+    padding: 16px;
+  }
 }

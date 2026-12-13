@@ -1,6 +1,5 @@
 ---
 title: Advanced Fcitx5 setup on Linux
-sidebar_label: Advanced Fcitx5 setup
 description: Check Fcitx5 configuration when changes do not apply, a Qt app cannot type Vietnamese, or you use KDE Plasma on Wayland.
 sidebar_position: 2
 hide_table_of_contents: true
@@ -13,9 +12,21 @@ import styles from '@site/src/css/linuxInstall.module.css';
 
 <div className={styles.guideBody}>
 
-Open the section that matches what you see after installation. If you are still setting up Funput, start with the [Fcitx5 setup steps](./fcitx5.mdx#step-3-wire-session).
+For a new installation, [set up Fcitx5 for your desktop](./fcitx5.mdx#step-3-wire-session) first. If typing still fails after you sign back in, [check which settings Fcitx5 loaded](#verify).
 
 ## What do you need to check?
+
+<LinuxGuideDisclosure id="verify" label="See which settings Fcitx5 loaded">
+
+After signing back in, open Terminal and run:
+
+```bash
+fcitx5-diagnose
+```
+
+The output shows the variables and input methods Fcitx5 loaded. If Funput is selected but typing still fails, see [Troubleshooting](./troubleshooting.mdx).
+
+</LinuxGuideDisclosure>
 
 <LinuxGuideDisclosure id="where-to-set" label="Settings are missing after signing back in">
 
@@ -76,18 +87,6 @@ env QT_IM_MODULE=fcitx wps
 <LinuxGuideDisclosure id="kde-no-restart" label="Reload Fcitx5 on KDE Wayland">
 
 If you enabled Fcitx5 in **System Settings → Virtual Keyboard**, **save your work, sign out and sign back in**. KDE connects the input method at login. Running `fcitx5 -r` or choosing **Restart** in the tray can break that connection until the next login.
-
-</LinuxGuideDisclosure>
-
-<LinuxGuideDisclosure id="verify" label="See which settings Fcitx5 loaded">
-
-After signing back in, open Terminal and run:
-
-```bash
-fcitx5-diagnose
-```
-
-The output shows the variables and input methods Fcitx5 loaded. If Funput is selected but typing still fails, see [Troubleshooting](./troubleshooting.mdx).
 
 </LinuxGuideDisclosure>
 

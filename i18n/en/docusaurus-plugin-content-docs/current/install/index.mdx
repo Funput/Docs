@@ -3,23 +3,24 @@ title: Installation overview
 sidebar_position: 1
 ---
 
+import {DownloadCard, DownloadGrid} from '@site/src/components/Guide';
+import PlatformGrid from '@site/src/components/Help/PlatformGrid';
+
 # Installation overview
 
-Funput supports **iPhone**, **iPad**, **Android**, **macOS**, **Windows**, and **Linux**. Choose the guide for your operating system:
+Choose your device for step-by-step instructions on installing Funput and typing in Vietnamese.
 
-| Platform | Guide | Status |
-| -------- | ----- | ------ |
-| iPhone and iPad | [Install on iOS](./ios) | Available |
-| Android | [Install on Android](./android) | Available |
-| macOS | [Install on macOS](./macos) | Available |
-| Windows | [Install on Windows](./windows) | [Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS) |
-| Linux | [Install on Linux](./linux) | Available |
+<PlatformGrid />
 
 ## Download
 
-- **iPhone and iPad:** [Funput on the App Store](https://apps.apple.com/vn/app/id6788829996)
-- **Android:** [Funput on Google Play](https://play.google.com/store/apps/details?id=app.funput.funput)
-- **Windows:** [Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)
-- **macOS, Linux, and portable Windows builds:** [GitHub Releases](https://github.com/Funput/Funput/releases)
+If you already know how to set up Funput, go straight to the download for your device.
 
-Each GitHub release includes a **SHA-256** checksum file (`.sha256`) so you can verify your download.
+<DownloadGrid>
+  <DownloadCard platform="mobile" file="App Store" href="https://apps.apple.com/vn/app/id6788829996">iPhone and iPad</DownloadCard>
+  <DownloadCard platform="mobile" file="Google Play" href="https://play.google.com/store/apps/details?id=app.funput.funput">Android phones and tablets</DownloadCard>
+  <DownloadCard platform="desktop" file="Microsoft Store" href="https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS">Windows</DownloadCard>
+  <DownloadCard platform="desktop" file="GitHub Releases" href="https://github.com/Funput/Funput/releases">macOS, Linux and Windows portable</DownloadCard>
+</DownloadGrid>
+
+For downloads from GitHub, compare the file’s **SHA-256** hash with the value in the matching `.sha256` file before installing.

@@ -1,37 +1,42 @@
 ---
 sidebar_position: 1
+description: Cài Funput, bật bộ gõ và thử gõ tiếng Việt bằng Telex hoặc VNI.
 ---
+
+import PlatformGrid from '@site/src/components/Help/PlatformGrid';
+import {TypingCheck} from '@site/src/components/Guide';
+import Link from '@docusaurus/Link';
 
 # Bắt đầu
 
-**Funput** là bộ gõ tiếng Việt mã nguồn mở, hiện đại cho **iPhone**, **iPad**, **Android**, **macOS**, **Windows** và **Linux**.
+Chọn thiết bị để cài Funput. Nếu đã cài ứng dụng, bạn có thể [chuyển sang bước bật bộ gõ](#enable).
 
-Dự án hướng tới trải nghiệm gõ thống nhất trên nhiều nền tảng, hỗ trợ **Telex** và **VNI**.
+## 1. Cài đặt Funput \{#install\}
 
-## Cài đặt \{#install\}
+<PlatformGrid />
 
-Xem hướng dẫn cài đặt theo từng hệ điều hành:
+## 2. Bật bộ gõ \{#enable\}
 
-- [Tổng quan cài đặt](install/) — chọn nền tảng phù hợp
-- [Cài đặt trên iOS](install/ios) — thêm và bật bàn phím trên iPhone hoặc iPad
-- [Cài đặt trên Android](install/android) — thêm và bật bàn phím trên điện thoại hoặc máy tính bảng
-- [Cài đặt trên macOS](install/macos) — hướng dẫn chi tiết (sẵn sàng)
-- [Cài đặt trên Windows](install/windows) — hướng dẫn chi tiết (sẵn sàng)
-- [Cài đặt trên Linux](install/linux) — hướng dẫn chi tiết (sẵn sàng)
+- **[iPhone và iPad](install/ios) hoặc [Android](install/android)** — bật Funput trong cài đặt bàn phím, sau đó chuyển sang Funput khi nhập văn bản.
+- **[macOS](install/macos)** — thêm Funput vào Nguồn nhập rồi chọn Funput trên thanh menu.
+- **[Windows](install/windows)** — mở Funput và kiểm tra chế độ tiếng Việt ở khay hệ thống.
+- **[Linux](install/linux/)** — thêm Funput vào Fcitx5 hoặc IBus rồi chọn làm bộ gõ.
 
-## Hướng dẫn sử dụng \{#guides\}
+## 3. Gõ thử \{#guides\}
 
-- [Hướng dẫn gõ tiếng Việt](input-methods/vietnamese) — bảng phím và ví dụ cho VNI, Telex
+<TypingCheck />
+
+<Link className="practice-link" to="/docs/playground">Luyện gõ ngay →</Link>
+
+[Xem bảng phím](input-methods/vietnamese) hoặc [tìm cách khắc phục sự cố](troubleshooting).
 
 ## Tải xuống \{#download\}
 
-- [Funput trên App Store](https://apps.apple.com/vn/app/id6788829996) — iPhone và iPad
-- [Funput trên Google Play](https://play.google.com/store/apps/details?id=app.funput.funput) — Android
-- [Bản phát hành trên GitHub](https://github.com/Funput/Funput/releases) — macOS, Windows và Linux
+[Xem nguồn tải chính thức cho từng nền tảng](install/#downloads).
 
 ## Trạng thái dự án \{#status\}
 
-Funput đang được phát triển tích cực. Tính năng và kiến trúc có thể thay đổi trong các phiên bản đầu.
+Funput là dự án mã nguồn mở. Một số tính năng có thể thay đổi giữa các phiên bản.
 
 Báo lỗi, thảo luận và đóng góp đều được chào đón trên [GitHub](https://github.com/Funput/Funput).
 

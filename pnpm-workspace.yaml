@@ -1,3 +1,6 @@
 allowBuilds:
   '@swc/core': true
   core-js: true
+# Lighthouse 12 uses OpenTelemetry SDK 1.x, which requires API <1.10.
+overrides:
+  '@opentelemetry/api': 1.9.0

@@ -4,83 +4,72 @@ sidebar_position: 2
 description: How to install and enable the Funput keyboard on an Android phone or tablet from Google Play.
 ---
 
-# Install Funput on Android
+import {Gallery, SettingsPath, DownloadCard, TypingCheck, FAQ} from '@site/src/components/Guide';
 
-Funput is a Vietnamese keyboard for Android phones and tablets. It supports both **VNI** and **Telex** input methods. After installing the app, you must enable Funput in Android's keyboard settings before you can type in Notes, Messages, or another app.
+# Set up Funput on Android
+
+Install Funput from Google Play, enable it in Android settings, then select it as your keyboard.
 
 ## Download
 
-Get Funput for free on Google Play:
-
-- [Funput on Google Play](https://play.google.com/store/apps/details?id=app.funput.funput)
+<DownloadCard platform="mobile" file="Google Play" href="https://play.google.com/store/apps/details?id=app.funput.funput">Free for Android phones and tablets</DownloadCard>
 
 ## Requirements
 
-- A phone or tablet running Android 8.0 (Oreo, API 26) or later.
-- The Funput app installed from [Google Play](https://play.google.com/store/apps/details?id=app.funput.funput).
+Android 8.0 (Oreo, API 26) or later.
 
 ## Step 1: Open Funput
 
-Open **Funput** from the home screen. On the **Settings** tab, the **Set up Funput** card shows the two required setup steps.
+Open **Funput** and look for **Set up Funput** in **Settings**.
 
 ## Step 2: Enable Funput
 
-Tap **Enable Funput** in the app, or open Android's on-screen keyboard settings and turn Funput on.
+Tap **Enable Funput** to open Android’s keyboard settings. Turn on the switch next to **Funput**.
 
-Some labels may differ slightly depending on the device maker and Android version. A common path is:
+Enabling a keyboard lets it process your keystrokes. If Android shows a warning, read it before confirming. [Read the privacy policy](https://funput.app/en/privacy).
 
-**Settings → System → Languages & input → On-screen keyboard → Funput**
+You can also use the following path. The labels vary by device.
+
+<SettingsPath items={["Settings", "System", "Languages & input", "On-screen keyboard", "Funput"]} />
 
 ## Step 3: Select Funput while typing
 
-1. Open any app with a text field.
-2. Tap the text field to display the keyboard.
-3. Tap the keyboard icon in the navigation bar, or touch and hold the 🌐 / space bar depending on the device.
-4. Select **Funput** from the list.
-5. Type a Vietnamese test sentence.
+1. Return to Funput and tap **Select keyboard**.
+2. Choose **Funput** from the list.
+3. Open a note and tap the text area to bring up the keyboard.
 
-<div className="text--center">
-  <img
-    src="/img/android/keyboard.png"
-    alt="Funput light keyboard on Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>The Funput keyboard on Android.</em></p>
-</div>
+You can also tap the keyboard icon in the navigation bar. On some devices, hold the globe key or the space bar instead.
 
-<div className="text--center">
-  <img
-    src="/img/android/settings.png"
-    alt="Funput dark keyboard on Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>The Funput keyboard with a dark theme.</em></p>
-</div>
+<Gallery images={[
+  {"src": "/img/android/keyboard.png", "alt": "Funput light keyboard on Android", "caption": "The Funput keyboard on Android.", "variant": "android"},
+  {"src": "/img/android/settings.png", "alt": "Funput dark keyboard on Android", "caption": "The Funput keyboard with a dark theme.", "variant": "android"},
+  {"src": "/img/android/typing.png", "alt": "Typing Vietnamese with the Funput keyboard on Android", "caption": "Type Vietnamese text to confirm that Funput is working.", "variant": "android"}
+]} />
 
-<div className="text--center">
-  <img
-    src="/img/android/typing.png"
-    alt="Typing Vietnamese with the Funput keyboard on Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Type Vietnamese text to confirm that Funput is working.</em></p>
-</div>
+## Choose an input method and try it \{#select-vni-or-telex\}
 
-Return to the Funput app. After Funput is selected as the current keyboard, the setup card changes to **Funput is ready**.
+Go to <SettingsPath inline items={["Funput", "Settings", "Keyboard", "Input method"]} />. Choose **Telex** to type tone marks with letters or **VNI** to use numbers.
 
-## Select VNI or Telex
+<TypingCheck />
 
-Open **Funput → Settings → Keyboard → Input method**, then select **VNI** or **Telex**. See [Vietnamese Typing Guide](../input-methods/vietnamese) for key mappings and test examples.
+VNI automatically turns on the number row for tone marks. With Telex, you can toggle it under <SettingsPath inline items={["Settings", "Keyboard", "Number row"]} />.
 
-VNI always needs the number row for diacritics, so Funput turns it on automatically when you select VNI. For Telex, the number row is optional — toggle it in **Settings → Keyboard → Number row**.
+## Frequently asked questions \{#if-funput-does-not-appear\}
 
-## If Funput does not appear
+<FAQ id="missing-keyboard" question="Why isn’t Funput in the keyboard list?">
 
-- Confirm that Funput is enabled in Android's keyboard settings.
-- Close and reopen the app in which you are entering text.
-- Tap the keyboard icon in the navigation bar, or touch and hold the 🌐 / space bar, then select Funput.
-- Open the Funput keyboard in a text field at least once, then return to the Funput app to refresh its status.
+Check that [Funput is enabled](#step-2-enable-funput). Reopen the app you’re typing in and use the keyboard icon in the navigation bar to select Funput.
+
+</FAQ>
+
+<FAQ id="setup-status" question="Why does the app still show setup instructions?">
+
+Open a note, switch to the Funput keyboard at least once and return to the Funput app to refresh the setup status.
+
+</FAQ>
 
 :::note
-Android may use the system keyboard in password fields and certain secure text fields. This is an Android security behavior, not a Funput error.
+Your device may switch to the system keyboard in password fields or other secure fields. Try typing in a regular note instead.
 :::
+
+[Practice typing](../playground) · [Telex and VNI key charts](../input-methods/vietnamese) · [Troubleshooting](../troubleshooting)

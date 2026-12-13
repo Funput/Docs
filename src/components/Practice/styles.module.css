@@ -1,0 +1,363 @@
+.root {
+  max-width: 900px;
+  --success: #36623c;
+  --error: #aa2e24;
+  --danger-bg: #ffede9;
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+:global(html[data-theme='dark']) .root {
+  --success: #a0dda6;
+  --error: #ffaba1;
+  --danger-bg: #45292d;
+}
+.root :is(button, select, input) {
+  color: var(--ink);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+.root :is(button, select) {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-weight: 500;
+  min-height: 38px;
+}
+.root button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    transform 0.14s,
+    background-color 0.14s,
+    border-color 0.14s;
+}
+.root svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.root button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.root button:enabled:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+.root button:enabled:active {
+  transform: translateY(2px);
+}
+.top,
+.progress,
+.navigation,
+.line,
+.controls,
+.methods,
+.sequence,
+.board > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top,
+.line,
+.navigation,
+.progress {
+  justify-content: space-between;
+}
+.methods {
+  background: var(--surface);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  gap: 2px;
+}
+.methods button {
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+.methods button[aria-pressed='true'] {
+  background: var(--wash);
+  color: var(--link);
+  font-weight: 600;
+}
+.root .picker {
+  max-width: 44%;
+  height: 48px;
+}
+.progress {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.progress progress {
+  flex: 1;
+  width: 0;
+  height: 7px;
+  accent-color: var(--success);
+}
+.progress button,
+.line button,
+.practice .toggle {
+  background: transparent;
+  border-color: transparent;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.panel {
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.demo {
+  text-align: center;
+  padding: 24px 16px 18px;
+  background: var(--sage);
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.target {
+  font:
+    800 clamp(2rem, 4vw, 3.1rem)/1.35 'Plus Jakarta Sans',
+    'Be Vietnam Pro',
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 6px 0 12px;
+  white-space: pre-wrap;
+}
+.sequence {
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sequence kbd,
+.board button {
+  font:
+    600 1rem 'Be Vietnam Pro',
+    sans-serif;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 3px var(--line);
+}
+.sequence kbd {
+  height: 34px;
+  min-width: 32px;
+  padding: 4px 8px;
+}
+.sequence [data-state='active'],
+.board button[data-active='true'],
+.board button[aria-pressed='true'] {
+  background: var(--wash);
+  color: var(--link);
+  border-color: var(--accent);
+  box-shadow: 0 3px var(--accent);
+}
+.sequence [data-state='correct'] {
+  background: var(--sage);
+  color: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 2px var(--success);
+}
+.root [data-state='error'],
+.root [data-error='true'] {
+  color: var(--error);
+  border-color: var(--error);
+}
+.controls {
+  margin: 22px auto 12px;
+  justify-content: center;
+  gap: 6px;
+}
+.controls button {
+  padding: 8px;
+}
+.root button.primary {
+  background: var(--ink);
+  color: var(--paper);
+  padding-inline: 16px;
+  border-color: transparent;
+  font-weight: 600;
+}
+.root button.primary:enabled:hover {
+  background: var(--link);
+  color: var(--surface);
+}
+.root .controls select {
+  padding-inline: 6px;
+}
+.tip {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+.practice {
+  padding: 16px 24px 24px;
+}
+.line label {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin: 6px 0 18px;
+  padding: 0 14px;
+  background: var(--paper);
+}
+.field:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.field input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  height: 54px;
+  cursor: text;
+}
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+  font-size: 0.9rem;
+}
+.field output {
+  font-weight: 700;
+  color: var(--success);
+  font-size: 1.1rem;
+  max-width: 48%;
+}
+.field[data-error='true'],
+.sequence [data-state='error'] {
+  background: var(--danger-bg);
+}
+.practice .sequence {
+  justify-content: flex-start;
+}
+.practice .sequence kbd {
+  height: 29px;
+  min-width: 27px;
+  font-size: 0.87rem;
+}
+.practice .tip {
+  margin: 16px 0 6px;
+}
+.practice .tip strong {
+  color: var(--success);
+}
+.practice .toggle {
+  padding-left: 0;
+}
+.board {
+  background: var(--paper);
+  padding: 16px 12px 18px;
+  border-radius: 14px;
+  margin-top: 6px;
+}
+.board > div {
+  justify-content: center;
+  gap: 7px;
+}
+.board > div + div {
+  margin-top: 9px;
+}
+.board button {
+  flex: 1;
+  max-width: 9%;
+  height: 42px;
+  padding: 0;
+}
+.board button[data-key=' '] {
+  max-width: 48%;
+  font-size: 0.85rem;
+}
+.board button[data-special='true'][data-active='false'] {
+  color: var(--link);
+}
+.board button:enabled:active {
+  box-shadow: none;
+}
+.navigation {
+  margin-top: 18px;
+}
+@media (max-width: 767px) {
+  .top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .root .picker {
+    max-width: 100%;
+    height: 42px;
+  }
+  .methods button {
+    flex: auto;
+    padding: 6px;
+    font-size: 0.84rem;
+  }
+  .practice {
+    padding: 12px;
+  }
+  .demo {
+    padding: 16px 10px;
+  }
+  .board {
+    padding: 10px 4px 14px;
+  }
+  .board > div {
+    gap: 3px;
+  }
+  .board button {
+    max-width: 10%;
+    font-size: 0.88rem;
+    border-radius: 6px;
+  }
+  .controls {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .controls button {
+    padding: 6px;
+  }
+  .controls button.primary {
+    padding-inline: 9px;
+  }
+  .field {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .field output {
+    max-width: 100%;
+    width: 100%;
+    min-height: 32px;
+    padding-bottom: 6px;
+  }
+  .sequence kbd,
+  .practice .sequence kbd {
+    min-width: 24px;
+    height: 29px;
+    padding: 4px;
+    font-size: 0.88rem;
+  }
+  .navigation button {
+    font-size: 0.84rem;
+  }
+}

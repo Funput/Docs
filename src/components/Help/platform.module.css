@@ -1,0 +1,90 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 1.6rem 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 6px;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  transition:
+    transform 0.18s,
+    border-color 0.18s;
+}
+.card strong {
+  color: var(--ink);
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+}
+.card svg {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+}
+.icon {
+  width: 32px;
+  height: 32px;
+  background: var(--ink);
+  mask: center/contain no-repeat;
+  margin-bottom: 12px;
+}
+.card[data-device='true'] {
+  border-color: var(--accent);
+}
+.card small {
+  position: absolute;
+  top: -13px;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: var(--wash);
+  color: var(--link);
+}
+.card:hover {
+  border-color: var(--link);
+  text-decoration: none;
+  transform: translateY(-3px);
+}
+.card:hover .icon {
+  background: var(--link);
+}
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+:global(.markdown) .grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 767px) {
+  .grid,
+  :global(.markdown) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .card {
+    padding: 20px 14px;
+  }
+  .card:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 16px;
+    align-items: center;
+  }
+  .card:last-child .icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+}

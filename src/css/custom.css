@@ -1,197 +1,232 @@
-/**
- * Funput brand theme for Docusaurus (Infima).
- * Palette aligned with logo gradients and landing-page/src/styles.css.
- */
+@import './fonts.css';
 
 :root {
-  /* Brand tokens (shared) */
-  --funput-orange-50: #fff7ed;
-  --funput-orange-100: #ffedd5;
-  --funput-orange-500: #f97316;
-  --funput-orange-600: #ea580c;
-  --funput-orange-700: #c2410c;
-  --funput-orange-logo: #ffa43f;
-
-  --funput-pink-500: #ec4899;
-  --funput-pink-logo: #f600a5;
-
-  --funput-purple-500: #a855f7;
-  --funput-purple-logo: #9f00ee;
-
-  --funput-blue-500: #1e72ff;
-  --funput-cyan-500: #38bdf8;
-  --funput-cyan-logo: #25d9f6;
-
-  --funput-dark-950: #09090b;
-  --funput-dark-900: #121214;
-  --funput-dark-800: #1a1a1e;
-  --funput-dark-700: #26262b;
-  --funput-dark-600: #3f3f46;
-
-  /* Light mode — warm orange primary from logo top ribbon */
-  --ifm-color-primary: var(--funput-orange-500);
-  --ifm-color-primary-dark: var(--funput-orange-600);
-  --ifm-color-primary-darker: var(--funput-orange-700);
-  --ifm-color-primary-darkest: #9a3412;
-  --ifm-color-primary-light: #fb923c;
-  --ifm-color-primary-lighter: #fdba74;
-  --ifm-color-primary-lightest: var(--funput-orange-100);
-
-  --ifm-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
-  --ifm-heading-font-family: var(--ifm-font-family-base);
-  --ifm-code-font-size: 95%;
-  --ifm-link-color: var(--funput-orange-600);
-  --ifm-link-hover-color: var(--funput-orange-700);
-
-  --ifm-footer-background-color: #fafafa;
-  --ifm-footer-color: #52525b;
-  --ifm-footer-title-color: #18181b;
-  --ifm-footer-link-color: #3f3f46;
-  --ifm-footer-link-hover-color: var(--funput-orange-600);
-
-  --ifm-toc-border-color: #e4e4e7;
-
-  --docusaurus-highlighted-code-line-bg: rgba(249, 115, 22, 0.12);
+  --paper: #f7f5ef;
+  --surface: white;
+  --ink: #24251f;
+  --muted: #5e6257;
+  --accent: #e94e25;
+  --link: #ba3919;
+  --sage: #e8eddb;
+  --line: #deded4;
 }
-
-/* Dark mode — logo on black; brighter accents on zinc surfaces */
-[data-theme='dark'] {
-  --ifm-color-primary: var(--funput-orange-logo);
-  --ifm-color-primary-dark: var(--funput-orange-500);
-  --ifm-color-primary-darker: var(--funput-orange-600);
-  --ifm-color-primary-darkest: var(--funput-orange-700);
-  --ifm-color-primary-light: #ffb86a;
-  --ifm-color-primary-lighter: #ffc98a;
-  --ifm-color-primary-lightest: #ffe4c4;
-
-  --ifm-background-color: var(--funput-dark-950);
-  --ifm-background-surface-color: var(--funput-dark-900);
-  --ifm-navbar-background-color: var(--funput-dark-900);
-  --ifm-footer-background-color: var(--funput-dark-900);
-  --ifm-footer-color: #a1a1aa;
-  --ifm-footer-title-color: #f4f4f5;
-  --ifm-footer-link-color: #d4d4d8;
-  --ifm-footer-link-hover-color: var(--funput-orange-logo);
-
-  --ifm-font-color-base: #f4f4f5;
-  --ifm-font-color-secondary: #a1a1aa;
-  --ifm-link-color: var(--funput-orange-logo);
-  --ifm-link-hover-color: #ffb86a;
-
-  --ifm-menu-color: #e4e4e7;
-  --ifm-menu-color-active: var(--funput-orange-logo);
-  --ifm-navbar-link-color: #e4e4e7;
-  --ifm-navbar-link-hover-color: var(--funput-orange-logo);
-
-  --ifm-color-emphasis-100: var(--funput-dark-800);
-  --ifm-color-emphasis-200: var(--funput-dark-700);
-  --ifm-color-emphasis-300: var(--funput-dark-600);
-
-  --ifm-toc-border-color: var(--funput-dark-700);
-  --ifm-hr-border-color: var(--funput-dark-700);
-  --ifm-table-border-color: var(--funput-dark-700);
-  --ifm-color-secondary-dark: var(--funput-dark-800);
-
-  --docusaurus-highlighted-code-line-bg: rgba(255, 164, 63, 0.15);
+html[data-theme=dark] {
+  --paper: #111116;
+  --surface: #1b1b24;
+  --ink: #f5f4f8;
+  --muted: #b4b3c2;
+  --accent: #ff8965;
+  --link: #ff8965;
+  --sage: #20242b;
+  --line: #343440;
 }
-
-/* Text selection — matches landing page */
-::selection {
-  background-color: rgba(249, 115, 22, 0.3);
-  color: #ffffff;
+html:root {
+  --wash: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --ifm-font-family-base: 'Be Vietnam Pro', sans-serif;
+  --ifm-line-height-base: 1.75;
+  --ifm-heading-line-height: 1.3;
+  --ifm-background-color: var(--paper);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-font-color-base: var(--ink);
+  --ifm-font-color-secondary: var(--muted);
+  --ifm-color-primary: var(--link);
+  --ifm-color-primary-dark: var(--link);
+  --ifm-color-primary-light: var(--accent);
+  --ifm-link-color: var(--link);
+  --ifm-link-hover-color: var(--link);
+  --ifm-menu-color: var(--muted);
+  --ifm-menu-color-active: var(--link);
+  --ifm-menu-color-background-active: var(--wash);
+  --ifm-menu-color-background-hover: var(--sage);
+  --ifm-menu-link-padding-vertical: .68rem;
+  --ifm-global-radius: 12px;
+  --ifm-code-font-size: 86%;
+  --ifm-code-background: var(--sage);
+  --ifm-toc-border-color: var(--line);
+  --ifm-toc-link-color: var(--muted);
+  --ifm-table-border-color: var(--line);
+  --ifm-hr-border-color: var(--line);
+  --ifm-navbar-height: 68px;
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--ink);
+  --ifm-footer-background-color: var(--paper);
+  --ifm-footer-color: var(--muted);
+  --ifm-footer-title-color: var(--ink);
+  --ifm-footer-link-color: var(--muted);
+  --ifm-footer-link-hover-color: var(--link);
+  --doc-sidebar-width: 280px;
+  /* Existing Linux controls */
+  --funput-orange-50: var(--paper);
+  --funput-orange-100: var(--wash);
+  --funput-orange-500: var(--accent);
+  --funput-orange-600: var(--link);
+  --funput-orange-700: var(--link);
+  --funput-dark-700: var(--line);
+  --funput-dark-900: var(--surface);
 }
-
-[data-theme='dark'] ::selection {
-  background-color: rgba(255, 164, 63, 0.35);
-  color: #ffffff;
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent) }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+h1 { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-serif; font-weight: 800; letter-spacing: -.04em }
+.navbar {
+  padding: 0 clamp(16px, 2vw, 32px);
+  background: transparent;
+  isolation: isolate;
 }
-
-/* Hero banner gradient echoing logo spine (orange → purple → blue) */
-.hero--primary {
-  --ifm-hero-text-color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    var(--funput-orange-600) 0%,
-    var(--funput-purple-logo) 52%,
-    var(--funput-blue-500) 100%
-  );
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--ifm-hero-text-color);
-}
-
-.hero--primary .hero__title,
-.hero--primary .hero__subtitle {
-  color: var(--ifm-hero-text-color);
-}
-
-.hero--primary .hero__subtitle {
-  opacity: 0.92;
-}
-
-[data-theme='dark'] .hero--primary {
-  --ifm-hero-text-color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    rgba(249, 115, 22, 0.92) 0%,
-    rgba(159, 0, 238, 0.88) 50%,
-    rgba(30, 114, 255, 0.9) 100%
-  );
-}
-
-[data-theme='dark'] .hero--primary .hero__subtitle {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Footer — theme-aware surface matching navbar/docs */
-.footer {
-  border-top: 1px solid var(--ifm-toc-border-color);
-  position: relative;
-}
-
-/* Brand hairline echoing the hero gradient (orange → purple → blue) */
-.footer::before {
+/* Keep the backdrop filter off the ancestor of the fixed mobile drawer. */
+.navbar::before {
   content: '';
   position: absolute;
-  inset: -1px 0 auto 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--funput-orange-500) 0%,
-    var(--funput-purple-logo) 52%,
-    var(--funput-blue-500) 100%
-  );
-  opacity: 0.9;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper) 91%, transparent);
+  backdrop-filter: blur(14px);
+  transition: box-shadow .15s;
 }
+.navbar:has([data-scrolled])::before { box-shadow: 0 1px var(--line) }
+.navbar__brand { margin: 0; gap: 3px }
+.navbar__logo { height: 46px; width: 138px; margin: 0 }
+.navbar__title {
+  white-space: nowrap;
+  word-spacing: .15em;
+  font: 500 15px 'Be Vietnam Pro',sans-serif;
+  color: var(--muted);
+  letter-spacing: -.02em;
+}
+[class^=docRoot_] { max-width: 1440px; margin-inline: auto }
+.guide-search {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: .85rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.guide-search:hover { border-color: var(--muted) }
+.guide-search kbd { margin-left: auto; font-size: .78rem; background: var(--paper); border-color: var(--line); box-shadow: none }
+/* Navigation */
+.theme-doc-sidebar-container .menu { padding: 1.5rem 1rem }
+.theme-doc-sidebar-menu { container-type: inline-size }
+.theme-doc-toc-desktop { font-size: .81rem; line-height: 1.55 }
+.theme-doc-toc-desktop::before { content: 'Trong trang này'; font-weight: 600; display: block; margin: 0 0 .7rem 1rem }
+html[lang=en] .theme-doc-toc-desktop::before { content: 'On this page' }
+.table-of-contents__link--active { font-weight: 600 }
+.table-of-contents li { margin-block: .65rem }
+.breadcrumbs__link { color: var(--muted) }
+.breadcrumbs__item--active .breadcrumbs__link { color: var(--link); background: var(--wash) }
 
-.footer__title {
-  font-size: 0.75rem;
+/* Reader */
+.theme-doc-markdown { overflow-wrap: anywhere }
+.markdown h1 { font-size: clamp(2rem,3.2vw,2.85rem); margin: 1.5rem 0 1rem }
+.markdown h2 { font-size: 1.55rem; letter-spacing: -.03em; margin-top: 2.6rem }
+.markdown h3 { font-size: 1.2rem; letter-spacing: -.015em }
+.markdown h4 { font-size: 1.05rem }
+.markdown :is(header,h1) + p { font-size: 1.08rem; color: var(--muted) }
+html[class*="docs-doc-id-install/macos"] .markdown h1::before {
+  content: '';
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  margin-right: .3em;
+  mask: url('/img/platform/apple.svg') center/contain no-repeat;
+  background: currentColor;
+}
+.markdown :is(p,li,td) a { text-decoration: underline; text-underline-offset: .2em }
+.markdown table {
+  width: 100%;
+  display: table;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  font-size: .925rem;
+  overflow: hidden;
+}
+.markdown table :is(th,td) { padding: .85rem 1rem; border: none; vertical-align: top; text-align: left }
+.markdown table th { background: var(--sage); font-weight: 600 }
+.markdown table tr { background: transparent }
+.markdown table td { border-top: 1px solid var(--line) }
+.markdown table td:first-child { min-width: 8rem }
+.markdown table code { white-space: normal }
+.pagination-nav__link { background: var(--surface); border-color: var(--line); padding: 1.15rem }
+.pagination-nav__label { font-weight: 600 }
+.pagination-nav__link--prev .pagination-nav__label::before { content: '← ' }
+.pagination-nav__link--next .pagination-nav__label::after { content: ' →' }
+
+@media (min-width: 997px) {
+  main[class^=docMainContainer] > .container { padding-inline: min(3vw,3rem); max-width: 1120px !important }
+  main .row:has(> [class*="docItemCol"]) { justify-content: center }
+  main .row > .col[class*="docItemCol"] { flex: 1 1 0; min-width: 0 }
+  /* Override the theme's important 75% width in its own cascade layer. */
+  @layer docusaurus.theme-classic {
+    main .row > .col[class*="docItemCol"] { max-width: 792px !important }
+  }
+  main .col:has(> .theme-doc-toc-desktop) { flex: 0 0 236px; max-width: 236px; padding-right: 0 }
+}
+@media (min-width: 997px) and (max-width: 1199px) {
+  main .col:has(> .theme-doc-toc-desktop) { display: none }
+  article .theme-doc-toc-mobile { display: block }
+}
+@media (max-width: 996px) {
+  .guide-search kbd { display: none }
+  .guide-search span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html:root { --ifm-navbar-height: 60px }
+  .navbar { padding-inline: 12px }
+  .navbar__toggle { width: 40px; height: 40px; margin: 0; justify-content: center }
+  .navbar__title { font-size: 13px }
+  .navbar__logo { height: 36px; width: 108px }
+  .navbar-sidebar__brand .navbar__brand { margin-right: auto }
+  .guide-search { width: 40px; padding: 0; justify-content: center }
+  .guide-search svg { width: 20px; height: 20px }
+  .theme-doc-markdown { font-size: 1rem }
+}
+@media (max-width: 640px) {
+  .markdown table { display: block; overflow-x: auto; font-size: .85rem }
+  .markdown table :is(th,td) { padding: .65rem }
+  .markdown table td:first-child { min-width: 6rem }
+  .pagination-nav { grid-template-columns: 1fr }
+  .pagination-nav__link--next { grid-column: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: 0s !important }
+}
+.practice-link {
+  display: inline-flex;
+  background: var(--wash);
+  padding: .55rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 0.875rem;
 }
 
-.footer__item {
-  padding: 0.25rem 0;
+/* Keep keyboard targets clear of the sticky header. */
+:focus-visible { scroll-margin-block: calc(var(--ifm-navbar-height) + 8px) 16px }
+.theme-doc-markdown :is(h1,h2,h3), .pagination-nav__label { text-wrap: balance; overflow-wrap: anywhere }
+.theme-doc-markdown :is(summary,figcaption,p) { text-wrap: pretty }
+.theme-doc-markdown table:focus-visible { outline-offset: -2px }
+@media (max-width: 640px) {
+  .pagination-nav__link { padding: .9rem 1rem }
+  .theme-doc-markdown table { scrollbar-width: thin; overscroll-behavior-inline: contain }
+  .theme-doc-markdown pre { tab-size: 2 }
 }
 
-.footer__link-item {
-  font-size: 0.9375rem;
-  transition: color 150ms ease;
-}
-
-.footer__copyright {
-  font-size: 0.875rem;
-  opacity: 0.85;
-}
-
-.footer__copyright a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.footer__copyright a:hover {
-  color: var(--ifm-footer-link-hover-color);
+/* Make the drawer focusable as soon as it opens. */
+.navbar-sidebar--show .navbar-sidebar { transition-property: transform, opacity }
+@media (max-width: 480px) {
+  .theme-doc-markdown { overflow-wrap: anywhere }
+  .theme-doc-markdown :is(ul,ol):not([class]) { padding-inline-start: min(1.5rem, 24px) }
 }

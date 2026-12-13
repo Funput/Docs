@@ -1,64 +1,82 @@
 ---
 title: macOS
 sidebar_position: 2
+description: Install Funput Term on macOS, test Vietnamese input and manage updates.
 ---
+
+import {Shortcut} from '@site/src/components/Guide';
 
 # Install Funput Term on macOS
 
-Funput Term installs via **Homebrew**, on both **Apple Silicon** (M-series) and **Intel**.
+Open Terminal to install Funput Term with Homebrew.
 
-## Prerequisite
+## Before you start \{#prerequisite\}
 
-You need [Homebrew](https://brew.sh). If you don't have it yet:
+If [Homebrew](https://brew.sh) isn’t installed, run the following command.
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-## Install
+Follow the installer’s final instructions to add `brew` to your `PATH`.
+
+## Install \{#install\}
 
 ```bash
 brew tap funput/tap
 brew install funput
 ```
 
-- **Apple Silicon** → installs a prebuilt **bottle** (instant, a few hundred KB download).
-- **Intel** → no bottle yet, so Homebrew **builds from source** (pulls the Rust toolchain; the
-  first install takes longer, after which `brew autoremove` can reclaim the toolchain).
+Homebrew prefers a prebuilt package on Apple Silicon. On Intel, it may need to build from source. Wait for installation to finish before checking the version.
 
-:::info
+## Test Vietnamese input \{#verify\}
 
-Homebrew installs are not blocked by Gatekeeper — no signing/notarization and no system
-permissions required.
-
-:::
-
-## Verify
+Check that your terminal can find `funput`.
 
 ```bash
 funput --version
+```
+
+If the command prints a version number, installation succeeded.
+
+:::caution[Avoid processing each key twice]
+Switch your system keyboard to English before starting Funput Term. Otherwise the system input method may add accents before keystrokes reach the terminal.
+:::
+
+Start a new session.
+
+```bash
 funput term -- $SHELL
 ```
 
-Inside the `funput term -- $SHELL` session, try typing `Tieesng Vieejt` (Telex) → you get
-`Tiếng Việt`. Press `Ctrl-\` to toggle Vietnamese; the window title switches between
-`Funput · VI · Telex` and `Funput · EN`.
+Use <Shortcut keys={["Ctrl", "\\"]} /> to toggle Vietnamese and <Shortcut keys={["Ctrl", "^"]} /> to select Telex. Type `Tieesng Vieejt` at the prompt. You should see **Tiếng Việt**. Clear the line before entering another command.
 
-## Always-on in your shell
+## Start a program with Funput Term automatically \{#always-on-in-your-shell\}
 
-Add an alias so a command always runs through Funput Term:
+If you use `claude` in Bash, Zsh or Fish, you can make it start through `funput term -- claude` each time. Preview the alias first.
+
+```bash
+funput term install --alias claude
+```
+
+To save the alias to your shell configuration, run the command below and open a new session.
 
 ```bash
 funput term install --alias claude --write
 ```
 
-The integration snippet is written to your shell rc file (zsh/bash/fish auto-detected). Open a
-new shell and `claude` runs through `funput term -- claude`. Drop `--write` to only preview the
-snippet.
+## Update or uninstall \{#update--uninstall\}
 
-## Update & uninstall
+**Update Funput**
 
 ```bash
 brew update && brew upgrade funput
+```
+
+**Uninstall Funput**
+
+Run this command only if you want to remove the `funput` command-line tool.
+
+```bash
 brew uninstall funput
 ```

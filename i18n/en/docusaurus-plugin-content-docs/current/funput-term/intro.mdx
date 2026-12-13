@@ -1,65 +1,99 @@
 ---
 title: Funput Term
 sidebar_position: 1
+description: Type Vietnamese in a shell or a single terminal app on macOS, Linux and Windows.
 ---
+
+import {Shortcut, FAQ, Tabs, TabItem} from '@site/src/components/Guide';
 
 # Funput Term
 
-**Funput Term** lets you type Vietnamese **right inside terminal apps** — it wraps the program
-you run in a transparent PTY layer and turns ASCII keystrokes into Vietnamese before they reach
-the child process.
+To type Vietnamese at a command prompt, [install Funput Term](./install/index.mdx) and start a session below. Funput Term handles input only for programs running in that session.
 
-It is **not an IME**: no system hooks, no permissions, nothing running in the background. It
-works in **any terminal emulator** and only affects the program you wrap.
+<Tabs label="Operating system" queryString="platform" defaultValue="unix">
+<TabItem value="unix" label="macOS / Linux" icon="terminal">
 
 ```bash
-funput term -- $SHELL      # wrap your whole shell
-funput term -- claude      # or a single command
+funput term -- $SHELL
 ```
 
-`funput term` is a subcommand of the umbrella **`funput`** binary (installed via
-[Homebrew](./install/)).
+</TabItem>
+<TabItem value="windows" label="Windows" icon="desktop">
 
-## Why Funput Term?
+```powershell
+funput term -- powershell
+```
 
-- **Type Vietnamese where an IME can't.** Many TUIs and terminal apps (vim, REPLs, CLI tools…)
-  don't cooperate well with a system IME. Funput Term works at the byte-stream layer, so it
-  works regardless of the app.
-- **No permissions, no system install.** No Accessibility grant, no system input method — it's
-  just a program you run.
-- **Same typing behavior as the Funput IME.** It uses the **same engine** as the Funput input
-  method, so tone placement, English restore, and more stay consistent.
+</TabItem>
+</Tabs>
 
-## Features
+To use it with just one program, put the program name after `--`. This example assumes you have `claude` installed.
 
-- **Telex & VNI** — the same core as the Funput IME.
-- **Smart English restore**, **spell check**, **auto-capitalization**, and **text expansion**
-  (gõ tắt) — inherited from the shared engine.
-- **Toggle Vietnamese** on/off with `Ctrl-\`.
-- **Switch Telex ↔ VNI live** with `Ctrl-^`.
-- **Visual status indicators:** the window title shows `Funput · VI · Telex` (VI/EN and the
-  active method), plus a **cursor color cue** while composing Vietnamese.
-- **Shares configuration with the Funput IME** — reads the same `settings.json`.
+```bash
+funput term -- claude
+```
 
-:::info[Not an IME — don't run both]
-
-Funput Term and your system IME (macOS IMKit, fcitx5/ibus on Linux) compose Vietnamese
-**independently**. Don't enable both at once: the system IME composes Vietnamese **before**
-keystrokes reach the terminal, which makes `Ctrl-\` appear to "not turn off". Set the system IME
-to English while using Funput Term.
-
+:::caution[Avoid processing each key twice]
+Switch your system keyboard to English before starting Funput Term. Otherwise the system input method may add accents before keystrokes reach the terminal.
 :::
 
-## Configuration
+## When should I use Funput Term? \{#why-funput-term\}
 
-Funput Term resolves configuration in this order: **CLI flag > environment variable >
-`settings.json` file > built-in default**.
+Use Funput Term when the system keyboard struggles with a terminal editor, an interactive interpreter or a command-line tool. Exiting the program ends the Funput Term session.
 
-The **config file** is shared with the Funput IME at `~/.config/Funput/settings.json` (override
-with `FUNPUT_CONFIG`). Fields that apply: `method`, `toneStyle`, `enabled`, `smartRestore`,
-`eagerRestore`, `spellCheck`, `autoCapitalize`, `shortcuts`.
+## Shortcuts and status \{#features\}
 
-**Environment variables** for quick overrides:
+- <Shortcut keys={["Ctrl", "\\"]} /> toggles Vietnamese input.
+- <Shortcut keys={["Ctrl", "^"]} /> switches between Telex and VNI.
+- Check the title for `Funput · VI · Telex` or `Funput · EN`. Some terminals also change the cursor color.
+
+Funput Term also supports English word restoration, spell checking, automatic capitalization and text expansion.
+
+## Installation \{#installation\}
+
+| Platform | Installation guide |
+| --- | --- |
+| macOS (Apple Silicon / Intel) | [Homebrew](./install/macos.mdx) |
+| Linux (x86_64 / arm64) | [Homebrew](./install/linux.mdx) |
+| Windows (x86_64) | [Scoop](./install/windows.mdx) |
+
+## Start a program with Funput Term automatically \{#always-on-in-your-shell\}
+
+If you use `claude` in Bash, Zsh or Fish, you can make it start through `funput term -- claude` each time. Preview the alias first.
+
+```bash
+funput term install --alias claude
+```
+
+To save the alias to your shell configuration, run the command below and open a new session.
+
+```bash
+funput term install --alias claude --write
+```
+
+## Configuration \{#configuration\}
+
+To select Telex for one program, put `--method telex` before `--`.
+
+```bash
+funput term --method telex -- claude
+```
+
+In Bash or Zsh, you can also start a shell with Telex and Vietnamese input enabled.
+
+```bash
+FUNPUT_METHOD=telex FUNPUT_ENABLED=true funput term -- $SHELL
+```
+
+<FAQ id="config-file" question="How does Funput Term choose its settings?">
+
+Command-line flags take priority over environment variables, then `settings.json`, then built-in defaults. The usual Linux path is `~/.config/Funput/settings.json`. On macOS the terminal tool has its own settings file.
+
+Supported fields include `method`, `toneStyle`, `enabled`, `smartRestore`, `eagerRestore`, `spellCheck`, `autoCapitalize`, `shortcuts`.
+
+</FAQ>
+
+<FAQ id="environment" question="Which environment variables can I set?">
 
 | Variable | Meaning |
 | -------- | ------- |
@@ -70,34 +104,10 @@ with `FUNPUT_CONFIG`). Fields that apply: `method`, `toneStyle`, `enabled`, `sma
 | `FUNPUT_CURSOR_COLOR_VI` | Cursor color while composing Vietnamese |
 | `FUNPUT_CONFIG` | Path to a different `settings.json` |
 
-```bash
-# Example: wrap the shell, force Telex, start in Vietnamese mode
-FUNPUT_METHOD=telex FUNPUT_ENABLED=true funput term -- $SHELL
-```
+</FAQ>
 
-You can also set the method directly with a flag:
+<FAQ id="pty" question="How does Funput Term process keystrokes?">
 
-```bash
-funput term --method telex -- claude
-```
+Funput Term starts the selected program in a pseudoterminal (PTY, or ConPTY on Windows). The same Telex and VNI engine used by Funput converts keystrokes into Vietnamese before passing text to the program. No system input method or Accessibility permission is required.
 
-## Always-on in your shell
-
-To avoid typing `funput term --` every time, add an alias to your shell:
-
-```bash
-# Print the integration snippet (safe to inspect)
-funput term install --alias claude
-
-# Write it straight into your shell rc file (zsh/bash/fish auto-detected)
-funput term install --alias claude --write
-```
-
-Then `claude` automatically runs through `funput term -- claude`. See the
-[Installation](./install/) section for more.
-
-## Installation
-
-- [Overview](./install/) — install via Homebrew on macOS and Linux
-- [Install on macOS](./install/macos)
-- [Install on Linux](./install/linux)
+</FAQ>
