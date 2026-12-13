@@ -1,26 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {ArrowUpRight} from 'lucide-react';
+import useDevice from './useDevice';
 import styles from './platform.module.css';
-
-function detectDevice() {
-  const agent = navigator.userAgent;
-  if (/Android/i.test(agent)) return 'android';
-  if (
-    /iPhone|iPad|iPod/i.test(agent) ||
-    (/Macintosh/i.test(agent) && navigator.maxTouchPoints > 1)
-  )
-    return 'ios';
-  if (/Macintosh/i.test(agent)) return 'macos';
-  if (/Windows/i.test(agent)) return 'windows';
-  if (/Linux/i.test(agent)) return 'linux';
-}
 
 export default function PlatformGrid() {
   const vi = useDocusaurusContext().i18n.currentLocale === 'vi';
-  const [device, setDevice] = useState<string>();
-  useEffect(() => setDevice(detectDevice()), []);
+  const device = useDevice();
   const platforms = [
     ['iOS', vi ? 'iPhone và iPad' : 'iPhone and iPad'],
     ['Android', vi ? 'Điện thoại và máy tính bảng' : 'Phones and tablets'],

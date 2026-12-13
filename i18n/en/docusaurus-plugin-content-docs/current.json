@@ -3,12 +3,28 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.tutorialSidebar.category.Cài đặt": {
-    "message": "Installation",
-    "description": "The label for category 'Cài đặt' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.doc.Tải và cài đặt": {
+    "message": "Download and install",
+    "description": "Sidebar label for Tải và cài đặt"
   },
-  "sidebar.tutorialSidebar.category.Tổng quan cài đặt": {
-    "message": "Installation overview",
-    "description": "The label for category 'Tổng quan cài đặt' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.doc.iPhone và iPad": {
+    "message": "iPhone and iPad",
+    "description": "Sidebar label for iPhone và iPad"
+  },
+  "sidebar.tutorialSidebar.doc.Cấu hình nâng cao": {
+    "message": "Advanced setup",
+    "description": "Sidebar label for Cấu hình nâng cao"
+  },
+  "sidebar.tutorialSidebar.doc.Khắc phục lỗi Linux": {
+    "message": "Linux troubleshooting",
+    "description": "Sidebar label for Khắc phục lỗi Linux"
+  },
+  "sidebar.tutorialSidebar.doc.Telex và VNI": {
+    "message": "Telex and VNI",
+    "description": "Sidebar label for Telex và VNI"
+  },
+  "sidebar.funputTermSidebar.doc.Tổng quan": {
+    "message": "Overview",
+    "description": "Sidebar label for Tổng quan"
   }
 }

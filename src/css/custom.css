@@ -59,7 +59,7 @@ html:root {
   --ifm-footer-title-color: var(--ink);
   --ifm-footer-link-color: var(--muted);
   --ifm-footer-link-hover-color: var(--link);
-  --doc-sidebar-width: 264px;
+  --doc-sidebar-width: 280px;
   /* Existing Linux controls */
   --funput-orange-50: var(--paper);
   --funput-orange-100: var(--wash);
@@ -118,30 +118,8 @@ h1, .navbar__title { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-seri
 .guide-dialog svg { flex-shrink: 0 }
 
 /* Navigation */
-.theme-doc-sidebar-container .menu { padding: 2rem 1rem; font-size: .9rem }
-.menu__link { border-radius: 10px; line-height: 1.5; gap: .7rem }
-.menu__link--sublist:not([aria-current]) { color: var(--ink); font-weight: 600 }
-.menu__list .menu__list { padding-left: .45rem }
-.menu__list-item-collapsible { border-radius: 10px }
-.menu__link[href$="/intro"] { --symbol: url('/img/platform/book.svg') }
-.menu__link[href$="/install/"] { --symbol: url('/img/platform/download.svg') }
-.menu__link:is([href$="/playground"],[href$="/vietnamese"],[href$="/advanced-telex"]) { --symbol: url('/img/platform/keyboard.svg') }
-.menu__link[href$="/troubleshooting"] { --symbol: url('/img/platform/book.svg') }
-.menu__link[href$="/ios"] { --symbol: url('/img/platform/ios.svg') }
-.menu__link[href$="/macos"] { --symbol: url('/img/platform/apple.svg') }
-.menu__link[href$="/android"] { --symbol: url('/img/platform/android.svg') }
-.menu__link[href$="/windows"] { --symbol: url('/img/platform/windows.svg') }
-.menu__link:is([href$="/linux/"],[href$="/linux"]) { --symbol: url('/img/platform/linux.svg') }
-.menu__link:is([href$="/playground"],[href$="/advanced-telex"],[href$="/troubleshooting"],[href$="/intro"],[href$="/install/"],[href$="/vietnamese"],[href$="/ios"],[href$="/macos"],[href$="/android"],[href$="/windows"],[href$="/linux/"],[href$="/linux"])::before {
-  content: '';
-  flex: 0 0 18px;
-  height: 18px;
-  mask: var(--symbol) center/contain no-repeat;
-  background: currentColor;
-}
-.theme-doc-sidebar-menu > li + li { margin-top: .75rem }
-.theme-doc-sidebar-menu > li:last-child:not(:first-child) { border-top: 1px solid var(--line); padding-top: .75rem }
-.menu__link[aria-current=page] { font-weight: 600 }
+.theme-doc-sidebar-container .menu { padding: 1.5rem 1rem }
+.theme-doc-sidebar-menu { container-type: inline-size }
 .theme-doc-toc-desktop { font-size: .81rem; line-height: 1.55 }
 .theme-doc-toc-desktop::before { content: 'Trong trang này'; font-weight: 600; display: block; margin: 0 0 .7rem 1rem }
 html[lang=en] .theme-doc-toc-desktop::before { content: 'On this page' }
