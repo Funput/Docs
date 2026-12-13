@@ -1,0 +1,48 @@
+.box[data-tone] {
+  --tone: #7b8178;
+  padding: 1.15rem 1.3rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--line));
+  background: color-mix(in srgb, var(--tone) 8%, var(--surface));
+  margin: 1.25rem 0;
+  box-shadow: none;
+  color: var(--ink);
+  --ifm-alert-foreground-color: var(--ink);
+  --ifm-alert-background-color: transparent;
+}
+.box[data-tone='info'] {
+  --tone: #3886d7;
+}
+.box[data-tone='tip'] {
+  --tone: #6c984b;
+}
+.box[data-tone='warning'] {
+  --tone: #d39113;
+}
+.box[data-tone='danger'] {
+  --tone: #de533b;
+}
+:global(html[data-theme='dark']) .box[data-tone] {
+  background: color-mix(in srgb, var(--tone) 14%, var(--surface));
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.heading svg {
+  flex: none;
+  color: color-mix(in srgb, var(--tone) 65%, var(--ink));
+}
+.content:not(:empty) {
+  margin-top: 0.65rem;
+}
+.content > :last-child {
+  margin-bottom: 0;
+}
+.box .content a {
+  color: var(--link);
+}

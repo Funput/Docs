@@ -184,22 +184,6 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
 .markdown table td { border-top: 1px solid var(--line) }
 .markdown table td:first-child { min-width: 8rem }
 .markdown table code { white-space: normal }
-.markdown .alert {
-  color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--paper));
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--tone) 7%, var(--surface));
-  padding: 1.2rem 1.35rem;
-  box-shadow: none;
-  --tone: #5991c2;
-  --ifm-alert-foreground-color: var(--ink);
-}
-.markdown .alert--danger { --tone: #dc5436 }
-.markdown .alert--warning { --tone: #cd960f }
-.markdown .alert--success { --tone: #62904c }
-.markdown [class*="admonitionHeading"] { text-transform: none; font-size: 1rem; line-height: 1.55 }
-.theme-code-block { border: 1px solid var(--line); box-shadow: none; border-radius: 12px }
-.tabs__item { padding: .65rem 1rem; font-size: .9rem }
 .pagination-nav__link { background: var(--surface); border-color: var(--line); padding: 1.15rem }
 .pagination-nav__label { font-weight: 600 }
 .pagination-nav__link--prev .pagination-nav__label::before { content: '← ' }

@@ -48,6 +48,9 @@ importers:
       '@docusaurus/module-type-aliases':
         specifier: 3.10.1
         version: 3.10.1(@swc/core@1.15.43)(@swc/html@1.15.43)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.15))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.32.0)(postcss@8.5.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(supports-color@8.1.1)
+      '@docusaurus/theme-common':
+        specifier: 3.10.1
+        version: 3.10.1(202aa99b5a1a5e4ad62705ee84e30ab9)
       '@docusaurus/tsconfig':
         specifier: 3.10.1
         version: 3.10.1
