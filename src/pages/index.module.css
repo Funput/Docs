@@ -1,25 +1,404 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
+.home {
+  width: min(1120px, 92%);
+  margin: 0 auto 5rem;
+}
+.hero {
   text-align: center;
   position: relative;
-  overflow: hidden;
+  padding: 78px 0 76px;
+  isolation: isolate;
 }
-
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+.kicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--link);
+  font-weight: 700;
+}
+.kicker::before,
+.kicker::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+.hero h1 {
+  margin: 14px 0;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.hero h1 span {
+  color: var(--accent);
+}
+.hero p {
+  color: var(--muted);
+  margin-bottom: 30px;
+  text-wrap: balance;
+  font-size: 1.06rem;
+}
+.keys {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.keys span,
+.art b {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 1.9em;
+  aspect-ratio: 1;
+  border-radius: 0.48em;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font:
+    700 30px 'Be Vietnam Pro',
+    sans-serif;
+  background: var(--surface);
+  box-shadow:
+    0 5px 0 var(--line),
+    0 9px 10px #24251f12;
+}
+.keys span {
+  animation: drift 5s ease-in-out infinite alternate;
+}
+.keys span:nth-child(even) {
+  animation-delay: -3s;
+  background: var(--sage);
+}
+.keys span:nth-child(1) {
+  left: 7%;
+  top: 18%;
+  rotate: -15deg;
+}
+.keys span:nth-child(2) {
+  left: 0;
+  top: 45%;
+  rotate: 9deg;
+  font-size: 23px;
+}
+.keys span:nth-child(3) {
+  left: 10%;
+  bottom: 18%;
+  rotate: -8deg;
+  color: var(--link);
+  background: var(--wash);
+}
+.keys span:nth-child(4) {
+  right: 13%;
+  top: 12%;
+  rotate: 12deg;
+  font-size: 22px;
+}
+.keys span:nth-child(5) {
+  right: 1%;
+  top: 29%;
+  rotate: 17deg;
+  color: var(--link);
+  background: var(--wash);
+}
+.keys span:nth-child(6) {
+  right: 9%;
+  top: 56%;
+  rotate: -11deg;
+}
+.keys span:nth-child(7) {
+  right: 0;
+  bottom: 13%;
+  rotate: 8deg;
+  font-size: 23px;
+}
+@keyframes drift {
+  to {
+    translate: 0 -6px;
   }
 }
-
-.buttons {
+.search,
+.tag {
+  font: inherit;
+  cursor: pointer;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  transition: border-color 0.18s;
+}
+.search {
   display: flex;
   align-items: center;
+  gap: 14px;
+  width: min(100%, 640px);
+  margin: auto;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow:
+    0 4px 0 var(--line),
+    0 12px 30px #24251f08;
+}
+.search kbd {
+  margin-left: auto;
+  padding: 2px 9px;
+  font-size: 0.84rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.tags {
+  display: flex;
   justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.tag {
+  font-size: 0.82rem;
+  border-radius: 24px;
+  padding: 4px 14px;
+  background: transparent;
+}
+.search:hover,
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--link);
+}
+.home h2,
+.home h3 {
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+.home h2 {
+  font:
+    800 clamp(1.45rem, 2.3vw, 1.85rem)/1.35 'Plus Jakarta Sans',
+    'Be Vietnam Pro',
+    sans-serif;
+}
+.heading,
+.heading a,
+.support,
+.support a,
+.guide,
+.art,
+.terminal {
+  display: flex;
+  align-items: center;
+}
+.heading {
+  justify-content: space-between;
+  gap: 1rem;
   flex-wrap: wrap;
-  gap: 0.75rem;
+}
+.heading a,
+.support a {
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.home section + section {
+  margin-top: 64px;
+}
+.guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.guide {
+  padding: 22px;
+  gap: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.18s;
+}
+.guide:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.guide h3 {
+  font-size: 1.15rem;
+}
+.guide p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0;
+  line-height: 1.6;
+}
+.guide > svg {
+  margin-left: auto;
+  flex: none;
+}
+.art {
+  flex: 0 0 138px;
+  height: 96px;
+  border-radius: 12px;
+  justify-content: center;
+  background: var(--sage);
+  position: relative;
+  gap: 3px;
+}
+.art b {
+  position: relative;
+  font-size: 16px;
+  rotate: -7deg;
+}
+.art b:last-child {
+  translate: 0 -8px;
+  rotate: 7deg;
+  color: var(--link);
+}
+.guide:nth-child(2) .art {
+  background: var(--wash);
+}
+.guide:nth-child(3) .art {
+  background: var(--paper);
+}
+.art svg + svg {
+  position: absolute;
+  left: 54%;
+  top: 48%;
+  color: var(--link);
+  fill: var(--surface);
+}
+.terminal {
+  width: 80%;
+  border-radius: 8px;
+  padding: 14px 6px;
+  gap: 5px;
+  background: #24251f;
+  color: #fff;
+  font: 12px monospace;
+  border-top: 10px solid #57594f;
+}
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+}
+.faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--link);
+}
+.faq details[open] summary::after {
+  content: '−';
+}
+.support {
+  padding: 32px;
+  background: var(--sage);
+  border-radius: 20px;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.support h2 {
+  margin-right: auto;
+}
+.support a {
+  color: var(--ink);
+}
+@media (max-width: 1050px) {
+  .keys span:nth-child(3),
+  .keys span:nth-child(6) {
+    display: none;
+  }
+  .guide {
+    padding: 16px;
+    gap: 14px;
+  }
+  .art {
+    flex-basis: 112px;
+  }
+}
+@media (max-width: 900px) {
+  .keys {
+    display: none;
+  }
+  .guide {
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  .art {
+    flex-basis: 100%;
+  }
+  .guide > svg {
+    display: none;
+  }
+  .terminal {
+    max-width: 120px;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    padding: 46px 0 52px;
+  }
+  .hero p {
+    font-size: 0.94rem;
+  }
+  .search {
+    padding: 16px;
+    font-size: 0.95rem;
+  }
+  .search kbd {
+    display: none;
+  }
+  .tags {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    padding: 4px 10px;
+  }
+  .home section + section {
+    margin-top: 42px;
+  }
+  .guides,
+  .faq {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    gap: 0.4rem;
+  }
+  .heading a {
+    font-size: 0.8rem;
+  }
+  .guide {
+    flex-wrap: nowrap;
+  }
+  .art {
+    flex-basis: 105px;
+    height: 82px;
+  }
+  .art b {
+    font-size: 13px;
+  }
+  .terminal {
+    font-size: 10px;
+    width: 92%;
+  }
+  .guide h3 {
+    font-size: 1.04rem;
+  }
+  .support {
+    padding: 22px;
+    gap: 14px;
+  }
+  .support h2 {
+    width: calc(100% - 46px);
+  }
 }

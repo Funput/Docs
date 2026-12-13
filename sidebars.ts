@@ -42,6 +42,8 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'input-methods/vietnamese',
+    'input-methods/advanced-telex',
+    'troubleshooting',
   ],
 
   // Funput Term (the terminal wrapper) — its own section/menu.

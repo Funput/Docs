@@ -2,6 +2,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {Search, X, ArrowUpRight} from 'lucide-react';
+import {useLocation} from '@docusaurus/router';
+import SearchTrigger, {
+  SearchContext,
+} from '@site/src/components/Help/SearchTrigger';
 import Link from '@docusaurus/Link';
 
 // EasyOps document fields. Search the original strings to support Vietnamese
@@ -34,6 +38,21 @@ function sections(groups: {documents: Entry[]}[]) {
 export default function SearchBar() {
   const vi = useDocusaurusContext().i18n.currentLocale === 'vi';
   const label = vi ? 'Tìm kiếm tài liệu' : 'Search docs';
+  const home = useBaseUrl('/');
+  const {pathname} = useLocation();
+  if (pathname.replace(/\/$/, '') === home.replace(/\/$/, '')) return null;
+  return (
+    <SearchTrigger className="guide-search">
+      <Search size={17} />
+      <span>{label}</span>
+      <kbd>⌘ K</kbd>
+    </SearchTrigger>
+  );
+}
+
+export function SearchProvider({children}: {children: React.ReactNode}) {
+  const vi = useDocusaurusContext().i18n.currentLocale === 'vi';
+  const label = vi ? 'Tìm kiếm tài liệu' : 'Search docs';
   const endpoint = useBaseUrl('/search-index.json');
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -48,6 +67,12 @@ export default function SearchBar() {
       input.current?.focus();
       if (!items) {
         setFailed(false);
+        if (process.env.NODE_ENV === 'development') {
+          import('./preview')
+            .then(({preview}) => setItems(sections([{documents: preview(vi)}])))
+            .catch(() => setFailed(true));
+          return;
+        }
         fetch(endpoint)
           .then((r) => r.json())
           .then(sections)
@@ -55,7 +80,7 @@ export default function SearchBar() {
           .catch(() => setFailed(true));
       }
     },
-    [items, endpoint],
+    [items, endpoint, vi],
   );
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
@@ -84,12 +109,8 @@ export default function SearchBar() {
     .sort((a, b) => score(b) - score(a))
     .slice(0, 10);
   return (
-    <>
-      <button className="guide-search" aria-keyshortcuts="Meta+k Control+k" aria-label={label} onClick={() => show()}>
-        <Search size={17} />
-        <span>{label}</span>
-        <kbd>⌘ K</kbd>
-      </button>
+    <SearchContext.Provider value={show}>
+      {children}
       <dialog
         className="guide-dialog"
         aria-label={label}
@@ -165,6 +186,6 @@ export default function SearchBar() {
             ))}
         </div>
       </dialog>
-    </>
+    </SearchContext.Provider>
   );
 }

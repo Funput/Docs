@@ -125,13 +125,14 @@ h1, .navbar__title { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-seri
 .menu__list-item-collapsible { border-radius: 10px }
 .menu__link[href$="/intro"] { --symbol: url('/img/platform/book.svg') }
 .menu__link[href$="/install/"] { --symbol: url('/img/platform/download.svg') }
-.menu__link[href$="/vietnamese"] { --symbol: url('/img/platform/keyboard.svg') }
+.menu__link:is([href$="/vietnamese"],[href$="/advanced-telex"]) { --symbol: url('/img/platform/keyboard.svg') }
+.menu__link[href$="/troubleshooting"] { --symbol: url('/img/platform/book.svg') }
 .menu__link[href$="/ios"] { --symbol: url('/img/platform/ios.svg') }
 .menu__link[href$="/macos"] { --symbol: url('/img/platform/apple.svg') }
 .menu__link[href$="/android"] { --symbol: url('/img/platform/android.svg') }
 .menu__link[href$="/windows"] { --symbol: url('/img/platform/windows.svg') }
 .menu__link:is([href$="/linux/"],[href$="/linux"]) { --symbol: url('/img/platform/linux.svg') }
-.menu__link:is([href$="/intro"],[href$="/install/"],[href$="/vietnamese"],[href$="/ios"],[href$="/macos"],[href$="/android"],[href$="/windows"],[href$="/linux/"],[href$="/linux"])::before {
+.menu__link:is([href$="/advanced-telex"],[href$="/troubleshooting"],[href$="/intro"],[href$="/install/"],[href$="/vietnamese"],[href$="/ios"],[href$="/macos"],[href$="/android"],[href$="/windows"],[href$="/linux/"],[href$="/linux"])::before {
   content: '';
   flex: 0 0 18px;
   height: 18px;
@@ -205,10 +206,6 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
 .pagination-nav__link--next .pagination-nav__label::after { content: ' →' }
 .footer { border-top: 1px solid var(--line); font-size: .9rem }
 .footer__title { font-size: .9rem }
-
-.hero--primary { background: var(--sage); color: var(--ink) }
-.hero--primary .button { background: var(--ink); color: var(--paper); border-color: var(--ink) }
-.hero--primary .button--outline { background: transparent; color: var(--ink) }
 
 @media (min-width: 997px) {
   .guide-search { position: absolute; left: 47%; top: 50%; transform: translate(-50%,-50%); width: clamp(240px,25vw,380px) }
