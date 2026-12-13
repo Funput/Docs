@@ -255,3 +255,24 @@
     font-size: 0.85rem;
   }
 }
+
+/* Stack the example when enlarged text leaves too little space for five keys. */
+@container (max-width: 16em) {
+  .example {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.45em;
+  }
+  .sequence {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0.16em;
+  }
+  .sequence .key {
+    min-width: 1.25em;
+    padding-inline: 0.14em;
+    text-align: center;
+  }
+  .example strong {
+    justify-self: start;
+  }
+}

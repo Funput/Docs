@@ -2,6 +2,7 @@ import React, {useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useMenuFocus from './useMenuFocus';
 import useTermDocs from '../useTermDocs';
 import {useColorMode, useHistorySelector} from '@docusaurus/theme-common';
 import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
@@ -80,6 +81,7 @@ function LanguageMenu({
 }
 
 export default function NavbarContent() {
+  useMenuFocus();
   const {i18n, siteConfig} = useDocusaurusContext();
   const vi = i18n.currentLocale === 'vi';
   const {githubUrl} = siteConfig.customFields as Record<
@@ -131,7 +133,7 @@ export default function NavbarContent() {
           <GitHubIcon />
         </a>
         <LanguageMenu
-          name={vi ? 'Ngôn ngữ, Tiếng Việt' : 'Language, English'}
+          name={vi ? 'VI · Tiếng Việt' : 'EN · English'}
           label={
             <>
               <Globe size={17} aria-hidden />

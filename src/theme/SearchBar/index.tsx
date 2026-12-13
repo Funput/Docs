@@ -95,7 +95,7 @@ export function SearchProvider({children}: {children: React.ReactNode}) {
       setActive(undefined);
       setQuery(initial);
       if (list.current) list.current.scrollTop = 0;
-      dialog.current?.showModal();
+      if (!dialog.current?.open) dialog.current?.showModal();
       input.current?.focus();
       if (!items) {
         setFailed(false);
@@ -116,7 +116,12 @@ export function SearchProvider({children}: {children: React.ReactNode}) {
   );
   useEffect(() => {
     function shortcut(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (
+        !e.isComposing &&
+        !document.querySelector('dialog[open]') &&
+        (e.metaKey || e.ctrlKey) &&
+        e.key.toLowerCase() === 'k'
+      ) {
         e.preventDefault();
         show();
       }
@@ -282,7 +287,8 @@ export function SearchProvider({children}: {children: React.ReactNode}) {
             <button
               type="button"
               className={styles.close}
-              aria-label={vi ? 'Đóng' : 'Close'}
+              aria-keyshortcuts="Escape"
+              title={vi ? 'Đóng' : 'Close'}
               onClick={() => dialog.current?.close()}
             >
               <kbd>Esc</kbd>

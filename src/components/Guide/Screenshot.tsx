@@ -12,6 +12,31 @@ type Shot = {
 type Images = {images: Shot[]};
 const origin = {x: 0, y: 0};
 
+// Keep the original PNG for the zoomable viewer and as a fallback.
+function Preview({src, alt}: Shot) {
+  if (
+    !/^\/img\/(ios\/step[123]|ios\/step4-[12]|android\/(keyboard|settings|typing)|funput-(vni|telex))\.png$/.test(
+      src,
+    )
+  ) {
+    return <img src={src} alt={alt} loading="lazy" />;
+  }
+  return (
+    <picture>
+      <source type="image/webp" srcSet={src.replace(/\.png$/, '.webp')} />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        fetchPriority="low"
+        decoding="async"
+        width={src.includes('/android/') ? 606 : 622}
+        height={1350}
+      />
+    </picture>
+  );
+}
+
 function Lightbox({
   images,
   start,
@@ -220,7 +245,7 @@ export function Gallery({images}: Images) {
                   {variant === 'macos' ? '● ● ●' : '−　□　×'}
                 </span>
               )}
-              <img src={src} alt={alt} loading="lazy" />
+              <Preview src={src} alt={alt} />
               <ZoomIn aria-hidden />
             </button>
             {caption && <figcaption>{caption}</figcaption>}

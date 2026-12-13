@@ -31,6 +31,14 @@
   height: auto;
   max-height: 540px;
 }
+/* Reserve the preview's aspect ratio before lazy images are decoded. */
+.frame picture img {
+  width: 248.8px;
+  max-width: 100%;
+}
+.frame[data-frame='android'] picture img {
+  width: 242.4px;
+}
 .frame:is([data-frame='iphone'], [data-frame='android']) {
   padding: 6px;
   background: #23252b;

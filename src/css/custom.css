@@ -1,8 +1,4 @@
-@import '@fontsource/be-vietnam-pro/400.css';
-@import '@fontsource/be-vietnam-pro/500.css';
-@import '@fontsource/be-vietnam-pro/600.css';
-@import '@fontsource/be-vietnam-pro/700.css';
-@import '@fontsource/plus-jakarta-sans/800.css';
+@import './fonts.css';
 
 :root {
   --paper: #f7f5ef;
@@ -206,7 +202,7 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
   .pagination-nav__link--next { grid-column: 1 }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: 0s !important }
 }
 .practice-link {
   display: inline-flex;
@@ -215,4 +211,22 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
   margin-bottom: 1rem;
   border-radius: 12px;
   font-weight: 600;
+}
+
+/* Keep keyboard targets clear of the sticky header. */
+:focus-visible { scroll-margin-block: calc(var(--ifm-navbar-height) + 8px) 16px }
+.theme-doc-markdown :is(h1,h2,h3), .pagination-nav__label { text-wrap: balance; overflow-wrap: anywhere }
+.theme-doc-markdown :is(summary,figcaption,p) { text-wrap: pretty }
+.theme-doc-markdown table:focus-visible { outline-offset: -2px }
+@media (max-width: 640px) {
+  .pagination-nav__link { padding: .9rem 1rem }
+  .theme-doc-markdown table { scrollbar-width: thin; overscroll-behavior-inline: contain }
+  .theme-doc-markdown pre { tab-size: 2 }
+}
+
+/* Make the drawer focusable as soon as it opens. */
+.navbar-sidebar--show .navbar-sidebar { transition-property: transform, opacity }
+@media (max-width: 480px) {
+  .theme-doc-markdown { overflow-wrap: anywhere }
+  .theme-doc-markdown :is(ul,ol):not([class]) { padding-inline-start: min(1.5rem, 24px) }
 }

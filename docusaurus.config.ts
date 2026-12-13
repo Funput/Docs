@@ -10,7 +10,7 @@ const DOCS_EDIT_BASE = 'https://github.com/Funput/Docs/edit/main/';
 const config: Config = {
   title: 'Funput',
   tagline: 'Bộ gõ tiếng Việt cho iOS, Android, macOS, Windows và Linux',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/logo.svg',
 
   future: {
     v4: true,
@@ -93,6 +93,7 @@ const config: Config = {
           editUrl: DOCS_EDIT_BASE,
         },
         blog: false,
+        sitemap: {ignorePatterns: ['/search', '/en/search', '/search/', '/en/search/']},
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -101,19 +102,6 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/funput-social-card.png',
-    metadata: [
-      {
-        name: 'description',
-        content:
-          'Tài liệu Funput — bộ gõ tiếng Việt mã nguồn mở, nhẹ và tập trung vào quyền riêng tư. Gõ Telex hoặc VNI trên iOS, Android, macOS, Windows và Linux.',
-      },
-      {
-        name: 'keywords',
-        content:
-          'Funput, bộ gõ tiếng Việt, bàn phím tiếng Việt, Telex, VNI, iOS, Android, macOS, Windows, Linux, input method',
-      },
-    ],
     colorMode: {
       defaultMode: 'light',
       respectPrefersColorScheme: true,

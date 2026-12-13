@@ -473,6 +473,7 @@ function PracticeInput({
       />
       <div
         id="practice-hint"
+        aria-atomic="true"
         role="status"
         className={s.tip}
         data-error={!!error}
@@ -489,6 +490,12 @@ function PracticeInput({
             'Sai phím. Nhấn Backspace rồi thử lại.'
           ) : (
             'Wrong key. Press Backspace and try again.'
+          )
+        ) : pos > 0 ? (
+          vi ? (
+            `Đúng rồi. Gõ tiếp phím ${steps[pos].key === ' ' ? 'cách' : steps[pos].key}.`
+          ) : (
+            `Correct. Next key: ${steps[pos].key === ' ' ? 'Space' : steps[pos].key}.`
           )
         ) : vi ? (
           'Dùng bàn phím tiếng Anh hoặc chạm các phím bên dưới.'
