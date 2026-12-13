@@ -343,7 +343,11 @@ function VirtualKeyboard({method, active, press}: KeyboardProps) {
                 data-key={key}
                 aria-label={space ? (vi ? 'Dấu cách' : 'Space') : value}
                 data-special={special.includes(key)}
-                data-active={active.toLowerCase() === key.toLowerCase()}
+                data-active={
+                  key === 'Shift'
+                    ? !shift && /^[A-Z]$/.test(active)
+                    : active.toLowerCase() === key.toLowerCase()
+                }
                 aria-pressed={key === 'Shift' ? shift : undefined}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
@@ -400,6 +404,10 @@ function PracticeInput({
   const pos = typed.length;
   const finished = pos === steps.length;
   const result = steps[pos - 1]?.text ?? '';
+  useEffect(() => {
+    const field = input.current;
+    if (field) field.scrollLeft = field.scrollWidth;
+  }, [typed, error]);
   function press(key: string) {
     onPractice();
     if (key === 'Backspace') {
@@ -436,6 +444,7 @@ function PracticeInput({
         <input
           id="practice-input"
           aria-describedby="practice-hint"
+          aria-invalid={!!error}
           value={typed + error}
           readOnly
           inputMode="none"
@@ -500,7 +509,7 @@ function PracticeInput({
       {visible && (
         <VirtualKeyboard
           method={lesson.method}
-          active={error ? 'Backspace' : demoKey || steps[pos]?.key || ''}
+          active={demoKey || (error ? 'Backspace' : steps[pos]?.key || '')}
           press={press}
         />
       )}

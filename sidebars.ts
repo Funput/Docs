@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
   // remain easy to scan without flattening the main navigation.
   tutorialSidebar: [
     'intro',
+    'playground',
     {
       type: 'category',
       label: 'Tổng quan cài đặt',

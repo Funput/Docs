@@ -1,6 +1,11 @@
 // EasyOps only generates its full-text index during a production build.
 export function preview(vi: boolean) {
   const pages = [
+    [
+      'playground',
+      'Luyện gõ tiếng Việt · Telex, VNI và Telex nâng cao',
+      'Typing practice · Telex, VNI and Advanced Telex',
+    ],
     ['intro', 'Bắt đầu', 'Getting started'],
     ['install/', 'Tổng quan cài đặt', 'Installation overview'],
     [

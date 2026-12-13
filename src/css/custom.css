@@ -125,14 +125,14 @@ h1, .navbar__title { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-seri
 .menu__list-item-collapsible { border-radius: 10px }
 .menu__link[href$="/intro"] { --symbol: url('/img/platform/book.svg') }
 .menu__link[href$="/install/"] { --symbol: url('/img/platform/download.svg') }
-.menu__link:is([href$="/vietnamese"],[href$="/advanced-telex"]) { --symbol: url('/img/platform/keyboard.svg') }
+.menu__link:is([href$="/playground"],[href$="/vietnamese"],[href$="/advanced-telex"]) { --symbol: url('/img/platform/keyboard.svg') }
 .menu__link[href$="/troubleshooting"] { --symbol: url('/img/platform/book.svg') }
 .menu__link[href$="/ios"] { --symbol: url('/img/platform/ios.svg') }
 .menu__link[href$="/macos"] { --symbol: url('/img/platform/apple.svg') }
 .menu__link[href$="/android"] { --symbol: url('/img/platform/android.svg') }
 .menu__link[href$="/windows"] { --symbol: url('/img/platform/windows.svg') }
 .menu__link:is([href$="/linux/"],[href$="/linux"]) { --symbol: url('/img/platform/linux.svg') }
-.menu__link:is([href$="/advanced-telex"],[href$="/troubleshooting"],[href$="/intro"],[href$="/install/"],[href$="/vietnamese"],[href$="/ios"],[href$="/macos"],[href$="/android"],[href$="/windows"],[href$="/linux/"],[href$="/linux"])::before {
+.menu__link:is([href$="/playground"],[href$="/advanced-telex"],[href$="/troubleshooting"],[href$="/intro"],[href$="/install/"],[href$="/vietnamese"],[href$="/ios"],[href$="/macos"],[href$="/android"],[href$="/windows"],[href$="/linux/"],[href$="/linux"])::before {
   content: '';
   flex: 0 0 18px;
   height: 18px;
@@ -224,7 +224,14 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
   .navbar__item { padding-inline: .3rem }
 }
 @media (max-width: 996px) {
-  .guide-search :is(span,kbd) { display: none }
+  .guide-search kbd { display: none }
+  .guide-search span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   .guide-search { padding: .72rem }
   .theme-doc-markdown { font-size: 1rem }
   .navbar__brand { border: none }
@@ -239,4 +246,12 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important }
+}
+.practice-link {
+  display: inline-flex;
+  background: var(--wash);
+  padding: .55rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  font-weight: 600;
 }

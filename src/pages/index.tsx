@@ -11,6 +11,7 @@ import {
   LifeBuoy,
   Terminal,
 } from 'lucide-react';
+import Invitation from '../components/Practice/Invitation';
 import PlatformGrid from '../components/Help/PlatformGrid';
 import SearchTrigger from '../components/Help/SearchTrigger';
 import {FAQ} from '../components/Guide';
@@ -269,6 +270,7 @@ export default function Home() {
           </div>
           <PlatformGrid />
         </section>
+        <Invitation />
         <Guides />
         <HelpFAQ />
         <SupportBanner />
