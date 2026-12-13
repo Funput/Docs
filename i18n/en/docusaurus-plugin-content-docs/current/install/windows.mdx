@@ -3,6 +3,8 @@ title: Windows
 sidebar_position: 3
 ---
 
+import {Tabs, TabItem, SettingsPath} from '@site/src/components/Guide';
+
 # Install on Windows
 
 Funput is available on **[Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)**. Install it for free, open it from Start, and receive updates through the Store. It runs in the **system tray** for Vietnamese typing, with no Input Source to add as on macOS or Linux.
@@ -25,9 +27,15 @@ The **Mica** backdrop is Windows 11 only. On Windows 10 the Settings window is d
 
 ## Download
 
+<Tabs label="Download" queryString="method" defaultValue="store">
+<TabItem value="store" label="Microsoft Store" icon="store">
+
 ### Microsoft Store (recommended)
 
 Open **[Funput on Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)** and choose **Get** or **Install**. If your browser asks to open the Microsoft Store app, continue there to finish installing.
+
+</TabItem>
+<TabItem value="portable" label="Portable" icon="portable">
 
 ### Portable build
 
@@ -46,7 +54,13 @@ Get-FileHash .\Funput-*.exe -Algorithm SHA256
 
 Compare the output with the contents of the `.sha256` file on the release page.
 
+</TabItem>
+</Tabs>
+
 ## Install / first run
+
+<Tabs label="Install" queryString="method" defaultValue="store">
+<TabItem value="store" label="Microsoft Store" icon="store">
 
 ### Install from Microsoft Store
 
@@ -55,7 +69,10 @@ Compare the output with the contents of the `.sha256` file on the release page.
 3. Follow onboarding to pick an input method. The Funput icon appears in the system tray.
 4. Choose Telex, Telex+ or VNI and try typing in Notepad.
 
-Quit any running portable build or other Vietnamese input method before opening the new build. To keep settings when switching builds, use **Settings → Data → Export configuration**, then import it in the new build.
+Quit any running portable build or other Vietnamese input method before opening the new build. To keep settings when switching builds, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} />, then import it in the new build.
+
+</TabItem>
+<TabItem value="portable" label="Portable" icon="portable">
 
 ### Run the portable build
 
@@ -86,6 +103,9 @@ The portable build downloaded from GitHub may show a **SmartScreen** warning the
 2. Click **Run anyway**
 
 :::
+
+</TabItem>
+</Tabs>
 
 ## Getting started
 
@@ -163,7 +183,7 @@ In the **portable build**, configuration lives next to `Funput.exe` so the whole
 Putting the app in `C:\Program Files\Funput\` lands you in case 3, because that folder needs admin rights to write. Putting it in `%LOCALAPPDATA%\Programs\Funput\` keeps settings alongside the app.
 :::
 
-For the **Microsoft Store build**, Windows manages the install directory. Do not move or modify files in `WindowsApps`; use **Settings → Data** to export and import configuration.
+For the **Microsoft Store build**, Windows manages the install directory. Do not move or modify files in `WindowsApps`; use <SettingsPath inline items={["Settings", "Data"]} /> to export and import configuration.
 
 ## Known limitations
 
@@ -183,7 +203,7 @@ Task Manager, Registry Editor, some installers and admin tools run at a higher p
 
 ### Microsoft Store build
 
-Open Microsoft Store and check for Funput updates in its app management / Library section. The Store manages updates for this build; **Settings → About** displays **Cập nhật qua Microsoft Store** (Update through Microsoft Store), without GitHub download actions.
+Open Microsoft Store and check for Funput updates in its app management / Library section. The Store manages updates for this build; <SettingsPath inline items={["Settings", "About"]} /> displays **Cập nhật qua Microsoft Store** (Update through Microsoft Store), without GitHub download actions.
 
 The update methods below apply to the **portable build**.
 
@@ -192,7 +212,7 @@ The update methods below apply to the **portable build**.
 | Where | Action |
 | ----- | ------ |
 | **System tray** | Right-click the Funput icon → **Check for updates…** |
-| **Settings** | **Settings → About → Check for updates…** |
+| **Settings** | <SettingsPath inline items={["Settings", "About", "Check for updates…"]} /> |
 
 When a newer version exists:
 
@@ -216,7 +236,7 @@ Funput **never checks for updates in the background** — you have to choose **C
 
 ### Microsoft Store build
 
-Quit Funput from the tray. Open **Settings → Apps**, find **Funput** in the installed apps list and choose **Uninstall**. Export your configuration from **Settings → Data** first if you want to keep it.
+Quit Funput from the tray. Open <SettingsPath inline items={["Settings", "Apps"]} />, find **Funput** in the installed apps list and choose **Uninstall**. Export your configuration from <SettingsPath inline items={["Settings", "Data"]} /> first if you want to keep it.
 
 ### Portable build
 
@@ -235,7 +255,7 @@ Remove-Item -Recurse "$env:APPDATA\Funput" -ErrorAction SilentlyContinue
 ```
 
 :::caution
-Deleting the app folder also deletes the `settings.json` inside it. To keep your configuration, go to **Settings → Data → Export configuration** before uninstalling.
+Deleting the app folder also deletes the `settings.json` inside it. To keep your configuration, go to <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> before uninstalling.
 :::
 
 ## Troubleshooting
@@ -254,11 +274,11 @@ That is expected. Funput renamed it to `Funput.exe` in the same folder — see [
 
 ### VNI typing produces no tone marks
 
-VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method in the Control Center or **Settings → Typing**.
+VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method in the Control Center or <SettingsPath inline items={["Settings", "Typing"]} />.
 
 ### Funput does not start with Windows
 
-Enable **Launch at login** in **Settings → Overview**. For the Store build, also check **Settings → Apps → Startup** if Windows disabled startup. For the portable build, if you moved `Funput.exe` to a different folder, toggle the option off and on again so Funput records the new path.
+Enable **Launch at login** in <SettingsPath inline items={["Settings", "Overview"]} />. For the Store build, also check <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> if Windows disabled startup. For the portable build, if you moved `Funput.exe` to a different folder, toggle the option off and on again so Funput records the new path.
 
 ### The Funput icon is missing from the system tray
 

@@ -3,7 +3,7 @@ title: macOS
 sidebar_position: 2
 ---
 
-import {FAQ, Steps, Step, DownloadCard, Keycap} from '@site/src/components/Guide';
+import {FAQ, Steps, Step, DownloadCard, DownloadGrid, Keycap, Shortcut, SettingsPath} from '@site/src/components/Guide';
 
 # Cài đặt trên macOS
 
@@ -23,7 +23,7 @@ Trên **macOS 15 (Sequoia) trở xuống, Funput không chạy được** — h�
 
 Nguyên nhân là giao diện Funput dựng trên các API SwiftUI mới của macOS 26 (Liquid Glass), không phải ở phần xử lý gõ tiếng Việt.
 
-Kiểm tra phiên bản máy bạn: **Apple → About This Mac**.
+Kiểm tra phiên bản máy bạn: <SettingsPath inline items={["Apple", "About This Mac"]} />.
 
 :::
 
@@ -31,8 +31,10 @@ Kiểm tra phiên bản máy bạn: **Apple → About This Mac**.
 
 Mở GitHub Releases và chọn tệp phù hợp trong bản phát hành mới nhất.
 
-<DownloadCard file="Funput-*.pkg" href="https://github.com/Funput/Funput/releases">Khuyên dùng nếu có quyền quản trị. Cài một lần cho mọi tài khoản.</DownloadCard>
-<DownloadCard file="Funput-*.app.zip" href="https://github.com/Funput/Funput/releases">Giải nén và cài thủ công cho tài khoản của bạn, không cần quyền quản trị.</DownloadCard>
+<DownloadGrid>
+<DownloadCard recommended permission="Cần quyền quản trị" file="Funput-*.pkg" href="https://github.com/Funput/Funput/releases">Cài một lần cho mọi tài khoản.</DownloadCard>
+<DownloadCard permission="Không cần quyền quản trị" file="Funput-*.app.zip" href="https://github.com/Funput/Funput/releases">Giải nén và cài riêng cho tài khoản của bạn.</DownloadCard>
+</DownloadGrid>
 
 **Kiểm tra SHA-256** trước khi cài — so kết quả với file `.sha256` trên trang release:
 
@@ -84,7 +86,7 @@ Double-click file `Funput-*.app.zip` để giải nén — bạn sẽ có `Funpu
 
 Mở thư mục **Input Methods** trong thư mục người dùng:
 - Mở **Finder**
-- Nhấn <Keycap>Cmd + Shift + G</Keycap>
+- Nhấn <Shortcut keys={["⌘", "Shift", "G"]} />
 - Gõ `~/Library/Input Methods` rồi Enter
 - Nếu thư mục chưa tồn tại, tạo mới với tên `Input Methods`
 
@@ -124,7 +126,7 @@ Mở **System Settings** (Cài đặt Hệ thống)
 
 <Step>
 
-Vào **Keyboard** → **Input Sources** (Bàn phím → Nguồn nhập)
+Vào <SettingsPath inline items={["Keyboard", "Input Sources"]} /> (Bàn phím → Nguồn nhập)
 
 </Step>
 
@@ -148,11 +150,11 @@ Nhấn **Add** (Thêm)
 
 </Steps>
 
-Funput sẽ xuất hiện trên thanh menu. Dùng phím tắt chuyển bộ gõ của macOS (mặc định thường là <Keycap>⌃Space</Keycap> hoặc phím 🌐) để chọn Funput.
+Funput sẽ xuất hiện trên thanh menu. Dùng phím tắt chuyển bộ gõ của macOS (mặc định thường là <Shortcut keys={["⌃", "Space"]} /> hoặc phím 🌐) để chọn Funput.
 
 ## Bắt đầu gõ \{#start-typing\}
 
-Sau khi chọn Funput làm nguồn nhập, phím tắt bật/tắt tiếng Việt mặc định là **`⌃` + `\`** (Control + dấu gạch chéo ngược). Đổi được trong **Cài đặt → Phím tắt**.
+Sau khi chọn Funput làm nguồn nhập, phím tắt bật/tắt tiếng Việt mặc định là **`⌃` + `\`** (Control + dấu gạch chéo ngược). Đổi được trong <SettingsPath inline items={["Cài đặt", "Phím tắt"]} />.
 
 Thử gõ nhanh:
 
@@ -195,7 +197,7 @@ Bộ gõ nằm trong thư mục `Library/Input Methods`, mà **Spotlight không 
 
 App này không phải bộ gõ, nó chỉ mở thẳng cửa sổ **Cài đặt**. Nhờ vậy bạn gõ "Funput" trong Spotlight là vào được cài đặt như một ứng dụng bình thường.
 
-Ngoài ra, icon **VI** trên thanh menu cũng mở nhanh bảng điều khiển: bật/tắt tiếng Việt, đổi kiểu gõ, mở Cài đặt. Tắt icon này được trong **Cài đặt → Tổng quan → Hiện biểu tượng thanh menu**.
+Ngoài ra, icon **VI** trên thanh menu cũng mở nhanh bảng điều khiển: bật/tắt tiếng Việt, đổi kiểu gõ, mở Cài đặt. Tắt icon này được trong <SettingsPath inline items={["Cài đặt", "Tổng quan", "Hiện biểu tượng thanh menu"]} />.
 
 ## Cấu hình \{#configuration\}
 
@@ -222,7 +224,7 @@ macOS không dùng file cấu hình riêng — Funput lưu vào `UserDefaults` c
 | `app.funput.inputmethod.Funput` | Bộ gõ và mọi tuỳ chọn |
 | `app.funput.Funput` | App lối vào trong Applications |
 
-Muốn mang cấu hình sang máy khác, dùng **Cài đặt → Dữ liệu → Xuất cấu hình** thay vì chép file thủ công.
+Muốn mang cấu hình sang máy khác, dùng <SettingsPath inline items={["Cài đặt", "Dữ liệu", "Xuất cấu hình"]} /> thay vì chép file thủ công.
 
 ## Giới hạn đã biết \{#known-limitations\}
 
@@ -242,7 +244,7 @@ Muốn mang cấu hình sang máy khác, dùng **Cài đặt → Dữ liệu →
 
 ## Cập nhật \{#update\}
 
-Mở **Cài đặt → Kiểm tra cập nhật**. Funput đọc `appcast.xml` đã ký từ GitHub Releases, xác minh chữ ký **Ed25519**, rồi cài bản mới.
+Mở <SettingsPath inline items={["Cài đặt", "Kiểm tra cập nhật"]} />. Funput đọc `appcast.xml` đã ký từ GitHub Releases, xác minh chữ ký **Ed25519**, rồi cài bản mới.
 
 :::info
 Funput **không tự kiểm tra cập nhật nền** và cũng không hiện thông báo khi có bản mới — bạn cần chủ động bấm **Kiểm tra cập nhật**.
@@ -257,7 +259,7 @@ Nếu muốn cập nhật thủ công:
 
 macOS nhớ nguồn nhập độc lập với file trên đĩa, nên **thứ tự rất quan trọng**:
 
-1. Mở **System Settings → Keyboard → Input Sources**, chọn **Funput**, nhấn **−**.
+1. Mở <SettingsPath inline items={["System Settings", "Keyboard", "Input Sources"]} />, chọn **Funput**, nhấn **−**.
 2. Xoá các file của Funput (xem bên dưới).
 3. **Đăng xuất rồi đăng nhập lại**, hoặc khởi động lại máy, để macOS quên hẳn nguồn nhập.
 
@@ -308,7 +310,7 @@ Funput có thể đang ở chế độ tiếng Anh. Nhấn **`⌃` + `\`** để
 
 <FAQ id="vni-no-tones" question={"Gõ VNI mà không ra dấu"}>
 
-VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trên thanh menu hoặc trong **Cài đặt → Cách gõ**.
+VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trên thanh menu hoặc trong <SettingsPath inline items={["Cài đặt", "Cách gõ"]} />.
 
 </FAQ>
 

@@ -4,6 +4,8 @@ sidebar_position: 2
 description: Cách cài đặt và bật bàn phím Funput trên điện thoại hoặc máy tính bảng Android từ Google Play.
 ---
 
+import {Gallery, SettingsPath} from '@site/src/components/Guide';
+
 # Cài đặt Funput trên Android
 
 Funput là bàn phím tiếng Việt cho điện thoại và máy tính bảng Android, hỗ trợ hai kiểu gõ **VNI** và **Telex**. Sau khi cài ứng dụng, bạn cần bật Funput trong cài đặt bàn phím của Android trước khi gõ được trong Ghi chú, Tin nhắn và các ứng dụng khác.
@@ -29,7 +31,7 @@ Chạm **Bật Funput** trong ứng dụng, hoặc vào cài đặt bàn phím c
 
 Tên một số mục có thể khác nhẹ tùy hãng máy và phiên bản Android. Đường dẫn thường gặp:
 
-**Cài đặt → Hệ thống → Ngôn ngữ & nhập liệu → Bàn phím trên màn hình → Funput**
+<SettingsPath items={["Cài đặt", "Hệ thống", "Ngôn ngữ & nhập liệu", "Bàn phím trên màn hình", "Funput"]} />
 
 ## Bước 3: Chọn Funput khi gõ \{#step-3-select\}
 
@@ -39,40 +41,19 @@ Tên một số mục có thể khác nhẹ tùy hãng máy và phiên bản And
 4. Chọn **Funput** trong danh sách.
 5. Gõ thử một câu tiếng Việt.
 
-<div className="text--center">
-  <img
-    src="/img/android/keyboard.png"
-    alt="Bàn phím Funput theme sáng trên Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Bàn phím Funput trên Android.</em></p>
-</div>
-
-<div className="text--center">
-  <img
-    src="/img/android/settings.png"
-    alt="Bàn phím Funput theme tối trên Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Bàn phím Funput với giao diện tối.</em></p>
-</div>
-
-<div className="text--center">
-  <img
-    src="/img/android/typing.png"
-    alt="Gõ tiếng Việt bằng bàn phím Funput trên Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Gõ thử tiếng Việt để xác nhận Funput hoạt động.</em></p>
-</div>
+<Gallery images={[
+  {"src": "/img/android/keyboard.png", "alt": "Bàn phím Funput theme sáng trên Android", "caption": "Bàn phím Funput trên Android.", "variant": "android"},
+  {"src": "/img/android/settings.png", "alt": "Bàn phím Funput theme tối trên Android", "caption": "Bàn phím Funput với giao diện tối.", "variant": "android"},
+  {"src": "/img/android/typing.png", "alt": "Gõ tiếng Việt bằng bàn phím Funput trên Android", "caption": "Gõ thử tiếng Việt để xác nhận Funput hoạt động.", "variant": "android"}
+]} />
 
 Quay lại ứng dụng Funput. Khi bàn phím đã được chọn, thẻ thiết lập sẽ đổi thành **Funput đã sẵn sàng**.
 
 ## Chọn VNI hoặc Telex \{#choose-vni-or-telex\}
 
-Mở **Funput → Cài đặt → Bàn phím → Kiểu gõ**, sau đó chọn **VNI** hoặc **Telex**. Xem bảng phím và ví dụ tại [Hướng dẫn gõ tiếng Việt](../input-methods/vietnamese).
+Mở <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu gõ"]} />, sau đó chọn **VNI** hoặc **Telex**. Xem bảng phím và ví dụ tại [Hướng dẫn gõ tiếng Việt](../input-methods/vietnamese).
 
-VNI luôn cần hàng phím số để nhập dấu, nên Funput tự bật hàng số khi bạn chọn VNI. Với Telex, hàng số là tuỳ chọn — bật hay tắt trong **Cài đặt → Bàn phím → Hàng phím số**.
+VNI luôn cần hàng phím số để nhập dấu, nên Funput tự bật hàng số khi bạn chọn VNI. Với Telex, hàng số là tuỳ chọn — bật hay tắt trong <SettingsPath inline items={["Cài đặt", "Bàn phím", "Hàng phím số"]} />.
 
 ## Nếu chưa thấy Funput \{#troubleshooting\}
 

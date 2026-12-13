@@ -33,11 +33,14 @@ const config: Config = {
   },
 
   themes: [
-    ['@easyops-cn/docusaurus-search-local', {
-      indexBlog: false,
-      hashed: false,
-      searchBarShortcut: false,
-    }],
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        indexBlog: false,
+        hashed: false,
+        searchBarShortcut: false,
+      },
+    ],
   ],
 
   // Self-hosted Umami analytics for docs.funput.app.
@@ -66,18 +69,21 @@ const config: Config = {
     },
   },
 
-  plugins: process.env.NODE_ENV === 'development' ? [
-    () => ({
-      name: 'funput-guide-showcase',
-      contentLoaded({actions}) {
-        actions.addRoute({
-          path: '/component-showcase',
-          component: '@site/src/showcase/index.tsx',
-          exact: true,
-        });
-      },
-    }),
-  ] : [],
+  plugins:
+    process.env.NODE_ENV === 'development'
+      ? [
+          () => ({
+            name: 'funput-guide-showcase',
+            contentLoaded({actions}) {
+              actions.addRoute({
+                path: '/component-showcase',
+                component: '@site/src/showcase/index.tsx',
+                exact: true,
+              });
+            },
+          }),
+        ]
+      : [],
 
   presets: [
     [
@@ -225,9 +231,48 @@ const config: Config = {
       copyright: `<span>© ${new Date().getFullYear()} Funput</span><a href="${GITHUB_URL}/blob/main/LICENSE">Giấy phép MIT</a>`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
-      additionalLanguages: ["bash", "powershell"],
+      theme: {
+        ...prismThemes.github,
+        styles: [
+          ...prismThemes.github.styles,
+          {
+            types: ['comment', 'prolog', 'doctype', 'cdata'],
+            style: {color: '#5a6359'},
+          },
+          {types: ['function', 'deleted', 'tag'], style: {color: '#b32d3e'}},
+          {
+            types: [
+              'entity',
+              'url',
+              'symbol',
+              'number',
+              'boolean',
+              'variable',
+              'constant',
+              'property',
+              'regex',
+              'inserted',
+            ],
+            style: {color: '#116967'},
+          },
+          {
+            types: ['atrule', 'keyword', 'attr-name', 'selector'],
+            style: {color: '#235e9c'},
+          },
+          {types: ['string', 'attr-value'], style: {color: '#a9225f'}},
+        ],
+      },
+      darkTheme: {
+        ...prismThemes.dracula,
+        styles: [
+          ...prismThemes.dracula.styles,
+          {
+            types: ['comment', 'prolog', 'doctype', 'cdata'],
+            style: {color: '#acb6d4'},
+          },
+        ],
+      },
+      additionalLanguages: ['bash', 'powershell'],
     },
   } satisfies Preset.ThemeConfig,
 };

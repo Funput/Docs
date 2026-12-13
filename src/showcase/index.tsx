@@ -1,4 +1,6 @@
 import React, {type ReactNode} from 'react';
+import macos from './macos.png';
+import windows from './windows.png';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
@@ -51,7 +53,9 @@ function Demo({
 }) {
   const vi = useDocusaurusContext().i18n.currentLocale === 'vi';
   const imports = [
-    ...new Set(Array.from((source ?? '').matchAll(/<([A-Z]\w*)/g), (m) => m[1])),
+    ...new Set(
+      Array.from((source ?? '').matchAll(/<([A-Z]\w*)/g), (m) => m[1]),
+    ),
   ];
   const snippet =
     name === 'Playground'
@@ -81,6 +85,24 @@ export default function Showcase() {
   const choose = vi
     ? 'Chọn Funput trong danh sách bàn phím.'
     : 'Select Funput from the keyboard list.';
+  const examples = vi
+    ? [
+        ['Ghi chú', 'Tên các mục có thể thay đổi theo ngôn ngữ hệ thống.'],
+        ['Thông tin', 'Funput hỗ trợ cả Telex và VNI.'],
+        ['Mẹo', 'Nhấn giữ biểu tượng quả địa cầu để đổi bàn phím.'],
+        ['Lưu ý', 'Thoát bộ gõ đang chạy trước khi chuyển sang bản portable.'],
+        ['Cảnh báo', 'Hãy xuất cấu hình trước khi xóa dữ liệu ứng dụng.'],
+      ]
+    : [
+        ['Note', 'Menu labels may vary by system language.'],
+        ['Information', 'Funput supports both Telex and VNI.'],
+        ['Tip', 'Hold the globe icon to switch keyboards.'],
+        [
+          'Caution',
+          'Quit your current input method before switching to the portable build.',
+        ],
+        ['Warning', 'Export your configuration before clearing app data.'],
+      ];
   const images = ['keyboard', 'settings', 'typing'].map((name, i) => ({
     src: '/img/android/' + name + '.png',
     alt: (vi
@@ -164,12 +186,21 @@ export default function Showcase() {
           <Demo
             name="Callout"
             source={tones
-              .map((t) => '<Callout type="' + t + '">' + choose + '</Callout>')
+              .map(
+                (t, i) =>
+                  '<Callout type="' +
+                  t +
+                  '" title="' +
+                  examples[i][0] +
+                  '">' +
+                  examples[i][1] +
+                  '</Callout>',
+              )
               .join('\n')}
           >
-            {tones.map((t) => (
-              <Callout key={t} type={t}>
-                {choose}
+            {tones.map((t, i) => (
+              <Callout key={t} type={t} title={examples[i][0]}>
+                {examples[i][1]}
               </Callout>
             ))}
           </Demo>
@@ -193,7 +224,11 @@ export default function Showcase() {
                       ? shot
                       : v === 'android'
                         ? images[0].src
-                        : '/img/funput-social-card.png'
+                        : v === 'windows'
+                          ? windows
+                          : v === 'macos'
+                            ? macos
+                            : '/img/funput-social-card.png'
                   }
                 />
               ))}

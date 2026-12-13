@@ -3,6 +3,8 @@ title: Windows
 sidebar_position: 3
 ---
 
+import {Tabs, TabItem, SettingsPath} from '@site/src/components/Guide';
+
 # Cài đặt trên Windows
 
 Funput đã có trên **[Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)**. Cài miễn phí, mở từ menu Start và cập nhật qua Store. Ứng dụng chạy nền ở **khay hệ thống (System Tray)** để bạn gõ tiếng Việt, không cần thêm Input Source như macOS hay Linux.
@@ -25,9 +27,15 @@ Riêng nền **Mica** chỉ có trên Windows 11. Trên Windows 10, cửa sổ C
 
 ## Tải xuống \{#download\}
 
+<Tabs label="Tải xuống" queryString="method" defaultValue="store">
+<TabItem value="store" label="Microsoft Store" icon="store">
+
 ### Microsoft Store (khuyến nghị)
 
 Mở **[Funput trên Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS)** và chọn **Nhận / Get** hoặc **Cài đặt / Install**. Nếu trình duyệt đề nghị mở ứng dụng Microsoft Store, tiếp tục trong Store để hoàn tất cài đặt.
+
+</TabItem>
+<TabItem value="portable" label="Portable" icon="portable">
 
 ### Bản portable
 
@@ -46,7 +54,13 @@ Get-FileHash .\Funput-*.exe -Algorithm SHA256
 
 So sánh kết quả với nội dung file `.sha256` trên trang release.
 
+</TabItem>
+</Tabs>
+
 ## Cài đặt / chạy lần đầu \{#install\}
+
+<Tabs label="Cài đặt" queryString="method" defaultValue="store">
+<TabItem value="store" label="Microsoft Store" icon="store">
 
 ### Cài từ Microsoft Store
 
@@ -55,7 +69,10 @@ So sánh kết quả với nội dung file `.sha256` trên trang release.
 3. Làm theo hướng dẫn chọn kiểu gõ. Biểu tượng Funput xuất hiện ở khay hệ thống.
 4. Chọn Telex, Telex+ hoặc VNI và thử gõ trong Notepad.
 
-Nếu đang dùng bản portable hoặc bộ gõ khác, thoát bộ gõ đang chạy trước khi mở bản mới. Khi chuyển bản cài, có thể giữ thiết lập bằng **Cài đặt → Dữ liệu → Xuất cấu hình**, rồi nhập lại trong bản mới.
+Nếu đang dùng bản portable hoặc bộ gõ khác, thoát bộ gõ đang chạy trước khi mở bản mới. Khi chuyển bản cài, có thể giữ thiết lập bằng <SettingsPath inline items={["Cài đặt", "Dữ liệu", "Xuất cấu hình"]} />, rồi nhập lại trong bản mới.
+
+</TabItem>
+<TabItem value="portable" label="Portable" icon="portable">
 
 ### Chạy bản portable
 
@@ -86,6 +103,9 @@ Bản portable tải từ GitHub có thể hiện cảnh báo **SmartScreen** l�
 2. Chọn **Run anyway** (Vẫn chạy)
 
 :::
+
+</TabItem>
+</Tabs>
 
 ## Bắt đầu gõ \{#start-typing\}
 
@@ -163,7 +183,7 @@ Với bản **portable**, cấu hình nằm ngay cạnh file `Funput.exe` để 
 Đặt app trong `C:\Program Files\Funput\` sẽ rơi vào trường hợp 3, vì thư mục đó cần quyền admin để ghi. Đặt trong `%LOCALAPPDATA%\Programs\Funput\` thì cấu hình nằm cùng chỗ với app.
 :::
 
-Với bản **Microsoft Store**, Windows quản lý thư mục cài đặt. Không di chuyển hoặc sửa tệp trong `WindowsApps`; dùng **Cài đặt → Dữ liệu** để xuất / nhập cấu hình.
+Với bản **Microsoft Store**, Windows quản lý thư mục cài đặt. Không di chuyển hoặc sửa tệp trong `WindowsApps`; dùng <SettingsPath inline items={["Cài đặt", "Dữ liệu"]} /> để xuất / nhập cấu hình.
 
 ## Giới hạn đã biết \{#known-limitations\}
 
@@ -183,7 +203,7 @@ Task Manager, Registry Editor, một số trình cài đặt và công cụ qu�
 
 ### Bản Microsoft Store
 
-Mở Microsoft Store và kiểm tra bản cập nhật Funput trong phần quản lý ứng dụng / Thư viện. Store quản lý cập nhật của bản cài này; trong **Cài đặt → Giới thiệu**, Funput hiển thị **Cập nhật qua Microsoft Store** và không có thao tác tải bản GitHub.
+Mở Microsoft Store và kiểm tra bản cập nhật Funput trong phần quản lý ứng dụng / Thư viện. Store quản lý cập nhật của bản cài này; trong <SettingsPath inline items={["Cài đặt", "Giới thiệu"]} />, Funput hiển thị **Cập nhật qua Microsoft Store** và không có thao tác tải bản GitHub.
 
 Các cách cập nhật dưới đây dành cho **bản portable**.
 
@@ -192,7 +212,7 @@ Các cách cập nhật dưới đây dành cho **bản portable**.
 | Cách truy cập | Thao tác |
 | ------------- | -------- |
 | **System Tray** | Click phải icon Funput → **Kiểm tra cập nhật…** |
-| **Cài đặt** | **Cài đặt → Giới thiệu → Kiểm tra cập nhật…** |
+| **Cài đặt** | <SettingsPath inline items={["Cài đặt", "Giới thiệu", "Kiểm tra cập nhật…"]} /> |
 
 Quy trình khi có bản mới:
 
@@ -216,7 +236,7 @@ Funput **không tự kiểm tra cập nhật nền** — bạn cần chủ độ
 
 ### Bản Microsoft Store
 
-Thoát Funput từ khay hệ thống. Mở **Settings → Apps**, tìm **Funput** trong danh sách ứng dụng đã cài và chọn **Uninstall / Gỡ cài đặt**. Xuất cấu hình từ **Cài đặt → Dữ liệu** trước khi gỡ nếu muốn giữ thiết lập.
+Thoát Funput từ khay hệ thống. Mở <SettingsPath inline items={["Settings", "Apps"]} />, tìm **Funput** trong danh sách ứng dụng đã cài và chọn **Uninstall / Gỡ cài đặt**. Xuất cấu hình từ <SettingsPath inline items={["Cài đặt", "Dữ liệu"]} /> trước khi gỡ nếu muốn giữ thiết lập.
 
 ### Bản portable
 
@@ -235,7 +255,7 @@ Remove-Item -Recurse "$env:APPDATA\Funput" -ErrorAction SilentlyContinue
 ```
 
 :::caution
-Xoá thư mục app cũng xoá `settings.json` nằm trong đó. Muốn giữ lại cấu hình, vào **Cài đặt → Dữ liệu → Xuất cấu hình** trước khi gỡ.
+Xoá thư mục app cũng xoá `settings.json` nằm trong đó. Muốn giữ lại cấu hình, vào <SettingsPath inline items={["Cài đặt", "Dữ liệu", "Xuất cấu hình"]} /> trước khi gỡ.
 :::
 
 ## Xử lý sự cố \{#troubleshooting\}
@@ -254,11 +274,11 @@ Bình thường. Funput đã đổi nó thành `Funput.exe` cùng thư mục —
 
 ### Gõ VNI mà không ra dấu \{#vni-no-tones\}
 
-VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trong Control Center hoặc **Cài đặt → Cách gõ**.
+VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trong Control Center hoặc <SettingsPath inline items={["Cài đặt", "Cách gõ"]} />.
 
 ### Funput không tự khởi động khi bật máy \{#no-autostart\}
 
-Bật **Khởi động cùng Windows** trong **Cài đặt → Tổng quan**. Với bản Store, kiểm tra thêm **Settings → Apps → Startup** nếu Windows đã tắt quyền khởi động. Với bản portable, nếu bạn di chuyển `Funput.exe` sang thư mục khác, hãy tắt rồi bật lại tuỳ chọn này để Funput ghi lại đường dẫn mới.
+Bật **Khởi động cùng Windows** trong <SettingsPath inline items={["Cài đặt", "Tổng quan"]} />. Với bản Store, kiểm tra thêm <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> nếu Windows đã tắt quyền khởi động. Với bản portable, nếu bạn di chuyển `Funput.exe` sang thư mục khác, hãy tắt rồi bật lại tuỳ chọn này để Funput ghi lại đường dẫn mới.
 
 ### Không thấy icon Funput trên khay hệ thống \{#no-tray-icon\}
 

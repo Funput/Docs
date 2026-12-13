@@ -55,15 +55,17 @@
   border-radius: 0;
   max-width: 100%;
 }
-.content[data-prompt] code::before {
+.content[data-prompt] code > :global(.token-line):first-child::before {
   content: '$';
   display: inline-block;
-  margin-right: .85rem;
+  margin-right: 0.85rem;
   font-weight: 600;
   color: var(--link);
   user-select: none;
 }
-.content[data-prompt='PS>'] code::before {content:'PS>'}
+.content[data-prompt='PS>'] code > :global(.token-line):first-child::before {
+  content: 'PS>';
+}
 @media (max-width: 500px) {
   .dots {
     display: none;

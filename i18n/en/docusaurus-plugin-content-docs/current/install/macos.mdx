@@ -3,7 +3,7 @@ title: macOS
 sidebar_position: 2
 ---
 
-import {FAQ, Steps, Step, DownloadCard, Keycap} from '@site/src/components/Guide';
+import {FAQ, Steps, Step, DownloadCard, DownloadGrid, Keycap, Shortcut, SettingsPath} from '@site/src/components/Guide';
 
 # Install on macOS
 
@@ -23,7 +23,7 @@ On macOS, Funput is a **native input method** — deeply integrated with the sys
 
 The reason is that Funput's interface is built on SwiftUI APIs introduced in macOS 26 (Liquid Glass), not on anything in the Vietnamese typing engine.
 
-To check your version: **Apple → About This Mac**.
+To check your version: <SettingsPath inline items={["Apple", "About This Mac"]} />.
 
 :::
 
@@ -31,8 +31,10 @@ To check your version: **Apple → About This Mac**.
 
 Open GitHub Releases and choose the matching file from the latest release.
 
-<DownloadCard file="Funput-*.pkg" href="https://github.com/Funput/Funput/releases">Recommended for administrators. Install once for all users.</DownloadCard>
-<DownloadCard file="Funput-*.app.zip" href="https://github.com/Funput/Funput/releases">Unzip and install manually for your account without admin rights.</DownloadCard>
+<DownloadGrid>
+<DownloadCard recommended permission="Admin access required" file="Funput-*.pkg" href="https://github.com/Funput/Funput/releases">Install once for all users.</DownloadCard>
+<DownloadCard permission="No admin access required" file="Funput-*.app.zip" href="https://github.com/Funput/Funput/releases">Unzip and install for your account.</DownloadCard>
+</DownloadGrid>
 
 **Verify the SHA-256** before installing — compare with the `.sha256` file on the release page:
 
@@ -84,7 +86,7 @@ Double-click `Funput-*.app.zip` to unzip — you get `Funput.app`.
 
 Open the per-user **Input Methods** folder:
 - Open **Finder**
-- Press <Keycap>Cmd + Shift + G</Keycap>
+- Press <Shortcut keys={["⌘", "Shift", "G"]} />
 - Type `~/Library/Input Methods` and press Enter
 - If the folder does not exist, create one named `Input Methods`
 
@@ -124,7 +126,7 @@ Open **System Settings**
 
 <Step>
 
-Go to **Keyboard** → **Input Sources**
+Go to <SettingsPath inline items={["Keyboard", "Input Sources"]} />
 
 </Step>
 
@@ -148,11 +150,11 @@ Click **Add**
 
 </Steps>
 
-Funput appears in the menu bar. Use the macOS input-switching shortcut (usually <Keycap>⌃Space</Keycap> or the 🌐 key) to select Funput.
+Funput appears in the menu bar. Use the macOS input-switching shortcut (usually <Shortcut keys={["⌃", "Space"]} /> or the 🌐 key) to select Funput.
 
 ## Getting started
 
-Once Funput is the active input source, the default shortcut to turn Vietnamese on and off is **`⌃` + `\`** (Control + backslash). You can change it in **Settings → Shortcuts**.
+Once Funput is the active input source, the default shortcut to turn Vietnamese on and off is **`⌃` + `\`** (Control + backslash). You can change it in <SettingsPath inline items={["Settings", "Shortcuts"]} />.
 
 Try typing:
 
@@ -195,7 +197,7 @@ To work around that, Funput adds a small companion app as an entry point:
 
 That app is not the input method; it simply opens the **Settings** window. With it in place, searching "Funput" in Spotlight gets you to settings like any normal app.
 
-The **VI** icon in the menu bar is the other quick way in: toggle Vietnamese, switch input method, open Settings. You can hide it under **Settings → Overview → Show menu bar icon**.
+The **VI** icon in the menu bar is the other quick way in: toggle Vietnamese, switch input method, open Settings. You can hide it under <SettingsPath inline items={["Settings", "Overview", "Show menu bar icon"]} />.
 
 ## Configuration
 
@@ -222,7 +224,7 @@ macOS does not use a separate configuration file — Funput writes to the system
 | `app.funput.inputmethod.Funput` | The input method and every option |
 | `app.funput.Funput` | The entry-point app in Applications |
 
-To move your configuration to another machine, use **Settings → Data → Export configuration** rather than copying files by hand.
+To move your configuration to another machine, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> rather than copying files by hand.
 
 ## Known limitations
 
@@ -242,7 +244,7 @@ To move your configuration to another machine, use **Settings → Data → Expor
 
 ## Updating
 
-Open **Settings → Check for updates**. Funput reads the signed `appcast.xml` from GitHub Releases, verifies its **Ed25519** signature, and installs the new version.
+Open <SettingsPath inline items={["Settings", "Check for updates"]} />. Funput reads the signed `appcast.xml` from GitHub Releases, verifies its **Ed25519** signature, and installs the new version.
 
 :::info
 Funput **never checks for updates in the background** and does not notify you when a new version appears — you have to choose **Check for updates**.
@@ -257,7 +259,7 @@ To update manually:
 
 macOS remembers input sources independently of the files on disk, so **order matters**:
 
-1. Open **System Settings → Keyboard → Input Sources**, select **Funput**, click **−**.
+1. Open <SettingsPath inline items={["System Settings", "Keyboard", "Input Sources"]} />, select **Funput**, click **−**.
 2. Delete Funput's files (see below).
 3. **Log out and back in**, or restart, so macOS forgets the input source completely.
 
@@ -308,7 +310,7 @@ Funput may be in English mode. Press **`⌃` + `\`** to switch back, or click th
 
 <FAQ id="vni-typing-produces-no-tone-marks" question={"VNI typing produces no tone marks"}>
 
-VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method from the menu bar or in **Settings → Typing**.
+VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method from the menu bar or in <SettingsPath inline items={["Settings", "Typing"]} />.
 
 </FAQ>
 

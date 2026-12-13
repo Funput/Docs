@@ -15,7 +15,7 @@ const origin = {x: 0, y: 0};
 function Lightbox({
   images,
   start,
-  close,
+  close: onClose,
 }: Images & {start: number; close: () => void}) {
   const vi = useDocusaurusContext().i18n.currentLocale === 'vi';
   const dialog = useRef<HTMLDialogElement>(null);
@@ -35,6 +35,10 @@ function Lightbox({
       el.close();
     };
   }, []);
+  function close() {
+    dialog.current?.close();
+    onClose();
+  }
   function scale(n: number) {
     setZoom(n);
     setOffset(origin);
@@ -188,7 +192,7 @@ export function Gallery({images}: Images) {
   return (
     <div className={s.group}>
       <div
-        className={images.length > 1 ? s.gallery : s.single}
+        className={images.length > 1 ? s.gallery : undefined}
         onScroll={(e) => {
           const list = e.currentTarget;
           const range = list.scrollWidth - list.clientWidth;

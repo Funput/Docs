@@ -4,6 +4,8 @@ sidebar_position: 1
 description: How to install and enable the Funput keyboard on an iPhone or iPad from the App Store.
 ---
 
+import {Screenshot, SettingsPath} from '@site/src/components/Guide';
+
 # Install Funput on iOS
 
 Funput is a Vietnamese keyboard for iPhone and iPad. It supports both **VNI** and **Telex** input methods. After installing the app, you must add Funput to the iOS keyboard list before using it in Notes, Messages, Mail, or another app.
@@ -23,31 +25,17 @@ Get Funput for free on the App Store:
 
 Open **Funput** from the Home Screen. On the **Settings** tab, the **Finish setting up Funput** card shows the three required setup steps.
 
-<div className="text--center">
-  <img
-    src="/img/ios/step1.png"
-    alt="Finish setting up Funput card in the app"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Funput displays the required steps when it is opened for the first time.</em></p>
-</div>
+<Screenshot variant="iphone" src="/img/ios/step1.png" alt="Finish setting up Funput card in the app" caption="Funput displays the required steps when it is opened for the first time." />
 
 ## Step 2: Add the Funput keyboard
 
 Tap **Open Settings** in Funput, then open **Keyboards**. You can also navigate manually to:
 
-**Settings → General → Keyboard → Keyboards → Add New Keyboard… → Funput**
+<SettingsPath items={["Settings", "General", "Keyboard", "Keyboards", "Add New Keyboard…", "Funput"]} />
 
 Some labels may differ slightly depending on the iOS version and system language.
 
-<div className="text--center">
-  <img
-    src="/img/ios/step2.png"
-    alt="Funput in the iOS Add New Keyboard list"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Select Funput under Third-Party Keyboards.</em></p>
-</div>
+<Screenshot variant="iphone" src="/img/ios/step2.png" alt="Funput in the iOS Add New Keyboard list" caption="Select Funput under Third-Party Keyboards." />
 
 ## Step 3: Enable Allow Full Access
 
@@ -55,14 +43,7 @@ Select **Funput** in the keyboard list, turn on **Allow Full Access**, and confi
 
 This permission allows the Funput app to share keyboard preferences such as the input method, theme, personal suggestions, haptics, and sounds with its keyboard extension. Preferences and personal suggestions remain on the device. Funput does not transmit what the user types.
 
-<div className="text--center">
-  <img
-    src="/img/ios/step3.png"
-    alt="Funput and Allow Full Access enabled in iOS Settings"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Enable both Funput and Allow Full Access.</em></p>
-</div>
+<Screenshot variant="iphone" src="/img/ios/step3.png" alt="Funput and Allow Full Access enabled in iOS Settings" caption="Enable both Funput and Allow Full Access." />
 
 ## Step 4: Switch to Funput and type
 
@@ -72,33 +53,19 @@ This permission allows the Funput app to share keyboard preferences such as the 
 4. Select **Funput** from the keyboard list.
 5. Type a Vietnamese test sentence.
 
-<div className="text--center">
-  <img
-    src="/img/ios/step4-1.png"
-    alt="Selecting Funput from the iOS keyboard switcher"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Touch and hold the globe key, then select Funput.</em></p>
-</div>
+<Screenshot variant="iphone" src="/img/ios/step4-1.png" alt="Selecting Funput from the iOS keyboard switcher" caption="Touch and hold the globe key, then select Funput." />
 
-<div className="text--center">
-  <img
-    src="/img/ios/step4-2.png"
-    alt="Typing Xin chào with the Funput keyboard"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Type Vietnamese text to confirm that Funput is working.</em></p>
-</div>
+<Screenshot variant="iphone" src="/img/ios/step4-2.png" alt="Typing Xin chào with the Funput keyboard" caption="Type Vietnamese text to confirm that Funput is working." />
 
 Return to the Funput app. After the keyboard confirms access, the setup card changes to **Funput is ready**.
 
 ## Select VNI or Telex
 
-Open **Funput → Settings → Keyboard → Input method**, then select **VNI** or **Telex**. See [Vietnamese Typing Guide](../input-methods/vietnamese) for key mappings and test examples.
+Open <SettingsPath inline items={["Funput", "Settings", "Keyboard", "Input method"]} />, then select **VNI** or **Telex**. See [Vietnamese Typing Guide](../input-methods/vietnamese) for key mappings and test examples.
 
 ## If Funput does not appear
 
-- Confirm that Funput appears under **Settings → General → Keyboard → Keyboards**.
+- Confirm that Funput appears under <SettingsPath inline items={["Settings", "General", "Keyboard", "Keyboards"]} />.
 - Close and reopen the app in which you are entering text.
 - Touch and hold the globe key, then select Funput instead of only tapping the key.
 - Check that **Allow Full Access** is enabled.

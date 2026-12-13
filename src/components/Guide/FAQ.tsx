@@ -1,12 +1,15 @@
 import React, {useRef, useEffect, type ReactNode} from 'react';
 import {useLocation} from '@docusaurus/router';
-type Content = {children: ReactNode};
 import styles from './styles.module.css';
 export function FAQ({
   id,
   question,
   children,
-}: Content & {id: string; question: string}) {
+}: {
+  children: ReactNode;
+  id: string;
+  question: string;
+}) {
   const ref = useRef<HTMLDetailsElement>(null);
   const {hash} = useLocation();
   useEffect(() => {

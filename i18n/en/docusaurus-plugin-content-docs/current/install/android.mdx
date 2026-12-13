@@ -4,6 +4,8 @@ sidebar_position: 2
 description: How to install and enable the Funput keyboard on an Android phone or tablet from Google Play.
 ---
 
+import {Gallery, SettingsPath} from '@site/src/components/Guide';
+
 # Install Funput on Android
 
 Funput is a Vietnamese keyboard for Android phones and tablets. It supports both **VNI** and **Telex** input methods. After installing the app, you must enable Funput in Android's keyboard settings before you can type in Notes, Messages, or another app.
@@ -29,7 +31,7 @@ Tap **Enable Funput** in the app, or open Android's on-screen keyboard settings 
 
 Some labels may differ slightly depending on the device maker and Android version. A common path is:
 
-**Settings → System → Languages & input → On-screen keyboard → Funput**
+<SettingsPath items={["Settings", "System", "Languages & input", "On-screen keyboard", "Funput"]} />
 
 ## Step 3: Select Funput while typing
 
@@ -39,40 +41,19 @@ Some labels may differ slightly depending on the device maker and Android versio
 4. Select **Funput** from the list.
 5. Type a Vietnamese test sentence.
 
-<div className="text--center">
-  <img
-    src="/img/android/keyboard.png"
-    alt="Funput light keyboard on Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>The Funput keyboard on Android.</em></p>
-</div>
-
-<div className="text--center">
-  <img
-    src="/img/android/settings.png"
-    alt="Funput dark keyboard on Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>The Funput keyboard with a dark theme.</em></p>
-</div>
-
-<div className="text--center">
-  <img
-    src="/img/android/typing.png"
-    alt="Typing Vietnamese with the Funput keyboard on Android"
-    style={{width: '360px', maxWidth: '100%', height: 'auto'}}
-  />
-  <p><em>Type Vietnamese text to confirm that Funput is working.</em></p>
-</div>
+<Gallery images={[
+  {"src": "/img/android/keyboard.png", "alt": "Funput light keyboard on Android", "caption": "The Funput keyboard on Android.", "variant": "android"},
+  {"src": "/img/android/settings.png", "alt": "Funput dark keyboard on Android", "caption": "The Funput keyboard with a dark theme.", "variant": "android"},
+  {"src": "/img/android/typing.png", "alt": "Typing Vietnamese with the Funput keyboard on Android", "caption": "Type Vietnamese text to confirm that Funput is working.", "variant": "android"}
+]} />
 
 Return to the Funput app. After Funput is selected as the current keyboard, the setup card changes to **Funput is ready**.
 
 ## Select VNI or Telex
 
-Open **Funput → Settings → Keyboard → Input method**, then select **VNI** or **Telex**. See [Vietnamese Typing Guide](../input-methods/vietnamese) for key mappings and test examples.
+Open <SettingsPath inline items={["Funput", "Settings", "Keyboard", "Input method"]} />, then select **VNI** or **Telex**. See [Vietnamese Typing Guide](../input-methods/vietnamese) for key mappings and test examples.
 
-VNI always needs the number row for diacritics, so Funput turns it on automatically when you select VNI. For Telex, the number row is optional — toggle it in **Settings → Keyboard → Number row**.
+VNI always needs the number row for diacritics, so Funput turns it on automatically when you select VNI. For Telex, the number row is optional — toggle it in <SettingsPath inline items={["Settings", "Keyboard", "Number row"]} />.
 
 ## If Funput does not appear
 

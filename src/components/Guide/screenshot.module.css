@@ -40,6 +40,12 @@
 .frame[data-frame='android'] {
   border-radius: 18px;
 }
+.frame[data-frame='iphone'] img {
+  border-radius: 20px;
+}
+.frame[data-frame='android'] img {
+  border-radius: 10px;
+}
 .frame svg {
   position: absolute;
   right: 0;
