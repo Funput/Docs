@@ -50,9 +50,9 @@ html:root {
   --ifm-toc-link-color: var(--muted);
   --ifm-table-border-color: var(--line);
   --ifm-hr-border-color: var(--line);
-  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-height: 68px;
   --ifm-navbar-background-color: var(--paper);
-  --ifm-navbar-shadow: 0 1px var(--line);
+  --ifm-navbar-shadow: none;
   --ifm-navbar-link-color: var(--ink);
   --ifm-footer-background-color: var(--paper);
   --ifm-footer-color: var(--muted);
@@ -71,20 +71,41 @@ html:root {
 }
 ::selection { background: color-mix(in srgb, var(--accent) 25%, transparent) }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
-h1, .navbar__title { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-serif; font-weight: 800; letter-spacing: -.04em }
-.navbar { font-size: .9rem; padding-inline: clamp(1rem, 2vw, 2rem) }
-.navbar__title { font-size: 1.38rem }
-.navbar__brand { padding-right: 1.3rem; border-right: 1px solid var(--line); margin-right: .5rem }
-.navbar__logo { height: 2.2rem }
-.navbar__inner, [class^=docRoot_], .footer .container { max-width: 1440px; margin-inline: auto }
-.navbar__items--right { gap: .25rem }
-.navbar__item { padding-inline: .6rem }
+h1 { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-serif; font-weight: 800; letter-spacing: -.04em }
+.navbar {
+  padding: 0 clamp(16px, 2vw, 32px);
+  background: transparent;
+  isolation: isolate;
+}
+/* Keep the backdrop filter off the ancestor of the fixed mobile drawer. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper) 91%, transparent);
+  backdrop-filter: blur(14px);
+  transition: box-shadow .15s;
+}
+.navbar:has([data-scrolled])::before { box-shadow: 0 1px var(--line) }
+.navbar__brand { margin: 0; gap: 3px }
+.navbar__logo { height: 46px; width: 138px; margin: 0 }
+.navbar__title {
+  white-space: nowrap;
+  word-spacing: .15em;
+  font: 500 15px 'Be Vietnam Pro',sans-serif;
+  color: var(--muted);
+  letter-spacing: -.02em;
+}
+[class^=docRoot_] { max-width: 1440px; margin-inline: auto }
 .guide-search, .guide-dialog header, .guide-dialog a {
   display: flex;
   gap: .75rem;
   align-items: center;
 }
 .guide-search {
+  width: 100%;
+  height: 40px;
   background: var(--surface);
   color: var(--muted);
   font: inherit;
@@ -94,6 +115,7 @@ h1, .navbar__title { font-family: 'Plus Jakarta Sans','Be Vietnam Pro',sans-seri
   border-radius: 12px;
   cursor: pointer;
 }
+.guide-search:hover { border-color: var(--muted) }
 .guide-search kbd { margin-left: auto; font-size: .78rem; background: var(--paper); border-color: var(--line); box-shadow: none }
 .guide-dialog {
   margin: 12vh auto auto;
@@ -166,11 +188,8 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
 .pagination-nav__label { font-weight: 600 }
 .pagination-nav__link--prev .pagination-nav__label::before { content: '← ' }
 .pagination-nav__link--next .pagination-nav__label::after { content: ' →' }
-.footer { border-top: 1px solid var(--line); font-size: .9rem }
-.footer__title { font-size: .9rem }
 
 @media (min-width: 997px) {
-  .guide-search { position: absolute; left: 47%; top: 50%; transform: translate(-50%,-50%); width: clamp(240px,25vw,380px) }
   main[class^=docMainContainer] > .container { padding-inline: min(3vw,3rem); max-width: 1120px !important }
   main .row:has(> [class*="docItemCol"]) { justify-content: center }
   main .row > .col[class*="docItemCol"] { flex: 1 1 0; min-width: 0 }
@@ -183,7 +202,6 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
 @media (min-width: 997px) and (max-width: 1199px) {
   main .col:has(> .theme-doc-toc-desktop) { display: none }
   article .theme-doc-toc-mobile { display: block }
-  .navbar__item { padding-inline: .3rem }
 }
 @media (max-width: 996px) {
   .guide-search kbd { display: none }
@@ -194,10 +212,15 @@ html[class*="docs-doc-id-install/macos"] .markdown h1::before {
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .guide-search { padding: .72rem }
+  html:root { --ifm-navbar-height: 60px }
+  .navbar { padding-inline: 12px }
+  .navbar__toggle { width: 40px; height: 40px; margin: 0; justify-content: center }
+  .navbar__title { font-size: 13px }
+  .navbar__logo { height: 36px; width: 108px }
+  .navbar-sidebar__brand .navbar__brand { margin-right: auto }
+  .guide-search { width: 40px; padding: 0; justify-content: center }
+  .guide-search svg { width: 20px; height: 20px }
   .theme-doc-markdown { font-size: 1rem }
-  .navbar__brand { border: none }
-  .navbar__title::after { content: ' / Docs'; color: var(--muted); font-size: .95rem; letter-spacing: 0 }
 }
 @media (max-width: 640px) {
   .markdown table { display: block; overflow-x: auto; font-size: .85rem }

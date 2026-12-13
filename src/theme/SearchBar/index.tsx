@@ -5,6 +5,7 @@ import {Search, X, ArrowUpRight} from 'lucide-react';
 import {useLocation} from '@docusaurus/router';
 import SearchTrigger, {
   SearchContext,
+  SearchShortcut,
 } from '@site/src/components/Help/SearchTrigger';
 import Link from '@docusaurus/Link';
 
@@ -43,9 +44,9 @@ export default function SearchBar() {
   if (pathname.replace(/\/$/, '') === home.replace(/\/$/, '')) return null;
   return (
     <SearchTrigger className="guide-search">
-      <Search size={17} />
+      <Search size={18} aria-hidden />
       <span>{label}</span>
-      <kbd>⌘ K</kbd>
+      <SearchShortcut />
     </SearchTrigger>
   );
 }

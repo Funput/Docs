@@ -1,5 +1,16 @@
 import React, {createContext, useContext, type ReactNode} from 'react';
 
+import useDevice from './useDevice';
+
+export function SearchShortcut() {
+  const device = useDevice();
+  return (
+    <kbd aria-hidden>
+      {device === 'macos' || device === 'ios' ? '⌘ K' : 'Ctrl K'}
+    </kbd>
+  );
+}
+
 export const SearchContext = createContext<((query: string) => void) | null>(
   null,
 );

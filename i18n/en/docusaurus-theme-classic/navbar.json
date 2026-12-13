@@ -1,30 +1,16 @@
 {
-  "title": {
-    "message": "Funput",
-    "description": "The title in the navbar"
-  },
   "logo.alt": {
-    "message": "Funput logo",
+    "message": "Funput",
     "description": "The alt text of navbar logo"
-  },
-  "item.label.Tài liệu": {
-    "message": "Docs",
-    "description": "Navbar item with label Tài liệu"
-  },
-  "item.label.Bộ gõ Funput": {
-    "message": "Funput IME",
-    "description": "Navbar item with label Bộ gõ Funput"
-  },
-  "item.label.Funput Terminal": {
-    "message": "Funput Terminal",
-    "description": "Navbar item with label Funput Terminal"
-  },
-  "item.label.Website": {
-    "message": "Website",
-    "description": "Navbar item with label Website"
   },
   "item.label.GitHub": {
     "message": "GitHub",
     "description": "Navbar item with label GitHub"
+  },
+  "item.label.Website Funput": {
+    "message": "Funput website"
+  },
+  "item.label.Bắt đầu": {
+    "message": "Get started"
   }
 }

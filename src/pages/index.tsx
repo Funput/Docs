@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import Invitation from '../components/Practice/Invitation';
 import PlatformGrid from '../components/Help/PlatformGrid';
-import SearchTrigger from '../components/Help/SearchTrigger';
+import SearchTrigger, {SearchShortcut} from '../components/Help/SearchTrigger';
 import {FAQ} from '../components/Guide';
 import styles from './index.module.css';
 
@@ -43,7 +43,7 @@ function HelpHero() {
       <SearchTrigger className={styles.search}>
         <Search size={22} aria-hidden />
         {vi ? 'Tìm kiếm hướng dẫn…' : 'Search guides…'}
-        <kbd>⌘ K</kbd>
+        <SearchShortcut />
       </SearchTrigger>
       <div className={styles.tags}>
         {[

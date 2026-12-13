@@ -1,62 +1,44 @@
 {
-  "link.title.Tài liệu": {
-    "message": "Docs",
-    "description": "The title of the footer links column with title=Tài liệu in the footer"
+  "link.title.Cài đặt": {
+    "message": "Installation"
   },
-  "link.title.Tải xuống": {
-    "message": "Download",
-    "description": "The title of the footer links column with title=Tải xuống in the footer"
+  "link.title.Học gõ": {
+    "message": "Learn to type"
   },
-  "link.title.Cộng đồng": {
-    "message": "Community",
-    "description": "The title of the footer links column with title=Cộng đồng in the footer"
+  "link.title.Hỗ trợ": {
+    "message": "Support"
+  },
+  "link.title.Khám phá": {
+    "message": "Explore"
+  },
+  "link.item.label.iPhone và iPad": {
+    "message": "iPhone and iPad"
   },
   "link.item.label.Bắt đầu": {
-    "message": "Getting Started",
-    "description": "The label of footer link with label=Bắt đầu linking to /docs/intro"
+    "message": "Get started"
   },
-  "link.item.label.Cài đặt": {
-    "message": "Installation",
-    "description": "The label of footer link with label=Cài đặt linking to /docs/install"
+  "link.item.label.Telex và VNI": {
+    "message": "Telex and VNI"
   },
-  "link.item.label.Gõ tiếng Việt": {
-    "message": "Vietnamese Typing",
-    "description": "The label of footer link with label=Gõ tiếng Việt linking to /docs/input-methods/vietnamese"
+  "link.item.label.Telex nâng cao": {
+    "message": "Advanced Telex"
   },
-  "link.item.label.Funput Term": {
-    "message": "Funput Term",
-    "description": "The label of footer link with label=Funput Term linking to /docs/funput-term/intro"
+  "link.item.label.Luyện gõ": {
+    "message": "Typing practice"
   },
-  "link.item.label.App Store": {
-    "message": "App Store",
-    "description": "The label of footer link with label=App Store linking to the Funput iOS app"
+  "link.item.label.Trung tâm trợ giúp": {
+    "message": "Help Center"
   },
-  "link.item.label.Google Play": {
-    "message": "Google Play",
-    "description": "The label of footer link with label=Google Play linking to the Funput Android app"
-  },
-  "link.item.label.Bản phát hành": {
-    "message": "Releases",
-    "description": "The label of footer link with label=Bản phát hành linking to https://github.com/Funput/Funput/releases"
-  },
-  "link.item.label.Website": {
-    "message": "Website",
-    "description": "The label of footer link with label=Website linking to https://funput.app"
-  },
-  "link.item.label.GitHub": {
-    "message": "GitHub",
-    "description": "The label of footer link with label=GitHub linking to https://github.com/Funput/Funput"
+  "link.item.label.Xử lý sự cố": {
+    "message": "Troubleshooting"
   },
   "link.item.label.Báo lỗi": {
-    "message": "Report an Issue",
-    "description": "The label of footer link with label=Báo lỗi linking to https://github.com/Funput/Funput/issues"
+    "message": "Report an issue"
   },
-  "link.item.label.Facebook": {
-    "message": "Facebook",
-    "description": "The label of footer link with label=Facebook linking to https://www.facebook.com/FunputIME"
+  "link.item.label.Website Funput": {
+    "message": "Funput website"
   },
-  "copyright": {
-    "message": "<span>© 2026 Funput</span><a href=\"https://github.com/Funput/Funput/blob/main/LICENSE\">MIT License</a>",
-    "description": "The footer copyright"
+  "link.item.label.Bản phát hành": {
+    "message": "Releases"
   }
 }
