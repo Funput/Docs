@@ -1,35 +1,29 @@
 ---
 title: Telex nâng cao
 sidebar_position: 1
-description: Đặc tả V5 cho mode Full Telex có thể chọn riêng trong Funput.
+description: Gõ nhanh ơ, ư và ươ bằng Telex nâng cao. So sánh với Telex và luyện theo mẫu.
 ---
 
+import {KeySequence, FAQ} from '@site/src/components/Guide';
 import Link from '@docusaurus/Link';
 
 # Telex nâng cao
 
-:::info[Trạng thái]
+Để gõ **tư**, nhấn <KeySequence keys="t]" />. Để gõ **mơ**, nhấn <KeySequence keys="m[" />. Bạn có thể dùng hai phím này cùng các phím đặt dấu quen thuộc của Telex.
 
-Telex nâng cao đã có trên cả 5 nền tảng: macOS, Windows, Linux, iOS và Android. Trang
-này mô tả đặc tả **V5** mà bản hiện thực tuân theo.
-
-:::
-
-**Telex nâng cao** là một mode có thể chọn riêng. Mode này kế thừa toàn bộ hành vi của
-Telex hiện tại và bổ sung các phím tắt Full Telex phổ biến. Telex hiện tại không đổi.
+Chọn **Telex nâng cao** (Telex+) trong phần kiểu gõ của Funput trên iOS, Android, macOS, Windows hoặc Linux.
 
 <Link className="practice-link" to="/docs/playground?method=advanced-telex">Luyện gõ Telex nâng cao →</Link>
 
-## Phạm vi V5 \{#v5-scope\}
+## Ba phím gõ nhanh \{#v5-scope\}
 
-| Phím | Kết quả trong Telex nâng cao |
-| --- | --- |
-| `]` | `ư` |
-| `[` | `ơ` |
-| `w` khi âm tiết chưa có nguyên âm | `ư` |
+| Phím | Kết quả | Ví dụ |
+| --- | --- | --- |
+| <KeySequence keys="]" /> | ư | `t]` → **tư** |
+| <KeySequence keys="[" /> | ơ | `m[` → **mơ** |
+| <KeySequence keys="w" /> | ư khi chưa có nguyên âm | `thw` → **thư** |
 
-Các nguyên âm được tạo bằng cú pháp trên tiếp tục nhận dấu thanh và tham gia vào các
-quy tắc Telex hiện có như nguyên âm được tạo theo cách thông thường.
+Gõ `][` để viết **ươ**. Thử thêm phụ âm và dấu thanh theo các ví dụ sau.
 
 ```text
 t]       → tư
@@ -43,74 +37,50 @@ giwx     → giữ
 wngf     → ừng
 ```
 
-Cặp `]` → `ư`, `[` → `ơ` theo đúng hành vi của UniKey (engine dùng chung cho UniKey trên
-Windows và các bản Linux) và OpenKey, nên người quen UniKey gõ `][` vẫn ra `ươ`. Lưu ý
-[trang hướng dẫn UniKey](https://www.unikey.org/support/ukmanual.html) in ngược cặp này;
-Funput theo hành vi thực tế của UniKey chứ không theo trang hướng dẫn. Funput dùng tên
-“Telex nâng cao” để phân biệt mode này với Telex mặc định an toàn hơn.
+### Khi nào phím w tạo chữ ư? \{#w-after-onset\}
 
-### `w` sau âm đầu \{#w-after-onset\}
+Khi âm tiết chưa có nguyên âm, `w` tạo chữ **ư**. Ví dụ, `nhwng` cho ra **nhưng**. Quy tắc này cũng áp dụng sau `gi` (`giwx` → **giữ**, `giwax` → **giữa**), nhưng không áp dụng ngay sau `q`.
 
-`w` là phím `ư` ở mọi chỗ âm tiết chưa có nguyên âm, không chỉ ở đầu từ: `thw` → `thư`,
-`nhwng` → `nhưng`. Âm đầu `gi` cũng tính là chưa có nguyên âm, vì chữ `i` của nó là âm
-đệm: `giwx` → `giữ`, `giwax` → `giữa`. Riêng `q` được loại trừ vì không có âm tiết `qư`.
-
-Đổi lại, `w` gõ ngay sau âm đầu không còn chờ để thêm dấu cho nguyên âm phía sau như
-trong Telex thường:
+Nếu bạn thường gõ `w` trước nguyên âm, hãy thử một trong các cách ở cột cuối.
 
 | Gõ | Telex | Telex nâng cao | Cách gõ khác trong Telex nâng cao |
 | --- | --- | --- | --- |
 | `cwon` | `cơn` | `cươn` | `conw`, `cown`, `c[n` |
 | `giwof` | `giờ` | `giuờ` | `giowf`, `gi[f` |
 
-Vần `ươ` vẫn về đích: `thwongf` → `thường`, `ngwoif` → `người`.
+Bạn vẫn có thể gõ vần `ươ` như sau. `thwongf` → `thường`, `ngwoif` → `người`.
 
-## Hành vi được kế thừa \{#inherited-behavior\}
+## Khi nào nên dùng Telex thường? \{#vs-current-telex\}
 
-Telex nâng cao phải dùng chung implementation với Telex và kế thừa:
+Nếu thường xuyên nhập mã nguồn hoặc cần giữ nguyên dấu ngoặc vuông, bạn có thể chọn [Telex thường](./vietnamese.mdx#telex). Trong Telex nâng cao, dùng **Flip** để khôi phục chuỗi phím vừa gõ, kể cả `[` và `]`.
 
-- Free-position `aa`, `ee`, `oo` và hội tụ dấu thanh.
-- Deferred/free-order `w` sau nguyên âm và chuẩn hóa `ươ`, `ưa`, `ưu` (`w` ngay sau
-  âm đầu là ngoại lệ — xem [`w` sau âm đầu](#w-after-onset)).
-- Hội tụ một deferred `w` với modifier `d`.
-- Kiểu đặt dấu Traditional và Modern.
-- Spell check, smart/eager restore, Vietnamese-first và Flip.
-- Raw keys, diff tối thiểu và semantics revert hiện tại.
+## Tham khảo kỹ thuật · V5
 
-Flip phải khôi phục chính xác chuỗi phím gốc khi người dùng muốn giữ Latin hoặc ký tự
-`[`/`]`. Lựa chọn Latin sau Flip tiếp tục được giữ qua word boundary như Telex hiện tại.
+<FAQ id="inherited-behavior" question="Quy tắc nào được giữ lại từ Telex?">
 
-## Phân biệt với Telex hiện tại \{#vs-current-telex\}
+Hai kiểu gõ dùng chung quy tắc đặt dấu, xử lý `aa`, `ee`, `oo` ở nhiều vị trí, chuẩn hóa `ươ`, `ưa`, `ưu` và kết hợp `w` với `d`. Phím `w` sau âm đầu là [ngoại lệ](#w-after-onset). Cả hai hỗ trợ đặt dấu truyền thống và hiện đại, kiểm tra chính tả, khôi phục tiếng Anh và Flip.
 
 | Tình huống | Telex | Telex nâng cao |
 | --- | --- | --- |
-| `]` và `[` | Ký tự literal | Tạo `ư` và `ơ` |
-| `w` khi âm tiết chưa có nguyên âm | Literal hoặc chờ nguyên âm sau | Tạo `ư` |
+| `]` và `[` | Giữ nguyên ký tự | Tạo `ư` và `ơ` |
+| `w` khi âm tiết chưa có nguyên âm | Giữ nguyên hoặc chờ nguyên âm sau | Tạo `ư` |
 | Các quy tắc V1–V3 | Có | Có |
 
-Mode Telex hiện tại phải giữ nguyên để tránh collision khi nhập tiếng Anh hoặc mã nguồn.
-Người dùng chủ động chọn Telex nâng cao sẽ chấp nhận phạm vi biến đổi rộng hơn và dùng
-Flip làm escape chính thức.
+Bảng trên ghi cách Funput xử lý cặp phím `][`. Xem thêm [tài liệu UniKey](https://www.unikey.org/support/ukmanual.html).
 
-## Ngoài phạm vi \{#out-of-scope\}
+</FAQ>
 
-V5 không bao gồm deferred tone, hoán vị modifier tùy ý, dictionary, prediction,
-autocorrect hoặc thay đổi behavior mặc định của Telex. Ánh xạ `{` → `Ơ` và `}` → `Ư`
-(bản viết hoa của `[`/`]` trong UniKey) cần một quyết định sản phẩm riêng trước khi được
-thêm vào đặc tả.
+<FAQ id="out-of-scope" question="Những gì nằm ngoài đặc tả V5?">
 
-## Hợp đồng kiến trúc \{#architecture-contract\}
+V5 giữ nguyên Telex mặc định. Đặc tả không bổ sung tính năng đặt dấu thanh trước nguyên âm, đảo tùy ý thứ tự phím, từ điển, dự đoán từ hoặc tự sửa lỗi. Hai ánh xạ chữ hoa `{` → `Ơ` và `}` → `Ư` chưa thuộc V5.
 
-- `funput-core` là nguồn sự thật duy nhất cho mapping, validation và transform.
-- `funput-engine` tiếp tục quản lý session, raw keys, Flip, restore và diff; không nhân
-  đôi quy tắc Full Telex.
-- FFI/JNI phải biểu diễn được mode mới bằng một giá trị ổn định và giữ tương thích với
-  các giá trị Telex/VNI hiện có.
-- Mỗi platform chỉ chịu trách nhiệm hiển thị lựa chọn, lưu/đọc cấu hình và truyền mode
-  xuống engine.
-- CLI, import/export cấu hình và migration phải dùng một identifier ổn định, đề xuất
-  `advanced-telex`; cấu hình cũ không có giá trị này vẫn giữ nguyên behavior.
+</FAQ>
 
-Vì vậy behavior chỉ được implement một lần trong Rust core, nhưng mode mới vẫn cần wiring
-qua engine boundary, FFI/JNI và UI/settings của từng platform trước khi người dùng có thể
-chọn nó.
+<FAQ id="architecture-contract" question="Các thành phần của Funput xử lý Telex nâng cao ra sao?">
+
+- `funput-core` định nghĩa ánh xạ, kiểm tra và biến đổi ký tự.
+- `funput-engine` quản lý phiên gõ, phím gốc, khôi phục, Flip và phần văn bản cần thay thế. Flip giữ lựa chọn chữ Latin khi chuyển sang từ tiếp theo.
+- FFI và JNI cần giữ ổn định giá trị của Telex và VNI khi thêm kiểu gõ mới.
+- Giao diện từng nền tảng hiển thị, lưu và chuyển lựa chọn cho bộ xử lý. CLI và chức năng nhập, xuất cấu hình cần dùng cùng mã `advanced-telex` và giữ cách đọc cấu hình cũ.
+
+</FAQ>

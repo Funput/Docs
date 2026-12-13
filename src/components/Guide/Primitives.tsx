@@ -53,3 +53,13 @@ export function SettingsPath({
     </List>
   );
 }
+
+export function KeySequence({keys}: {keys: string}) {
+  return (
+    <span className={s.keySequence}>
+      {Array.from(keys, (key, index) => (
+        <Keycap key={index}>{key}</Keycap>
+      ))}
+    </span>
+  );
+}

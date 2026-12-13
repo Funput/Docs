@@ -238,3 +238,20 @@
     grid-column: 1/-1;
   }
 }
+
+.keySequence {
+  display: inline-flex;
+  gap: 0.15rem;
+  vertical-align: middle;
+}
+.keySequence .key {
+  padding: 0.06em 0.32em;
+  min-width: 1.32em;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .keySequence {
+    gap: 0.08rem;
+    font-size: 0.85rem;
+  }
+}

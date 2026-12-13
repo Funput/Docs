@@ -1,4 +1,4 @@
-export {Steps, Step, Keycap, Shortcut, SettingsPath} from './Primitives';
+export {Steps, Step, Keycap, KeySequence, Shortcut, SettingsPath} from './Primitives';
 export {DownloadCard, DownloadGrid} from './DownloadCard';
 export {FAQ} from './FAQ';
 export {Screenshot, Gallery} from './Screenshot';
