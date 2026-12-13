@@ -66,6 +66,19 @@ const config: Config = {
     },
   },
 
+  plugins: process.env.NODE_ENV === 'development' ? [
+    () => ({
+      name: 'funput-guide-showcase',
+      contentLoaded({actions}) {
+        actions.addRoute({
+          path: '/component-showcase',
+          component: '@site/src/showcase/index.tsx',
+          exact: true,
+        });
+      },
+    }),
+  ] : [],
+
   presets: [
     [
       'classic',
