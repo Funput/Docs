@@ -125,8 +125,8 @@
 }
 
 .featured .cardAction a {
-  color: #211208;
-  background: var(--ifm-color-primary);
+  color: var(--surface);
+  background: var(--link);
   border-color: transparent;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .featured .cardAction a:hover {
-  background-color: var(--ifm-color-primary-light);
+  background-color: var(--ink);
 }
 
 .cardAction a:focus-visible,

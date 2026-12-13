@@ -1,45 +1,86 @@
 ---
 title: Tổng quan cài đặt
 sidebar_position: 1
+description: Chọn Homebrew hoặc Scoop để cài, cập nhật và gỡ Funput Term.
 ---
+
+import {Tabs, TabItem} from '@site/src/components/Guide';
 
 # Cài đặt Funput Term
 
-Funput Term được phân phối qua **Homebrew** (macOS/Linux) và **Scoop** (Windows). Bản macOS/Linux
-dùng cùng một lệnh:
+Chọn hệ điều hành để xem cách cài công cụ dòng lệnh `funput` và kiểm tra bộ gõ trong terminal.
+
+| Hệ điều hành | Cách cài đặt |
+| --- | --- |
+| macOS (Apple Silicon / Intel) | [Homebrew](./macos.mdx) |
+| Linux (x86_64 / arm64) | [Homebrew](./linux.mdx) |
+| Windows (x86_64) | [Scoop](./windows.mdx) |
+
+Nếu đã cài trình quản lý gói, hãy chạy hai lệnh dành cho hệ điều hành của bạn.
+
+<Tabs label="Chọn hệ điều hành" queryString="platform" defaultValue="unix">
+<TabItem value="unix" label="macOS / Linux" icon="terminal">
 
 ```bash
 brew tap funput/tap
 brew install funput
 ```
 
-Lệnh này cài binary **`funput`**; công cụ terminal nằm ở lệnh con `funput term`.
+</TabItem>
+<TabItem value="windows" label="Windows" icon="desktop">
 
-| Nền tảng | Hướng dẫn | Cài đặt |
-| -------- | --------- | ------- |
-| macOS (Apple Silicon / Intel) | [Cài đặt trên macOS](./macos) | Homebrew |
-| Linux (x86_64 / arm64) | [Cài đặt trên Linux](./linux) | Homebrew (Linuxbrew) |
-| Windows (x86_64) | [Cài đặt trên Windows](./windows) | Scoop |
-
-## Bottle hay build từ nguồn? \{#bottle-or-source\}
-
-`brew install funput` sẽ dùng **bottle** (nhị phân dựng sẵn) khi có sẵn cho nền tảng của bạn —
-cài **tức thì, không cần biên dịch**. Nếu nền tảng của bạn chưa có bottle, Homebrew **tự động
-biên dịch từ nguồn** (cần toolchain Rust). Hiện có bottle cho **macOS Apple Silicon** và
-**Linux x86_64**; các nền tảng khác build từ nguồn.
-
-:::info
-
-Cài qua Homebrew **không bị Gatekeeper chặn** trên macOS, và không cần cấp quyền hệ thống nào.
-
-:::
-
-## Cập nhật & gỡ \{#update-uninstall\}
-
-```bash
-brew update && brew upgrade funput   # cập nhật lên bản mới nhất
-brew uninstall funput                # gỡ
+```powershell
+scoop bucket add funput https://github.com/Funput/scoop-funput
+scoop install funput
 ```
 
-Homebrew **không tự cập nhật nền**: chạy `brew upgrade` khi bạn muốn lên bản mới. Trên Windows
-(Scoop) tương ứng là `scoop update funput` — xem [trang Windows](./windows).
+</TabItem>
+</Tabs>
+
+Sau khi cài, chạy `funput --version` để xem phiên bản rồi [mở phiên gõ tiếng Việt](../intro.mdx).
+
+## Vì sao Homebrew cần biên dịch? \{#bottle-or-source\}
+
+Homebrew ưu tiên bản dựng sẵn (bottle) nếu có bản phù hợp với máy Mac dùng Apple Silicon hoặc Linux x86_64. Nếu không tìm thấy bản phù hợp, Homebrew sẽ cài công cụ Rust để biên dịch từ mã nguồn. Lần cài đầu có thể lâu hơn.
+
+## Cập nhật và gỡ cài đặt \{#update-uninstall\}
+
+**Cập nhật Funput**
+
+<Tabs label="Chọn hệ điều hành" queryString="platform" defaultValue="unix">
+<TabItem value="unix" label="macOS / Linux" icon="terminal">
+
+```bash
+brew update && brew upgrade funput
+```
+
+</TabItem>
+<TabItem value="windows" label="Windows" icon="desktop">
+
+```powershell
+scoop update funput
+```
+
+</TabItem>
+</Tabs>
+
+**Gỡ Funput**
+
+Chỉ chạy lệnh này nếu bạn muốn xóa công cụ dòng lệnh `funput`.
+
+<Tabs label="Chọn hệ điều hành" queryString="platform" defaultValue="unix">
+<TabItem value="unix" label="macOS / Linux" icon="terminal">
+
+```bash
+brew uninstall funput
+```
+
+</TabItem>
+<TabItem value="windows" label="Windows" icon="desktop">
+
+```powershell
+scoop uninstall funput
+```
+
+</TabItem>
+</Tabs>

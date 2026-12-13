@@ -1,21 +1,24 @@
 ---
 title: Linux
 sidebar_position: 3
+description: Cài Funput Term trên Linux, kiểm tra phím gõ tiếng Việt và cập nhật công cụ.
 ---
+
+import {Shortcut} from '@site/src/components/Guide';
 
 # Cài Funput Term trên Linux
 
-Trên Linux, Funput Term cài qua **Homebrew (Linuxbrew)** — cùng lệnh như macOS.
+Mở Terminal để cài Funput Term bằng Homebrew.
 
-## Điều kiện \{#requirements\}
+## Chuẩn bị \{#requirements\}
 
-Cần có [Homebrew trên Linux](https://docs.brew.sh/Homebrew-on-Linux). Nếu chưa có:
+Nếu chưa có [Homebrew](https://docs.brew.sh/Homebrew-on-Linux), chạy lệnh sau.
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Nhớ thêm `brew` vào PATH theo hướng dẫn hiện ra cuối bước cài (dòng `eval "$(...brew shellenv)"`).
+Làm theo hướng dẫn cuối quá trình cài đặt để thêm `brew` vào `PATH`.
 
 ## Cài đặt \{#install\}
 
@@ -24,45 +27,60 @@ brew tap funput/tap
 brew install funput
 ```
 
-- **x86_64** → cài **bottle** dựng sẵn (tức thì).
-- **arm64 (aarch64)** → hiện chưa có bottle, Homebrew tự **biên dịch từ nguồn** (kéo toolchain
-  Rust; lần đầu lâu hơn).
+Trên máy Linux x86_64, Homebrew ưu tiên bản dựng sẵn. Trên máy Linux arm64, Homebrew có thể cần biên dịch từ mã nguồn. Đợi lệnh cài đặt kết thúc rồi kiểm tra phiên bản.
 
-:::caution[Đừng chạy chung với IME hệ thống]
+## Kiểm tra bộ gõ \{#verify\}
 
-Funput Term và IME hệ thống (**fcitx5** / **ibus**) soạn tiếng Việt **độc lập**. Nếu bật cả hai,
-IME hệ thống bỏ dấu **trước** khi phím tới terminal, khiến `Ctrl-\` có vẻ "không tắt được tiếng
-Việt" — dù Funput Term vẫn hoạt động đúng (tiêu đề/con trỏ vẫn đổi).
-
-Khi dùng Funput Term, hãy chuyển IME hệ thống về **tiếng Anh** (hoặc tắt), và đừng bật đồng thời.
-
-:::
-
-## Kiểm tra \{#verify\}
+Kiểm tra xem terminal đã nhận lệnh `funput` chưa.
 
 ```bash
 funput --version
+```
+
+Nếu thấy số phiên bản, bạn đã cài xong.
+
+:::caution[Tránh gõ dấu hai lần]
+Chuyển bộ gõ hệ thống sang tiếng Anh trước khi dùng Funput Term. Nếu cả hai cùng bật, bộ gõ hệ thống có thể thêm dấu trước khi phím đến terminal.
+:::
+
+Mở một phiên mới bằng lệnh sau.
+
+```bash
 funput term -- "$SHELL"
 ```
 
-Gõ thử `Tieesng Vieejt` (Telex) → ra `Tiếng Việt`. `Ctrl-\` bật/tắt tiếng Việt; `Ctrl-^` đổi
-Telex ↔ VNI.
+Dùng <Shortcut keys={["Ctrl", "\\"]} /> để bật tiếng Việt và <Shortcut keys={["Ctrl", "^"]} /> để chọn Telex. Gõ `Tieesng Vieejt` tại dấu nhắc. Bạn sẽ thấy **Tiếng Việt**. Xóa dòng vừa gõ trước khi chạy lệnh khác.
 
 ## Cấu hình dùng chung \{#shared-config\}
 
-Funput Term đọc `~/.config/Funput/settings.json` — **cùng file** với IME Funput trên Linux, nên
-phương thức gõ, gõ tắt… được chia sẻ. Xem [trang giới thiệu](../intro) để biết các biến môi
-trường ghi đè.
+Trên Linux, Funput Term và bộ gõ Funput thường đọc cùng tệp `~/.config/Funput/settings.json`. Xem [cách thay đổi cấu hình](../intro.mdx#configuration) cho một phiên riêng.
 
-## Luôn bật trong shell \{#enable-in-shell\}
+## Tự mở một chương trình qua Funput Term \{#enable-in-shell\}
+
+Nếu thường dùng `claude` trong Bash, Zsh hoặc Fish, bạn có thể đặt bí danh để mỗi lần chạy `claude`, shell sẽ gọi `funput term -- claude`. Xem trước cấu hình bằng lệnh sau.
+
+```bash
+funput term install --alias claude
+```
+
+Để lưu bí danh vào tệp cấu hình của shell, chạy lệnh sau rồi mở một phiên mới.
 
 ```bash
 funput term install --alias claude --write
 ```
 
-## Cập nhật & gỡ \{#update-uninstall\}
+## Cập nhật và gỡ cài đặt \{#update-uninstall\}
+
+**Cập nhật Funput**
 
 ```bash
 brew update && brew upgrade funput
+```
+
+**Gỡ Funput**
+
+Chỉ chạy lệnh này nếu bạn muốn xóa công cụ dòng lệnh `funput`.
+
+```bash
 brew uninstall funput
 ```

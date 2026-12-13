@@ -1,19 +1,24 @@
 ---
 title: macOS
 sidebar_position: 2
+description: Cài Funput Term trên macOS, kiểm tra phím gõ tiếng Việt và cập nhật công cụ.
 ---
+
+import {Shortcut} from '@site/src/components/Guide';
 
 # Cài Funput Term trên macOS
 
-Funput Term cài qua **Homebrew**, hỗ trợ cả **Apple Silicon** (M-series) và **Intel**.
+Mở Terminal để cài Funput Term bằng Homebrew.
 
-## Điều kiện \{#requirements\}
+## Chuẩn bị \{#requirements\}
 
-Cần có [Homebrew](https://brew.sh). Nếu chưa có:
+Nếu chưa có [Homebrew](https://brew.sh), chạy lệnh sau.
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
+
+Làm theo hướng dẫn cuối quá trình cài đặt để thêm `brew` vào `PATH`.
 
 ## Cài đặt \{#install\}
 
@@ -22,40 +27,56 @@ brew tap funput/tap
 brew install funput
 ```
 
-- **Apple Silicon** → cài **bottle** dựng sẵn (tức thì, khoảng vài trăm KB tải về).
-- **Intel** → hiện chưa có bottle, Homebrew tự **biên dịch từ nguồn** (kéo toolchain Rust; lần
-  cài đầu lâu hơn, sau đó có thể `brew autoremove` để dọn toolchain).
+Trên máy Apple Silicon, Homebrew ưu tiên bản dựng sẵn. Trên máy Intel, Homebrew có thể cần biên dịch từ mã nguồn. Đợi lệnh cài đặt kết thúc rồi kiểm tra phiên bản.
 
-:::info
+## Kiểm tra bộ gõ \{#verify\}
 
-Cài qua Homebrew không bị Gatekeeper chặn — không cần ký/notarize, không cần cấp quyền hệ thống.
-
-:::
-
-## Kiểm tra \{#verify\}
+Kiểm tra xem terminal đã nhận lệnh `funput` chưa.
 
 ```bash
 funput --version
+```
+
+Nếu thấy số phiên bản, bạn đã cài xong.
+
+:::caution[Tránh gõ dấu hai lần]
+Chuyển bộ gõ hệ thống sang tiếng Anh trước khi dùng Funput Term. Nếu cả hai cùng bật, bộ gõ hệ thống có thể thêm dấu trước khi phím đến terminal.
+:::
+
+Mở một phiên mới bằng lệnh sau.
+
+```bash
 funput term -- $SHELL
 ```
 
-Trong phiên `funput term -- $SHELL`, gõ thử `Tieesng Vieejt` (Telex) → ra `Tiếng Việt`. Nhấn
-`Ctrl-\` để bật/tắt tiếng Việt; tiêu đề cửa sổ đổi giữa `Funput · VI · Telex` và `Funput · EN`.
+Dùng <Shortcut keys={["Ctrl", "\\"]} /> để bật tiếng Việt và <Shortcut keys={["Ctrl", "^"]} /> để chọn Telex. Gõ `Tieesng Vieejt` tại dấu nhắc. Bạn sẽ thấy **Tiếng Việt**. Xóa dòng vừa gõ trước khi chạy lệnh khác.
 
-## Luôn bật trong shell \{#enable-in-shell\}
+## Tự mở một chương trình qua Funput Term \{#enable-in-shell\}
 
-Thêm alias để một lệnh luôn chạy qua Funput Term:
+Nếu thường dùng `claude` trong Bash, Zsh hoặc Fish, bạn có thể đặt bí danh để mỗi lần chạy `claude`, shell sẽ gọi `funput term -- claude`. Xem trước cấu hình bằng lệnh sau.
+
+```bash
+funput term install --alias claude
+```
+
+Để lưu bí danh vào tệp cấu hình của shell, chạy lệnh sau rồi mở một phiên mới.
 
 ```bash
 funput term install --alias claude --write
 ```
 
-Đoạn tích hợp được ghi vào file rc của shell (zsh/bash/fish tự nhận diện). Mở shell mới, `claude`
-sẽ tự chạy qua `funput term -- claude`. Bỏ `--write` để chỉ xem trước đoạn cấu hình.
+## Cập nhật và gỡ cài đặt \{#update-uninstall\}
 
-## Cập nhật & gỡ \{#update-uninstall\}
+**Cập nhật Funput**
 
 ```bash
 brew update && brew upgrade funput
+```
+
+**Gỡ Funput**
+
+Chỉ chạy lệnh này nếu bạn muốn xóa công cụ dòng lệnh `funput`.
+
+```bash
 brew uninstall funput
 ```

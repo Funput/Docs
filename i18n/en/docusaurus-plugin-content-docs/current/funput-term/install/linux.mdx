@@ -1,71 +1,86 @@
 ---
 title: Linux
 sidebar_position: 3
+description: Install Funput Term on Linux, test Vietnamese input and manage updates.
 ---
+
+import {Shortcut} from '@site/src/components/Guide';
 
 # Install Funput Term on Linux
 
-On Linux, Funput Term installs via **Homebrew (Linuxbrew)** — the same command as macOS.
+Open Terminal to install Funput Term with Homebrew.
 
-## Prerequisite
+## Before you start \{#prerequisite\}
 
-You need [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux). If you don't have it yet:
+If [Homebrew](https://docs.brew.sh/Homebrew-on-Linux) isn’t installed, run the following command.
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Add `brew` to your PATH as shown at the end of the install (the `eval "$(...brew shellenv)"`
-line).
+Follow the installer’s final instructions to add `brew` to your `PATH`.
 
-## Install
+## Install \{#install\}
 
 ```bash
 brew tap funput/tap
 brew install funput
 ```
 
-- **x86_64** → installs a prebuilt **bottle** (instant).
-- **arm64 (aarch64)** → no bottle yet, so Homebrew **builds from source** (pulls the Rust
-  toolchain; the first install takes longer).
+Homebrew prefers a prebuilt package on Linux x86_64. On Linux arm64, it may need to build from source. Wait for installation to finish before checking the version.
 
-:::caution[Don't run it alongside your system IME]
+## Test Vietnamese input \{#verify\}
 
-Funput Term and your system IME (**fcitx5** / **ibus**) compose Vietnamese **independently**. If
-both are on, the system IME adds diacritics **before** keystrokes reach the terminal, making
-`Ctrl-\` appear to "not turn Vietnamese off" — even though Funput Term is working correctly (its
-title/cursor indicators still flip).
-
-When using Funput Term, switch your system IME to **English** (or turn it off), and don't run
-both at once.
-
-:::
-
-## Verify
+Check that your terminal can find `funput`.
 
 ```bash
 funput --version
+```
+
+If the command prints a version number, installation succeeded.
+
+:::caution[Avoid processing each key twice]
+Switch your system keyboard to English before starting Funput Term. Otherwise the system input method may add accents before keystrokes reach the terminal.
+:::
+
+Start a new session.
+
+```bash
 funput term -- "$SHELL"
 ```
 
-Try typing `Tieesng Vieejt` (Telex) → you get `Tiếng Việt`. `Ctrl-\` toggles Vietnamese;
-`Ctrl-^` switches Telex ↔ VNI.
+Use <Shortcut keys={["Ctrl", "\\"]} /> to toggle Vietnamese and <Shortcut keys={["Ctrl", "^"]} /> to select Telex. Type `Tieesng Vieejt` at the prompt. You should see **Tiếng Việt**. Clear the line before entering another command.
 
-## Shared configuration
+## Shared settings \{#shared-configuration\}
 
-Funput Term reads `~/.config/Funput/settings.json` — the **same file** as the Funput IME on
-Linux, so the input method, text expansions, and more are shared. See the
-[introduction](../intro) for the environment variables that override it.
+On Linux, Funput Term and the Funput input method normally share `~/.config/Funput/settings.json`. See [configuration](../intro.mdx#configuration) to override settings for a single session.
 
-## Always-on in your shell
+## Start a program with Funput Term automatically \{#always-on-in-your-shell\}
+
+If you use `claude` in Bash, Zsh or Fish, you can make it start through `funput term -- claude` each time. Preview the alias first.
+
+```bash
+funput term install --alias claude
+```
+
+To save the alias to your shell configuration, run the command below and open a new session.
 
 ```bash
 funput term install --alias claude --write
 ```
 
-## Update & uninstall
+## Update or uninstall \{#update--uninstall\}
+
+**Update Funput**
 
 ```bash
 brew update && brew upgrade funput
+```
+
+**Uninstall Funput**
+
+Run this command only if you want to remove the `funput` command-line tool.
+
+```bash
 brew uninstall funput
 ```
