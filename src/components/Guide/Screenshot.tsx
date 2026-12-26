@@ -6,6 +6,8 @@ import s from './screenshot.module.css';
 type Shot = {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   caption?: string;
   variant?: 'iphone' | 'android' | 'macos' | 'windows' | 'plain';
 };
@@ -13,13 +15,15 @@ type Images = {images: Shot[]};
 const origin = {x: 0, y: 0};
 
 // Keep the original PNG for the zoomable viewer and as a fallback.
-function Preview({src, alt}: Shot) {
+function Preview({src, alt, width, height}: Shot) {
   if (
     !/^\/img\/(ios\/step[123]|ios\/step4-[12]|android\/(keyboard|settings|typing)|funput-(vni|telex))\.png$/.test(
       src,
     )
   ) {
-    return <img src={src} alt={alt} loading="lazy" />;
+    return (
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+    );
   }
   return (
     <picture>
@@ -228,7 +232,7 @@ export function Gallery({images}: Images) {
           );
         }}
       >
-        {images.map(({src, alt, caption, variant = 'plain'}, i) => (
+        {images.map(({src, alt, caption, variant = 'plain', width, height}, i) => (
           <figure key={src + i}>
             <button
               className={s.frame}
@@ -245,7 +249,7 @@ export function Gallery({images}: Images) {
                   {variant === 'macos' ? '● ● ●' : '−　□　×'}
                 </span>
               )}
-              <Preview src={src} alt={alt} />
+              <Preview src={src} alt={alt} width={width} height={height} />
               <ZoomIn aria-hidden />
             </button>
             {caption && <figcaption>{caption}</figcaption>}

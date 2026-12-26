@@ -1,10 +1,10 @@
 ---
 title: Windows
-description: Install Funput from Microsoft Store or run the portable version and try typing in Notepad.
+description: Install Funput on Windows, choose Telex, Telex+ or VNI, set up text expansion, convert Vietnamese text and back up your settings.
 sidebar_position: 3
 ---
 
-import {Tabs, TabItem, SettingsPath, TypingCheck, FAQ, Shortcut, Steps, Step, DownloadCard} from '@site/src/components/Guide';
+import {Screenshot, Gallery, Tabs, TabItem, SettingsPath, TypingCheck, FAQ, Shortcut, Steps, Step, DownloadCard} from '@site/src/components/Guide';
 
 # Install on Windows
 
@@ -50,7 +50,7 @@ Compare the hash with the contents of the `.sha256` file. If they differ, downlo
 
 ## Install / first run
 
-Quit any other Vietnamese input method before opening Funput. To switch editions, use <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> in the old edition and import the file in the new one.
+If you’re switching between the Store and portable editions, [export your settings](#backup) before quitting the old one. Close any other Vietnamese input method before opening Funput.
 
 <Tabs label="Install" queryString="method" defaultValue="store">
 <TabItem value="store" label="Microsoft Store" icon="store">
@@ -67,7 +67,7 @@ Select **Open** in Microsoft Store or search for **Funput** in Start.
 
 <Step>
 
-Choose **Telex**, **Telex+** or **VNI** when Funput opens for the first time.
+On the welcome screen, select **Bắt đầu** (Start).
 
 </Step>
 
@@ -88,7 +88,7 @@ Move `Funput-<version>.exe` to a permanent folder you can write to, such as `%LO
 
 <Step>
 
-Double-click the file and choose an input method.
+Double-click the file and select **Bắt đầu** (Start) on the welcome screen.
 
 </Step>
 
@@ -107,9 +107,13 @@ If Windows shows a warning, check that the file came from the official GitHub re
 
 ## Getting started
 
-Look for Funput in the system tray. A color icon means Vietnamese input is on. A monochrome icon means English input is on.
+On the **Bạn quen gõ kiểu nào?** screen, choose **Telex** if you type `as` for **á**, or **VNI** if you type `a1`. Choose **Telex+** to also use the square bracket keys for **ơ** and **ư**.
 
-Press <Shortcut keys={["Ctrl", "`"]} /> to switch modes. In **Settings**, you can change this to <Shortcut keys={["Ctrl", "Space"]} /> or <Shortcut keys={["Alt", "Shift"]} />.
+<Screenshot src="/img/windows/welcome.webp" width={1760} height={1207} alt="First-run screen with Telex, Telex+ and VNI below a demonstration of typing Non nước" />
+
+Select **Tiếp tục** (Continue), follow the prompts to type **chào**, then select **Xong** (Done). Try typing in Notepad or in the box below.
+
+The Funput icon in the system tray is in color for Vietnamese (**VI**) and monochrome for English (**EN**). Press <Shortcut keys={["Ctrl", "`"]} /> to switch modes.
 
 <TypingCheck />
 
@@ -126,24 +130,66 @@ See the [Telex and VNI key charts](../input-methods/vietnamese) for other tone m
 
 ## Using the system tray
 
-**Left-click** the Funput icon to open or close **Control Center**. Switch input methods, toggle Vietnamese, spell check, English restore or auto-capitalization, and check your shortcut and tone placement. Open **Settings** for more options.
+**Left-click** the Funput icon to open or close **Control Center**. Select **VI** and choose an input method. You can also change tone placement and toggle auto-capitalization, spell checking, English word restoration and text expansion.
 
-**Right-click** for **Settings**, **Charset converter** or **Quit**. The portable edition also includes **Check for updates**.
+<Screenshot src="/img/windows/control-center.webp" width={674} height={1294} alt="Control Center with VI, VNI and modern tone placement selected" caption="Select the arrow next to Gõ tắt to open your abbreviations." />
+
+**Right-click** for **Cài đặt…** (Settings), **Chuyển mã…** (Convert text), **Khởi động lại bộ gõ** (Restart the input engine) or **Thoát** (Quit). The portable edition also offers **Kiểm tra cập nhật…** (Check for updates).
 
 ## Configuration
 
-Right-click Funput in the system tray, choose **Settings** and select a section.
+Right-click the Funput icon and choose **Cài đặt…** (Settings). The five sections on the left use the Vietnamese labels shown below.
 
-| Section | What you can change |
+<Screenshot src="/img/windows/overview.webp" width={2000} height={1391} alt="Overview with the EN and VI switch, three input methods and four quick settings" />
+
+| Section | What you can do |
 | --- | --- |
-| **Overview** | Vietnamese on/off · input method · auto-disable when switching to a Japanese/Korean/Chinese keyboard · launch at login |
-| **Typing** | Input method · tone placement (traditional `hòa` / modern `hoà`) · English restore · instant restore · spell check · auto-capitalization |
-| **Shortcuts** | Vietnamese toggle key · key to flip the word you just typed (off by default) |
-| **Text expansion** | Abbreviation table that expands as you type, with optional case-insensitive matching |
-| **Data** | Export / import configuration · charset converter · import a UniKey abbreviation table |
-| **About** | Version · check for updates · links |
+| **Tổng quan** (Overview) | Choose EN or VI and an input method, remember each app’s language, disable Vietnamese when switching to layouts such as Japanese or Korean, or start Funput at login. |
+| **Tiếng Việt** (Vietnamese) | Set tone placement, extra initial consonants and auto-capitalization. Telex+ also lets you toggle the square bracket shortcuts. |
+| **Anh - Việt** (English and Vietnamese) | Choose how to handle English words, change the language shortcut, switch the last word between languages or keep the current word as typed. |
+| **Gõ tắt** (Text expansion) | [Create and test abbreviations](#text-expansion), change expansion rules or import a UniKey table. |
+| **Funput** | Check the version, [convert text](#conversion), [back up settings](#backup) or view the source code. |
 
-Changes take effect immediately and persist across restarts.
+Enable **Tự nhớ Anh - Việt** to remember the input language for each app. For example, select **VI** in Word and **EN** in Terminal. When you return to Word, Funput switches back to **VI**.
+
+### Tone placement and language switching
+
+- Under **Tiếng Việt → Kiểu đặt dấu** (Tone placement), select **Truyền thống** (Traditional) for **hòa, khỏe** or **Hiện đại** (Modern) for **hoà, khoẻ**.
+- Under **Anh - Việt → Từ tiếng Anh** (English words), select **Sửa khi xong** to restore an English word once you finish it or **Sửa tức thì** to restore it as you type.
+- Under **Phím chuyển Anh - Việt** (Language shortcut), choose <Shortcut keys={["Ctrl", "Space"]} />, <Shortcut keys={["Alt", "Shift"]} /> or **Phím khác…** (Custom shortcut) if the default conflicts with another app.
+- Enable **Lật từ vừa gõ** to switch just the last word between English and Vietnamese. Choose <Shortcut keys={["Ctrl", "Shift", "Z"]} /> or another shortcut. This feature is off by default.
+
+<Gallery images={[
+  {src: '/img/windows/vietnamese.webp', width: 2000, height: 1391, alt: 'Vietnamese settings showing tone placement in Hoà Bình', caption: 'Tiếng Việt · Vietnamese'},
+  {src: '/img/windows/english.webp', width: 2000, height: 1391, alt: 'English word handling with the example coffee and language shortcuts', caption: 'Anh - Việt · Language switching'},
+]} />
+
+### Create and test an abbreviation \{#text-expansion\}
+
+1. Open **Gõ tắt** (Text expansion), turn on the switch at the top and select **Thêm** (Add).
+2. Enter an abbreviation such as `camon` and the text **Cảm ơn bạn đã liên hệ.** Select **Lưu** (Save).
+3. In **Gõ thử** (Try it), type `camon` and press Space. Check that the full sentence appears.
+
+<Screenshot src="/img/windows/shortcuts.webp" width={2000} height={1391} alt="Abbreviations on the left with the full reply and test field on the right" />
+
+Choose **Cách bung** (Expansion rules) to match capitalization, expand in EN mode or trigger expansion with Enter or Tab. To use an existing UniKey table, choose **Nhập, xuất → Nhập từ UniKey** (Import/export → Import from UniKey).
+
+### Convert text and files \{#conversion\}
+
+Right-click the tray icon and select **Chuyển mã…** (Convert text) or open **Cài đặt → Funput → Chuyển mã**.
+
+**For text**, copy the passage and select **Dán văn bản** (Paste text). Check the source encoding on the left and choose the target on the right. For example, to read an old TCVN3 document in a modern app, select **TCVN3 (ABC)** and **Unicode dựng sẵn** (precomposed Unicode). Compare **Trước** (Before) and **Sau** (After), then choose **Chép** (Copy) or **Lưu tệp** (Save file).
+
+**For multiple files**, select **Chọn tệp** (Choose files) or drag a folder into the window. Select an encoding for any row marked **Chọn bảng mã** (Choose encoding). Funput skips files with an unknown encoding. Select **Chuyển** (Convert) with the file count, then **Mở thư mục** (Open folder). Funput saves copies in a subfolder named **Đã chuyển mã** alongside the originals.
+
+<Gallery images={[
+  {src: '/img/windows/converter.webp', width: 2000, height: 1391, alt: 'A notice converted from TCVN3 to precomposed Unicode', caption: 'Convert text'},
+  {src: '/img/windows/convert-files.webp', width: 2000, height: 1391, alt: 'Files with different encodings and one row that needs an encoding selected', caption: 'Convert multiple files'},
+]} />
+
+### Back up and restore settings \{#backup\}
+
+In **Cài đặt → Funput → Sao lưu** (Settings → Funput → Backup), select **Xuất** (Export) to save your preferences and abbreviations in one file. Save it outside the app folder if you plan to uninstall Funput. In the new installation, return to **Sao lưu**, select **Nhập** (Import) and choose the saved file.
 
 ### Where settings are stored
 
@@ -161,15 +207,15 @@ Funput generally can’t write to `C:\Program Files\Funput\`. Use `%LOCALAPPDATA
 
 </FAQ>
 
-For the **Microsoft Store build**, Windows manages the install directory. Do not move or modify files in `WindowsApps`; use <SettingsPath inline items={["Settings", "Data"]} /> to export and import configuration.
+For the **Microsoft Store build**, Windows manages the installation folder. Leave the files in `WindowsApps` in place and use [Backup](#backup) to transfer your settings.
 
 ## Known limitations
 
 Windows may block typing in elevated windows such as Registry Editor. When possible, reopen the target app without administrator privileges.
 
-<FAQ id="windows-appearance" question="Why is the Settings background opaque on Windows 10?">
+<FAQ id="windows-appearance" question="Why does the title bar look different on Windows 10?">
 
-Windows 10 version 1809 supports the Acrylic effect used in Control Center. The Mica background in Settings requires Windows 11.
+On Windows 11, Funput matches the title bar to the background of the Settings, Welcome and Converter windows. Windows 10 uses its default light or dark title bar.
 
 </FAQ>
 
@@ -183,15 +229,15 @@ Open **Library** in Microsoft Store to check for updates. Leave the installed fi
 
 | Where | Action |
 | ----- | ------ |
-| **System tray** | Right-click the Funput icon → **Check for updates…** |
-| **Settings** | <SettingsPath inline items={["Settings", "About", "Check for updates…"]} /> |
+| **System tray** | Right-click the Funput icon → **Kiểm tra cập nhật…** (Check for updates) |
+| **Settings** | <SettingsPath inline items={["Cài đặt", "Funput", "Cập nhật", "Kiểm tra"]} /> |
 
 Check for portable updates manually. Funput reads `funput-windows.json` from GitHub Releases, downloads the update, verifies its Ed25519 signature and restarts.
 
 ### Portable manual update
 
 1. Download the new `Funput-<version>.exe` from [GitHub Releases](https://github.com/Funput/Funput/releases)
-2. Quit Funput (tray menu → **Quit**)
+2. Quit Funput (tray menu → **Thoát**)
 3. Put the new file in the **same folder** as the old `Funput.exe`, then double-click the new file
 4. Funput replaces `Funput.exe` with the new build and cleans up the versioned file
 
@@ -199,12 +245,12 @@ Check for portable updates manually. Funput reads `funput-windows.json` from Git
 
 ### Microsoft Store build
 
-Quit Funput from the tray. Open <SettingsPath inline items={["Settings", "Apps"]} />, find **Funput** in the installed apps list and choose **Uninstall**. Export your configuration from <SettingsPath inline items={["Settings", "Data"]} /> first if you want to keep it.
+If you want to keep your settings, [export them](#backup) before quitting Funput from the tray. Open <SettingsPath inline items={["Settings", "Apps"]} />, find **Funput** in the installed apps list and choose **Uninstall**.
 
 ### Portable build
 
 :::caution
-Deleting the app folder also deletes the `settings.json` inside it. To keep your configuration, go to <SettingsPath inline items={["Settings", "Data", "Export configuration"]} /> before uninstalling.
+Deleting the app folder also deletes the `settings.json` inside it. To keep your settings, [export them](#backup) outside the folder before uninstalling.
 :::
 
 Quit Funput from the system tray. The commands below remove the app folder, the startup entry and the fallback settings in `%APPDATA%`. Check the folder path on the first line before running them in PowerShell.
@@ -223,6 +269,12 @@ For the portable build, see [Install / first run](#install--first-run). Only dow
 
 </FAQ>
 
+<FAQ id="restart-input" question="What if VI is on but accents stop working everywhere?">
+
+Right-click the tray icon and select **Khởi động lại bộ gõ** (Restart the input engine). Try `chaof` with Telex or `chao2` with VNI in Notepad. If you still don’t see **chào**, check whether another Vietnamese input method is running.
+
+</FAQ>
+
 <FAQ id="typing-does-not-work-in-apps-running-as-administrator" question="Why can’t I type in an app running as administrator?">
 
 Try opening the app without administrator rights. If it requires elevation, you can right-click the portable `Funput.exe` and select **Run as administrator**. Only elevate a verified copy.
@@ -237,13 +289,13 @@ Look for `Funput.exe` in the same folder. The portable edition uses a stable fil
 
 <FAQ id="vni-typing-produces-no-tone-marks" question="Why aren’t VNI tone marks appearing?">
 
-VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method in the Control Center or <SettingsPath inline items={["Settings", "Typing"]} />.
+VNI marks tones with **digits** (`chao2` → `chào`), not letters. If `chaof` is what you are used to, you are typing **Telex** — switch method in the Control Center or <SettingsPath inline items={["Cài đặt", "Tổng quan"]} />.
 
 </FAQ>
 
 <FAQ id="funput-does-not-start-with-windows" question="How do I start Funput with Windows?">
 
-Enable **Launch at login** in <SettingsPath inline items={["Settings", "Overview"]} />. For the Store build, also check <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> if Windows disabled startup. For the portable build, if you moved `Funput.exe` to a different folder, toggle the option off and on again so Funput records the new path.
+Enable **Tự khởi động** (Launch at login) in <SettingsPath inline items={["Cài đặt", "Tổng quan"]} />. For the Store build, also check <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> if Windows disabled startup. For the portable build, if you moved `Funput.exe` to a different folder, toggle the option off and on again so Funput records the new path.
 
 </FAQ>
 

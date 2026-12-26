@@ -1,10 +1,10 @@
 ---
 title: Windows
-description: Cài Funput từ Microsoft Store hoặc chạy bản portable, chọn kiểu gõ và thử trong Notepad.
+description: Cài Funput trên Windows, chọn Telex, Telex+ hoặc VNI, thiết lập gõ tắt, chuyển mã văn bản và sao lưu cấu hình.
 sidebar_position: 3
 ---
 
-import {Tabs, TabItem, SettingsPath, TypingCheck, FAQ, Shortcut, Steps, Step, DownloadCard} from '@site/src/components/Guide';
+import {Screenshot, Gallery, Tabs, TabItem, SettingsPath, TypingCheck, FAQ, Shortcut, Steps, Step, DownloadCard} from '@site/src/components/Guide';
 
 # Cài đặt trên Windows
 
@@ -50,7 +50,7 @@ So sánh mã SHA-256 với nội dung tệp `.sha256`. Nếu hai mã khác nhau,
 
 ## Cài đặt / chạy lần đầu \{#install\}
 
-Nếu đang dùng bộ gõ khác, hãy thoát bộ gõ đó trước khi mở Funput. Khi chuyển giữa hai bản Funput, hãy chọn <SettingsPath inline items={["Cài đặt", "Dữ liệu", "Xuất cấu hình"]} /> rồi nhập lại cấu hình trong bản mới.
+Nếu chuyển giữa bản Store và bản portable, hãy [xuất cấu hình](#backup) trước khi thoát bản cũ. Thoát các bộ gõ tiếng Việt khác rồi mở Funput.
 
 <Tabs label="Cài đặt" queryString="method" defaultValue="store">
 <TabItem value="store" label="Microsoft Store" icon="store">
@@ -67,7 +67,7 @@ Chọn **Mở** (Open) trong Microsoft Store hoặc tìm **Funput** trong menu S
 
 <Step>
 
-Chọn **Telex**, **Telex+** hoặc **VNI** khi mở Funput lần đầu.
+Khi màn hình chào xuất hiện, chọn **Bắt đầu**.
 
 </Step>
 
@@ -88,7 +88,7 @@ Chọn **Telex**, **Telex+** hoặc **VNI** khi mở Funput lần đầu.
 
 <Step>
 
-Nhấp đúp vào tệp và chọn kiểu gõ.
+Nhấp đúp vào tệp và chọn **Bắt đầu** trên màn hình chào.
 
 </Step>
 
@@ -107,9 +107,13 @@ Nếu Windows cảnh báo, hãy kiểm tra nguồn tải và mã SHA-256 trướ
 
 ## Bắt đầu gõ \{#start-typing\}
 
-Tìm biểu tượng Funput ở góc phải thanh tác vụ. Biểu tượng có màu khi bật tiếng Việt và chuyển sang đen trắng khi gõ tiếng Anh.
+Ở bước **Bạn quen gõ kiểu nào?**, chọn **Telex** nếu bạn gõ `as` để viết **á**, hoặc **VNI** nếu bạn gõ `a1`. Chọn **Telex+** nếu bạn muốn dùng thêm phím ngoặc vuông để gõ **ơ** và **ư**.
 
-Nhấn <Shortcut keys={["Ctrl", "`"]} /> để chuyển chế độ. Trong **Cài đặt**, bạn có thể đổi sang <Shortcut keys={["Ctrl", "Space"]} /> hoặc <Shortcut keys={["Alt", "Shift"]} />.
+<Screenshot src="/img/windows/welcome.webp" width={1760} height={1207} alt="Ba lựa chọn Telex, Telex+ và VNI dưới phần minh họa cách gõ Non nước" />
+
+Chọn **Tiếp tục**, gõ thử **chào** theo gợi ý trên màn hình, rồi chọn **Xong**. Mở Notepad hoặc thử ngay bên dưới.
+
+Biểu tượng Funput ở khay hệ thống có màu khi bạn gõ tiếng Việt (**VI**) và chuyển sang đen trắng khi gõ tiếng Anh (**EN**). Nhấn <Shortcut keys={["Ctrl", "`"]} /> để chuyển chế độ.
 
 <TypingCheck />
 
@@ -126,24 +130,66 @@ Dùng [bảng phím Telex và VNI](../input-methods/vietnamese) để tra các d
 
 ## Dùng Funput từ khay hệ thống \{#system-tray\}
 
-**Nhấp chuột trái** vào biểu tượng Funput để mở hoặc đóng **Control Center**. Tại đây bạn có thể đổi kiểu gõ, bật tiếng Việt, kiểm tra chính tả, khôi phục tiếng Anh và tự động viết hoa. Bạn cũng có thể xem phím chuyển, kiểu đặt dấu hoặc mở **Cài đặt**.
+**Nhấp chuột trái** vào biểu tượng Funput để mở hoặc đóng **Control Center**. Chọn **VI** rồi chọn kiểu gõ. Bạn cũng có thể đổi kiểu đặt dấu, bật hoặc tắt tự động viết hoa, kiểm tra chính tả, tự khôi phục tiếng Anh và gõ tắt.
 
-**Nhấp chuột phải** để mở **Cài đặt**, **Chuyển mã** hoặc **Thoát**. Bản portable có thêm mục **Kiểm tra cập nhật**.
+<Screenshot src="/img/windows/control-center.webp" width={674} height={1294} alt="Control Center đang chọn VI, VNI và kiểu đặt dấu hiện đại" caption="Bấm mũi tên bên cạnh Gõ tắt để mở danh sách chữ tắt." />
+
+**Nhấp chuột phải** để chọn **Cài đặt…**, **Chuyển mã…**, **Khởi động lại bộ gõ** hoặc **Thoát**. Bản portable có thêm mục **Kiểm tra cập nhật…**.
 
 ## Cấu hình \{#configuration\}
 
-Nhấp chuột phải vào biểu tượng Funput, chọn **Cài đặt** rồi mở mục bạn cần.
+Nhấp chuột phải vào biểu tượng Funput, chọn **Cài đặt…** rồi chọn một trong năm mục ở thanh bên trái.
 
-| Mục | Chỉnh được gì |
+<Screenshot src="/img/windows/overview.webp" width={2000} height={1391} alt="Trang Tổng quan với nút chuyển EN và VI, ba kiểu gõ và bốn nút tùy chọn nhanh" />
+
+| Mục | Bạn có thể làm gì? |
 | --- | --- |
-| **Tổng quan** | Bật/tắt tiếng Việt · kiểu gõ · tự tắt khi đổi bàn phím (Nhật, Hàn, Trung…) · khởi động cùng Windows |
-| **Cách gõ** | Kiểu gõ · kiểu đặt dấu (truyền thống `hòa` / hiện đại `hoà`) · tự khôi phục tiếng Anh · khôi phục tức thì · kiểm tra chính tả · tự động viết hoa |
-| **Phím tắt** | Phím chuyển VI/EN · phím lật lại từ vừa gõ (mặc định tắt) |
-| **Gõ tắt** | Tự mở rộng từ viết tắt, tùy chọn phân biệt chữ hoa và chữ thường |
-| **Dữ liệu** | Xuất / nhập cấu hình · công cụ Chuyển mã · nhập bảng gõ tắt từ UniKey |
-| **Giới thiệu** | Phiên bản · kiểm tra cập nhật · liên kết |
+| **Tổng quan** | Chọn EN hoặc VI và kiểu gõ, ghi nhớ chế độ theo ứng dụng, tự tắt tiếng Việt khi chuyển sang bàn phím Nhật, Hàn…, bật tự khởi động. |
+| **Tiếng Việt** | Chọn kiểu đặt dấu, phụ âm đầu mở rộng và tự động viết hoa. Với Telex+, bạn có thể bật hoặc tắt phím ngoặc vuông. |
+| **Anh - Việt** | Chọn cách xử lý từ tiếng Anh, đổi phím chuyển ngôn ngữ, lật từ vừa gõ hoặc giữ nguyên từ đang gõ. |
+| **Gõ tắt** | [Thêm và thử chữ tắt](#text-expansion), chọn cách bung hoặc nhập bảng gõ tắt UniKey. |
+| **Funput** | Kiểm tra phiên bản, [chuyển mã](#conversion), [sao lưu](#backup) hoặc xem mã nguồn. |
 
-Thay đổi có hiệu lực ngay và được giữ qua các lần khởi động lại.
+Bật **Tự nhớ Anh - Việt** để dùng chế độ khác nhau cho từng ứng dụng. Ví dụ, chọn **VI** trong Word rồi chọn **EN** trong Terminal. Khi bạn quay lại Word, Funput tự chuyển về **VI**.
+
+### Đặt dấu và chuyển Anh - Việt \{#language-settings\}
+
+- Trong **Tiếng Việt → Kiểu đặt dấu**, chọn **Truyền thống** để viết **hòa, khỏe** hoặc **Hiện đại** để viết **hoà, khoẻ**.
+- Trong **Anh - Việt → Từ tiếng Anh**, chọn **Sửa khi xong** để khôi phục từ tiếng Anh khi bạn nhấn phím cách hoặc **Sửa tức thì** để sửa ngay khi gõ.
+- Ở **Phím chuyển Anh - Việt**, chọn <Shortcut keys={["Ctrl", "Space"]} />, <Shortcut keys={["Alt", "Shift"]} /> hoặc **Phím khác…** nếu tổ hợp mặc định trùng với ứng dụng khác.
+- Bật **Lật từ vừa gõ** để chuyển riêng từ vừa nhập giữa tiếng Anh và tiếng Việt. Chọn <Shortcut keys={["Ctrl", "Shift", "Z"]} /> hoặc tổ hợp bạn muốn. Tính năng này mặc định tắt.
+
+<Gallery images={[
+  {src: '/img/windows/vietnamese.webp', width: 2000, height: 1391, alt: 'Trang Tiếng Việt minh họa cách đặt dấu trong Hoà Bình', caption: 'Tiếng Việt'},
+  {src: '/img/windows/english.webp', width: 2000, height: 1391, alt: 'Trang Anh - Việt minh họa từ coffee và các phím chuyển đổi', caption: 'Anh - Việt'},
+]} />
+
+### Tạo và thử chữ tắt \{#text-expansion\}
+
+1. Mở **Gõ tắt**, bật công tắc ở đầu trang rồi chọn **Thêm**.
+2. Nhập chữ tắt, chẳng hạn `camon`, và nội dung **Cảm ơn bạn đã liên hệ.** Chọn **Lưu**.
+3. Trong ô **Gõ thử**, nhập `camon` rồi nhấn phím cách. Kiểm tra xem câu đầy đủ đã hiện ra chưa.
+
+<Screenshot src="/img/windows/shortcuts.webp" width={2000} height={1391} alt="Danh sách chữ tắt bên trái, nội dung trả lời và ô Gõ thử bên phải" />
+
+Chọn **Cách bung** để tự nhận chữ hoa, chữ thường, cho phép gõ tắt khi ở chế độ EN hoặc bung bằng Enter hay Tab. Nếu đã có bảng gõ tắt UniKey, chọn **Nhập, xuất → Nhập từ UniKey**.
+
+### Chuyển mã văn bản và tệp \{#conversion\}
+
+Nhấp chuột phải vào biểu tượng Funput ở khay hệ thống và chọn **Chuyển mã…** hoặc mở **Cài đặt → Funput → Chuyển mã**.
+
+**Với văn bản**, sao chép đoạn cần đổi rồi chọn **Dán văn bản**. Kiểm tra bảng mã nguồn bên trái và chọn bảng mã đích bên phải. Ví dụ, để đọc văn bản TCVN3 trong ứng dụng hiện đại, chọn **TCVN3 (ABC)** và **Unicode dựng sẵn**. So sánh **Trước** và **Sau**, rồi chọn **Chép** hoặc **Lưu tệp**.
+
+**Với nhiều tệp**, bấm **Chọn tệp** hoặc kéo cả thư mục vào cửa sổ. Nếu dòng nào hiện **Chọn bảng mã**, hãy chọn bảng mã cho dòng đó. Funput bỏ qua tệp chưa xác định được bảng mã. Bấm nút **Chuyển** có ghi số tệp, sau đó chọn **Mở thư mục**. Các bản sao nằm trong thư mục con **Đã chuyển mã** bên cạnh tệp gốc.
+
+<Gallery images={[
+  {src: '/img/windows/converter.webp', width: 2000, height: 1391, alt: 'Kết quả chuyển một thông báo từ TCVN3 sang Unicode dựng sẵn', caption: 'Chuyển văn bản'},
+  {src: '/img/windows/convert-files.webp', width: 2000, height: 1391, alt: 'Danh sách tệp có bảng mã khác nhau và một dòng cần chọn bảng mã', caption: 'Chuyển nhiều tệp'},
+]} />
+
+### Sao lưu và khôi phục \{#backup\}
+
+Trong **Cài đặt → Funput → Sao lưu**, chọn **Xuất** để lưu các tùy chọn và bảng gõ tắt vào một tệp. Lưu tệp bên ngoài thư mục cài đặt nếu bạn định gỡ Funput. Trên máy hoặc bản cài mới, mở lại **Sao lưu**, chọn **Nhập** rồi chọn tệp đã lưu.
 
 ### Cấu hình lưu ở đâu \{#config-location\}
 
@@ -161,15 +207,15 @@ Nếu bạn đặt Funput trong `C:\Program Files\Funput\`, ứng dụng thườ
 
 </FAQ>
 
-Với bản **Microsoft Store**, Windows quản lý thư mục cài đặt. Không di chuyển hoặc sửa tệp trong `WindowsApps`. Dùng <SettingsPath inline items={["Cài đặt", "Dữ liệu"]} /> để xuất hoặc nhập cấu hình.
+Với bản **Microsoft Store**, Windows quản lý thư mục cài đặt. Không di chuyển hoặc sửa tệp trong `WindowsApps`. Dùng [Sao lưu](#backup) để chuyển cấu hình.
 
 ## Giới hạn đã biết \{#known-limitations\}
 
 Windows có thể chặn Funput nhập văn bản vào cửa sổ có quyền quản trị, chẳng hạn Registry Editor. Nếu có thể, hãy mở ứng dụng đó bằng tài khoản thông thường.
 
-<FAQ id="windows-appearance" question="Vì sao cửa sổ Cài đặt trên Windows 10 có nền đục?">
+<FAQ id="windows-appearance" question="Vì sao thanh tiêu đề trông khác trên Windows 10?">
 
-Windows 10 phiên bản 1809 hỗ trợ hiệu ứng Acrylic của Control Center. Hiệu ứng Mica trong Cài đặt chỉ có trên Windows 11.
+Trên Windows 11, Funput tô màu thanh tiêu đề theo nền cửa sổ Cài đặt, Chào mừng và Chuyển mã. Trên Windows 10, thanh tiêu đề dùng màu sáng hoặc tối mặc định của hệ thống.
 
 </FAQ>
 
@@ -184,7 +230,7 @@ Mở **Thư viện** trong Microsoft Store để kiểm tra cập nhật. Hãy �
 | Cách truy cập | Thao tác |
 | ------------- | -------- |
 | **System Tray** | Nhấp chuột phải vào biểu tượng Funput → **Kiểm tra cập nhật…** |
-| **Cài đặt** | <SettingsPath inline items={["Cài đặt", "Giới thiệu", "Kiểm tra cập nhật…"]} /> |
+| **Cài đặt** | <SettingsPath inline items={["Cài đặt", "Funput", "Cập nhật", "Kiểm tra"]} /> |
 
 Bạn cần tự kiểm tra cập nhật cho bản portable. Khi có bản mới, Funput đọc `funput-windows.json` từ GitHub Releases, tải tệp mới, xác minh chữ ký Ed25519 rồi khởi động lại.
 
@@ -199,12 +245,12 @@ Bạn cần tự kiểm tra cập nhật cho bản portable. Khi có bản mới
 
 ### Bản Microsoft Store
 
-Thoát Funput từ khay hệ thống. Mở <SettingsPath inline items={["Settings", "Apps"]} />, tìm **Funput** trong danh sách ứng dụng đã cài và chọn **Uninstall / Gỡ cài đặt**. Xuất cấu hình từ <SettingsPath inline items={["Cài đặt", "Dữ liệu"]} /> trước khi gỡ nếu muốn giữ thiết lập.
+Nếu muốn giữ thiết lập, hãy [xuất cấu hình](#backup) trước khi thoát Funput từ khay hệ thống. Mở <SettingsPath inline items={["Settings", "Apps"]} />, tìm **Funput** trong danh sách ứng dụng đã cài rồi chọn **Uninstall / Gỡ cài đặt**.
 
 ### Bản portable
 
 :::caution
-Xoá thư mục ứng dụng cũng xoá `settings.json` nằm trong đó. Muốn giữ lại cấu hình, vào <SettingsPath inline items={["Cài đặt", "Dữ liệu", "Xuất cấu hình"]} /> trước khi gỡ.
+Xóa thư mục ứng dụng cũng xóa `settings.json` bên trong. Hãy [xuất cấu hình](#backup) ra ngoài thư mục này trước khi gỡ nếu bạn muốn giữ thiết lập.
 :::
 
 Thoát Funput từ khay hệ thống. Các lệnh dưới đây xóa thư mục ứng dụng, mục khởi động cùng Windows và cấu hình dự phòng trong `%APPDATA%`. Kiểm tra kỹ đường dẫn ở dòng đầu trước khi chạy trong PowerShell.
@@ -223,6 +269,12 @@ Với bản portable, xem mục [Cài đặt / chạy lần đầu](#install). C
 
 </FAQ>
 
+<FAQ id="restart-input" question="Đã bật VI nhưng không gõ được dấu trong mọi ứng dụng?">
+
+Nhấp chuột phải vào biểu tượng Funput ở khay hệ thống, chọn **Khởi động lại bộ gõ**, rồi mở Notepad và thử `chaof` với Telex hoặc `chao2` với VNI. Nếu vẫn không thấy **chào**, kiểm tra xem có bộ gõ tiếng Việt khác đang chạy không.
+
+</FAQ>
+
 <FAQ id="admin-apps" question="Vì sao tôi không gõ được trong ứng dụng chạy với quyền quản trị?">
 
 Hãy thử mở ứng dụng bằng quyền thông thường. Nếu ứng dụng cần quyền quản trị, bản portable có tùy chọn **Run as administrator** trong menu chuột phải của `Funput.exe`. Chỉ cấp quyền này cho tệp bạn đã xác minh.
@@ -237,13 +289,13 @@ Tìm `Funput.exe` trong cùng thư mục. Bản portable tự đổi tên sau l�
 
 <FAQ id="vni-no-tones" question="Vì sao tôi gõ VNI mà không ra dấu?">
 
-VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trong Control Center hoặc <SettingsPath inline items={["Cài đặt", "Cách gõ"]} />.
+VNI đặt dấu bằng **chữ số** (`chao2` → `chào`), không phải chữ cái. Nếu bạn quen `chaof` thì đang gõ **Telex** — đổi kiểu gõ trong Control Center hoặc <SettingsPath inline items={["Cài đặt", "Tổng quan"]} />.
 
 </FAQ>
 
 <FAQ id="no-autostart" question="Làm sao để Funput tự mở khi bật máy?">
 
-Bật **Khởi động cùng Windows** trong <SettingsPath inline items={["Cài đặt", "Tổng quan"]} />. Với bản Store, kiểm tra thêm <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> nếu Windows đã tắt quyền khởi động. Với bản portable, nếu bạn di chuyển `Funput.exe` sang thư mục khác, hãy tắt rồi bật lại tuỳ chọn này để Funput ghi lại đường dẫn mới.
+Bật **Tự khởi động** trong <SettingsPath inline items={["Cài đặt", "Tổng quan"]} />. Với bản Store, kiểm tra thêm <SettingsPath inline items={["Settings", "Apps", "Startup"]} /> nếu Windows đã tắt quyền khởi động. Với bản portable, nếu bạn di chuyển `Funput.exe` sang thư mục khác, hãy tắt rồi bật lại tuỳ chọn này để Funput ghi lại đường dẫn mới.
 
 </FAQ>
 

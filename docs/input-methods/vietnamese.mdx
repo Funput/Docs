@@ -4,12 +4,14 @@ sidebar_position: 3
 description: Bảng phím và ví dụ gõ tiếng Việt bằng VNI và Telex trong Funput.
 ---
 
-import {KeySequence, TypingCheck, SettingsPath, Screenshot, FAQ} from '@site/src/components/Guide';
+import {KeySequence, Shortcut, TypingCheck, SettingsPath, Screenshot, FAQ} from '@site/src/components/Guide';
 import Link from '@docusaurus/Link';
 
 # Hướng dẫn gõ tiếng Việt
 
 Bạn quen đặt dấu bằng phím số? Chọn [VNI](#vni). Nếu thích dùng các phím chữ, chọn [Telex](#telex). Trên điện thoại, bạn có thể đổi kiểu gõ trong <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu gõ"]} />.
+
+Trên Windows, nhấp chuột trái vào biểu tượng Funput ở khay hệ thống để mở [Control Center](../install/windows.mdx#system-tray). Chọn **VI** rồi chọn **Telex**, **Telex+** hoặc **VNI**.
 
 <TypingCheck />
 
@@ -132,9 +134,11 @@ Nếu bạn đã gõ thêm `e`, nhấn `e` lần nữa sẽ bỏ dấu mũ (`vie
 
 Trên bàn phím Funput của điện thoại, vuốt ngang trên **phím cách** để chuyển sang **English** khi nhập tên riêng hoặc địa chỉ. Vuốt lần nữa để trở về **Tiếng Việt**.
 
+Trên Windows, nhấn <Shortcut keys={["Ctrl", "`"]} /> để chuyển giữa **VI** và **EN**. Bạn có thể [đổi phím chuyển](../install/windows.mdx#language-settings) trong **Cài đặt → Anh - Việt**.
+
 ## Kiểu đặt dấu \{#tone-placement\}
 
-Trên điện thoại, mở <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu đặt dấu"]} />. So sánh hai cách viết dưới đây.
+Trên điện thoại, mở <SettingsPath inline items={["Funput", "Cài đặt", "Bàn phím", "Kiểu đặt dấu"]} />. Trên Windows, mở **Cài đặt → Tiếng Việt → Kiểu đặt dấu**.
 
 - **Truyền thống:** dấu nằm trên nguyên âm đầu — `hòa`, `khỏe`, `thúy`.
 - **Hiện đại:** dấu nằm trên nguyên âm chính — `hoà`, `khoẻ`, `thuý`.
