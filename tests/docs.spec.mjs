@@ -181,6 +181,21 @@ for (const base of ['/', '/en/']) {
     const summary = page.locator('article details[id] summary').first();
     await summary.press('Enter');
     await expect(summary.locator('..')).toHaveAttribute('open', '');
+    const screens = page.locator('article img[src^="/img/windows/"]');
+    await expect(screens).toHaveCount(8);
+    const converter = page.locator(
+      'article button:has(img[src="/img/windows/converter.webp"])',
+    );
+    await converter.press('Enter');
+    const enlarged = page.locator('dialog[open] img');
+    await expect(enlarged).toHaveAttribute('src', '/img/windows/converter.webp');
+    await page.keyboard.press('ArrowRight');
+    await expect(enlarged).toHaveAttribute(
+      'src',
+      '/img/windows/convert-files.webp',
+    );
+    await page.keyboard.press('Escape');
+    await expect(converter).toBeFocused();
     await visit(page, base + 'docs/install/ios');
     const lastImage = page.locator('article picture img').last();
     expect(await lastImage.evaluate((img) => img.offsetHeight)).toBeGreaterThan(

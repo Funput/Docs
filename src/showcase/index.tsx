@@ -1,6 +1,5 @@
 import React, {type ReactNode} from 'react';
 import macos from './macos.png';
-import windows from './windows.png';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
@@ -225,7 +224,7 @@ export default function Showcase() {
                       : v === 'android'
                         ? images[0].src
                         : v === 'windows'
-                          ? windows
+                          ? '/img/windows/overview.webp'
                           : v === 'macos'
                             ? macos
                             : '/img/funput-social-card.png'
